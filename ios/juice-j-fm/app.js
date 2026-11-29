@@ -27,7 +27,7 @@ function tab(name){
 function booth(slot){if(locked)return;stopRadio();tab('booth');$('slot').value=slot;variation=0;drawCue()}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}
-JuiceEditions.mount({
+const boothEdition = JuiceEditions.mount({
   base:window.edition,storedDrops:drops,demoTracks:demos,booth,tab,download,
   updateCue(){ variation=0;drawCue() }
 });
@@ -149,7 +149,8 @@ function lock(yes){locked=yes;for(const id of ['slot','tone','alt','voiceFile','
   document.querySelectorAll('[data-tab]').forEach(b=>b.disabled=yes);$('takePanel').hidden=yes||!takes.some(t=>t.id===cueID())}
 async function saveTake(blob,file,id){
   if(!blob.size)throw Error('Empty recording');
-  const take={id,blob,revision:crypto.randomUUID(),ext:extension(blob.type,file)};await access('takes','put',take);
+  const slot=id.split('.')[0];
+  const take={id,blob,revision:crypto.randomUUID(),recordedAt:Date.now(),cueLabel:drops[slot]?.title,ext:extension(blob.type,file)};await access('takes','put',take);
   takes=takes.filter(t=>t.id!==id).concat(take);drawCue();radioHint();
 }
 $('voiceFile').onchange=async e=>{const file=e.target.files[0],id=cueID();if(!file)return;lock(true);
@@ -411,6 +412,7 @@ async function beginBreak(entry, token) {
   const up = session[index + 1], previous = session[index - 1];
   if (!up) { advanceRadio(token); return; }
   const plan = prepBreak(entry, up);
+  entry.sharedBreak = {take: plan.take || null, side: chosenBed()};
   if (!plan.take && !plan.phrase) { advanceRadio(token); return; }
   const side = chosenBed();
   if (side !== 'previous') deck.pause();
@@ -436,6 +438,7 @@ async function beginBreak(entry, token) {
       level(quietLevel, 0.1);
     }
   }
+  entry.sharedBreak.side = activeBed;
   if (activeBed === 'off') deck.pause();
   deck.onended = null; // A short bed can finish before its voice link.
   deck.onerror = () => {
@@ -546,5 +549,5 @@ function drawCrates(){
 }
 $('source').value=stored('source','demo');setTone(stored('tone','dry'));drawCrates();
 tab(['air','booth','local'].includes(location.hash.slice(1))?location.hash.slice(1):'air');
-Promise.all([access('takes','getAll'),access('tracks','getAll')]).then(([a,b])=>{takes=a;tracks=b;drawCue();drawCrates();radioHint()}).catch(()=>{
+const boothReady = Promise.all([access('takes','getAll'),access('tracks','getAll')]).then(([a,b])=>{takes=a;tracks=b;drawCue();drawCrates();radioHint()}).catch(()=>{
   recMessage('Device storage is unavailable. Open in Safari to save takes.');$('importState').textContent='Storage unavailable. Demo playback is still available.'});

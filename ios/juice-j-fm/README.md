@@ -1,8 +1,21 @@
 # JUICE J FM
-A personal radio booth for Safari, with local voice mastering and an optional music bed.
 
-Open `index.html` through HTTPS or a localhost server for microphone access. Run `python3 -m http.server 8000` in this directory for a local Mac preview.
+[Open the booth](https://jujubeans85.github.io/ios/juice-j-fm/) · [Play the demo station](https://jujubeans85.github.io/ios/juice-j-fm/listen/)
 
-The station starts with four original demo tracks. Import songs and mark wildcards in Local radio. In Mic booth, record a delivery or import your own voice. Dry audio, FM masters, beds and imported editions stay in this browser.
+## Send a station
 
-The Spotify edition helper accepts a local edition JSON file exported from another booth or the included Mac kit. Each device opens its own edition. For an Apple silicon Mac, see [Start Here](mac/Start%20Here.txt).
+1. Open **Local radio** in the booth and add your music. For DJ breaks, record or import a take in **Mic booth**, then select **My recorded drops** in Local radio.
+2. Choose **Share station**, select **Local radio set** and check the running order. The shared set includes your chosen tracks and the finished FM breaks with their music beds.
+3. Choose **Create listener link**. The station owner approves publishing when prompted. Once the upload finishes, copy or send the link. Anyone with it can press Play in their browser.
+
+For a file transfer, choose **Prepare station file** and download or send the resulting `.juice-radio` file along with the player link. The recipient saves the file, opens the player, chooses **Open station file**, then presses Play. The file contains the full audio and running order.
+
+The four original demo tracks have a ready-to-send link. A **Selected Spotify edition** link opens a Spotify playlist in the player. Spotify handles that audio. To send a continuous set with your own DJ breaks, use Local radio with audio files you can share.
+
+Audio you import and raw mic takes stay in the booth until you choose what to share. Each published link or exported file captures one running order. Share again after changing the set.
+
+## Local use
+
+Run `python3 -m http.server 8000` from this directory, then open `http://localhost:8000/` for the booth or `http://localhost:8000/listen/` for the listener. The microphone requires HTTPS or localhost. For Apple silicon voice rendering and Spotify edition tools, see [Start Here](mac/Start%20Here.txt).
+
+The [station publishing service](service/) streams the audio for hosted listener links.

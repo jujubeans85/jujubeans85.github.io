@@ -179,6 +179,7 @@
       download(new Blob(['\ufeff'+rows.map(r=>r.map(escape).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),'JUICE-J-FM-tracklist.csv');
     };
     render();
+    return {selected:show};
   }
   const api={normalise,cueMap,handoffLink,readHandoff,mount};
   if(typeof module!=='undefined')module.exports=api;

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2a1c1b">
+  <meta name="description" content="Tune in to Juice Radio from South central (Coast).">
+  <title>Juice Radio · Listen</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="listener.css">
+</head>
+<body>
+  <div class="wallpaper" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="mast">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="currentColor"><path d="m4 25 7-17h5l-6 17Zm12 0 7-17h5l-6 17Z"/></svg></span>Juice <b>Radio</b>
+    </div>
+    <span class="station">South central <em>(Coast)</em></span>
+    <label class="upload open-file">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7V5h6l2 2h9v3M3 9h18l-3 10H3z"/></svg>
+      <span>Open station file</span>
+      <input id="file" type="file" aria-label="Open a .juice-radio station file">
+    </label>
+  </header>
+  <main>
+    <section aria-labelledby="station-title" class="receiver">
+      <h1 id="station-title">Juice J <i>FM</i></h1>
+      <div id="player" hidden>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="kicker" id="item-label"></p>
+          <h2 id="item-title"></h2>
+        </div>
+        <div class="scrubber">
+          <label class="reader-only" for="seek">Playback position</label>
+          <input id="seek" type="range" min="0" max="1" step="1" value="0" disabled>
+          <div class="times" aria-hidden="true"><span id="elapsed">0:00</span><span id="duration">–:––</span></div>
+        </div>
+        <div class="transport" role="group" aria-label="Playback">
+          <button id="previous" type="button" aria-label="Previous item" title="Previous item" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5h2v14H5zM19 5.8a.7.7 0 0 0-1.05-.6l-9 6.2a.72.72 0 0 0 0 1.2l9 6.2a.7.7 0 0 0 1.05-.6z"/></svg>
+          </button>
+          <button id="play" class="primary" type="button" aria-label="Play" disabled>
+            <svg id="play-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.9a1 1 0 0 1 1.5-.85l12 7.1a1 1 0 0 1 0 1.7l-12 7.1a1 1 0 0 1-1.5-.85z"/></svg>
+            <svg id="pause-icon" hidden aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+          </button>
+          <button id="next" type="button" aria-label="Next item" title="Next item" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17 5h2v14h-2zM5 5.8a.7.7 0 0 1 1.05-.6l9 6.2a.72.72 0 0 1 0 1.2l-9 6.2A.7.7 0 0 1 5 18.2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="spotify" hidden>
+        <div id="embed"></div>
+        <a id="spotify-link" class="small" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <noscript>Enable JavaScript to play this station.</noscript>
+    </section>
+  </main>
+  <audio id="audio" preload="metadata" playsinline></audio>
+  <script src="../engine.js"></script>
+  <script src="../station-config.js"></script>
+  <script src="../station-package.js"></script>
+  <script src="listener.js"></script>
+</body>
+</html>
