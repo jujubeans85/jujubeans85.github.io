@@ -1,0 +1,47 @@
+JUICE J FM | MAC KIT
+
+Start with the phone
+Open the private station in Safari. Use Mic booth to record or import a take.
+The Mac kit exports finished M4A radio links and keeps the original voice file.
+
+Master a recording
+1. Install FFmpeg once, including ffprobe. If you use Homebrew, run “brew install ffmpeg”. Master My Take.command uses Python 3.8 or newer. The recorded-take route works without downloading a voice model.
+2. Double-click Master My Take.command, pick the raw voice file and choose Voice only, Previous track tail or Next track head. For music, pick the adjacent track’s local audio file. Use audio you own or have permission to mix. Spotify streaming tracks stay in Spotify.
+3. The master takes down stationary room noise and rumble, drops pitch by 0.7 semitone, adds presence, compresses at 3:1 and limits peaks. A soft stereo bed ducks when you speak and fades at both ends. Voices, wind gusts or music already baked into a noisy take can still be audible.
+4. The finished file opens in Finder under ~/Music/JUICE J FM/. Your original recording remains available for a different mix. In the booth, import the dry recording for further mastering, or use the finished M4A directly in your player.
+
+From Terminal, you can choose the files directly:
+   python3 master.py "/path/to/take.m4a" --previous "/path/to/outgoing.mp3" --output "/path/to/new-break.m4a"
+   python3 master.py "/path/to/take.m4a" --next "/path/to/incoming.flac" --output "/path/to/new-break-2.m4a"
+   Leave off the music option for a voice-only master.
+
+Make new lines in your voice
+1. Save a clean take of your own voice from the booth or Voice Memos. Speak naturally for about 10–20 seconds, with no music underneath. Keep the exact words. Here is a sample line.
+   “This is Juice J, live from South central (Coast). I run these streets. Well, this bit of the driveway. After six we share it with number four.”
+2. Unzip the kit on an Apple silicon Mac with current macOS and native Python 3.11 or 3.12. Install FFmpeg as above. Double-click Make My Voice.command. It installs MLX Audio in a dedicated environment and downloads the Qwen3-TTS Base model on first use. Allow time and disk space for the model and dependencies.
+3. Choose your take, type the exact words you recorded, then choose Bone dry or Full regional FM. The app opens a folder with three mastered M4A files and a Dry Takes folder of original generated WAVs. Listen to each for timing and pronunciation.
+4. Add a finished M4A to your player or Spotify Local Files. Import its dry WAV into the mic booth to try another mix. You can render from another recording of a voice you own or have permission to use.
+5. For a custom script, put one original spoken link per line in a plain UTF-8 text file. From Terminal, in the extracted folder, run:
+   bash "Make My Voice.command" --lines "/full/path/to/my-lines.txt"
+   Add --reference "/full/path/to/take.m4a" and --transcript "What you said" to use a specific take. For different beds per generated break, run Master My Take.command on each dry WAV. The batch renderer also accepts --previous or --next to use one bed across the batch.
+   Saved audio is in ~/Music/JUICE J FM/. The voice reference stays on your Mac. Installing dependencies and first loading the model require internet.
+   If Finder will not run a downloaded command, open Terminal, type “bash ”, drag the command file in, and press Return.
+
+Build fresh Spotify sets
+1. On your Mac open https://developer.spotify.com/dashboard and select your personal Web API app or create one. Your Spotify account must have Premium to own a development-mode app. Register this exact redirect URI and save:
+   http://127.0.0.1:8863/callback
+2. Double-click Next Spotify Set.command. Supply the app’s Client ID. Authorise your own Spotify account in the browser. No client secret is needed. The kit remembers the Client ID. The login token lasts only for that run.
+3. Each run samples your Liked Songs, draws nine distinct recordings, and searches their artists for three tracks outside your saved library. “Wildcard” means unsaved and may include something you have heard. Each wildcard follows three favourites. The builder needs at least nine playable Liked Songs and enough unsaved candidates.
+4. The tool creates a new private edition, checks all twelve IDs and saves a CSV and exact JSON in ~/Music/JUICE J FM/. A failed write leaves a pending edition for the next run to reconcile. Your earlier editions stay available.
+5. Insert three reusable spoken links before music cuts 4, 8 and 12 in the Spotify app. New editions need this manual step. In the first transmission you can use the song-specific booth scripts. Switch shuffle and crossfade off for the intended sequence.
+   Desktop Spotify: Settings → Show Local Files → Add a source. Select the folder containing the M4A breaks. Add them from Local Files and reposition them in the playlist. On iPhone: see the guide in the mic booth. Keep the audio on each device you will play it from.
+
+Technical checks
+The first Spotify edition was created and its stored order verified. MLX voice synthesis and the Finder controls require a test on your Mac with your voice.
+
+References
+https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
+https://developer.spotify.com/documentation/web-api/concepts/playlists
+https://support.spotify.com/au/article/local-files/
+https://neywa-labs.github.io/mlx-audio/guides/voice-cloning/
+https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-0.6B-Base-8bit
