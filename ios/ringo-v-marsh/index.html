@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101f21">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Marsh Correspondence">
+<meta property="og:title" content="A briefcase for Ben">
+<meta property="og:description" content="Ringo v Marsh · Respondent’s submissions">
+<title>Ringo v Marsh — A briefcase for Ben</title>
+<style>
+:root{--ivory:#f5eedc;--gold:#d8b681;--dark:#101f21;--paper:#f7f2e5;--ink:#152c30;--rust:#953f30;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}*{box-sizing:border-box}
+html{background:#101f21;scroll-padding-top:15px;-webkit-text-size-adjust:100%}body{margin:0;color:var(--ivory);font-family:var(--serif);min-height:100vh;background:radial-gradient(ellipse at 48% 23%,#314a45 0%,#243a38 25%,#152728 57%,#0e1c1e 87%);background-attachment:fixed}
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{font:inherit}a{color:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4eaaa0;outline-offset:5px}
+.shellhead{max-width:1020px;margin:auto;padding:25px clamp(19px,5vw,56px) 11px;display:flex;justify-content:space-between;align-items:center;gap:13px;color:#e6dac0}
+.firm{font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:.01em}.private,.cap,.micro{font:10px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.13em}
+.private{font-size:9px;border:1px solid #7b8372;padding:4px 7px;border-radius:2px}.casebox{overflow:hidden;padding:0 min(5vw,35px) 24px;max-width:850px;margin:auto;display:flex;min-height:calc(88svh - 56px);flex-direction:column;align-items:center;justify-content:center}
+.casebox details{width:100%}summary.cover{display:flex;flex-direction:column;align-items:center;cursor:pointer;max-width:760px;margin:auto;list-style:none;text-align:center;outline-offset:-2px;user-select:none}summary.cover::-webkit-details-marker{display:none}
+.caseart{position:relative;isolation:isolate;display:block;width:min(90%,570px);aspect-ratio:1.64;margin:clamp(40px,8vh,83px) auto clamp(22px,4vh,40px);perspective:950px}
+.caseart:before{content:"";position:absolute;inset:24% -9% -15%;border-radius:50%;background:radial-gradient(ellipse,#03090b 3%,#071412bb 32%,transparent 68%);filter:blur(7px);transform:translate(1%,12%)}
+.handle{position:absolute;width:31%;height:19%;top:-10.2%;left:34.5%;border:clamp(6px,1.35vw,12px) solid #49291e;border-radius:30% 30% 12% 12% / 65% 65% 20% 20%;background:transparent;box-shadow:inset 0 2px 3px #120e09,0 -1px 1px #bb8e64,0 2px 2px #070c0b}
+.handle:before,.handle:after{content:"";position:absolute;bottom:-30%;width:13%;height:55%;background:linear-gradient(90deg,#76552b,#e4c693 32%,#a57e49 70%,#553b24);z-index:2;border-radius:2px}.handle:before{left:-9%}.handle:after{right:-9%}
+.casebase,.caseface{position:absolute;inset:0;border-radius:6% / 10%;border:1px solid #170d08}.casebase{transform:translateY(3%);background:linear-gradient(180deg,#582e20 55%,#351f15 90%,#241711 96%,#513325);box-shadow:0 2px 1px #090c0b,0 8px 10px #09121166}
+.caseface{transform-origin:50% 0;transition:transform .47s ease-in,filter .47s; background:radial-gradient(ellipse at 33% 8%,#78433275,transparent 72%),repeating-linear-gradient(31deg,#53291e33 0 1px,transparent 1px 3px),repeating-linear-gradient(119deg,#22100930 0 1px,transparent 1px 4px),linear-gradient(120deg,#512d23,#65392a 46%,#402218);box-shadow:inset 0 0 0 3px #704c38,inset 0 0 0 5px #3e231a,inset 0 0 8px 8px #503121,0 2px 0 #8a6249;overflow:hidden}
+.caseface:before{content:"";position:absolute;inset:4.3% 3%;border:1px dashed #c19a738b;border-radius:4% / 8%;box-shadow:0 1px 2px #341b1360,inset 0 1px 2px #341b1360}
+.caseface:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.19;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.68' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' opacity='.65' d='M0 0h100v100H0z'/%3E%3C/svg%3E")}
+.brass{background:linear-gradient(111deg,#ac8d55,#ddcba1 18%,#a98a57 42%,#846638 64%,#c8ab75 83%,#71552f)}
+.corners i{position:absolute;width:7.8%;height:11.5%;border:1px solid #4d3924;box-shadow:inset -1px -2px 2px #513b26,0 1px 1px #24120d;border-radius:0 0 80% 0}
+.corners i:after{content:"";display:block;width:18%;aspect-ratio:1;background:#604b31;border-radius:50%;margin:24%;box-shadow:1px 1px 1px #e1cf9a}.corners i:nth-child(1){top:0;left:0}.corners i:nth-child(2){top:0;right:0;transform:scaleX(-1)}.corners i:nth-child(3){bottom:0;left:0;transform:scaleY(-1)}.corners i:nth-child(4){bottom:0;right:0;transform:scale(-1)}
+.catch{position:absolute;width:7.1%;height:19%;bottom:-1%;border:1px solid #584029;border-radius:16% 16% 9% 9%;box-shadow:0 1px 2px #1e130d,inset 0 0 0 1px #c8ae7e;z-index:3;transition:transform .35s,filter .35s;transform-origin:50% 12%}
+.catch.left{left:17%}.catch.right{right:17%}.catch:before{content:"";position:absolute;top:15%;left:17%;right:17%;height:25%;background:linear-gradient(#705634,#e2c896 30%,#c7a879 70%,#9c7b49);border:1px solid #705733;border-radius:18%;box-shadow:0 2px 2px #503923}.catch:after{content:"";position:absolute;background:#473828;left:44%;width:14%;height:16%;bottom:18%;border-radius:50% 50% 10% 10%;box-shadow:1px 1px #e6cda1}
+.case-label{position:absolute;z-index:1;display:grid;place-content:center;left:18%;top:25%;width:64%;height:48%;padding:1%;background:linear-gradient(116deg,#bfb095,#e8d9ba 18%,#dfcda9 81%,#cdbb98);color:#382e26;transform:rotate(-3deg);box-shadow:1px 3px 4px #1d120da0;border-radius:2px}
+.case-label:before{content:"";position:absolute;inset:6% 3%;border:1px solid #74664e83}.case-label small{font:clamp(7px,1.8vw,10px)/1.4 var(--mono);letter-spacing:.17em}.case-label strong{font:italic 400 clamp(22px,5.8vw,44px)/1.25 var(--serif);margin:2% 0 .5%}.case-label em{font:clamp(6px,1.35vw,9px)/1.6 var(--mono);letter-spacing:.12em}
+.cover-title{display:block;font:400 clamp(25px,4.7vw,40px)/1.15 var(--serif);letter-spacing:-.035em}.cover-kicker{display:block;color:var(--gold);margin-bottom:8px;font-size:9px}
+.action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin:22px auto 0;padding:11px 22px;background:#ead9b9;color:#27332e;border:1px solid #f0dfc1;border-radius:4px;font:600 15px/1.2 system-ui,sans-serif;box-shadow:0 3px 9px #080d0c44;transition:background .2s}.cover:hover .action{background:#f4e8cf}
+.direct{margin:8px 0 0;display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px;color:#d2cbb8;font:13px system-ui,sans-serif}
+.released .catch{transform:rotateX(-155deg) translateY(-2%);filter:brightness(1.15)}
+.opening .caseface{transform:rotateX(65deg);filter:brightness(.77)}
+#case[open] .cover{display:none}.inside-note{display:none}.casebox:has(details[open]){min-height:0;padding:0}.casebox:has(details[open])>.direct{display:none}
+.js body:not(.reading) #docket,.js body:not(.reading) #case-tools{display:none}.js body.reading .casebox{min-height:0;padding:0}.js body.reading .direct{display:none}
+#docket{padding:18px max(12px,env(safe-area-inset-right)) 8px;max-width:840px;margin:0 auto;scroll-margin-top:0}
+.brief{margin:0 auto;max-width:725px;color:var(--ink);font-size:clamp(16px,2.05vw,20px);line-height:1.55;overflow-wrap:anywhere}
+.brief-header,.brief .paper,.brief>section,.brief>header,.brief>.sheet{background:var(--paper);margin:0 0 16px;padding:clamp(23px,6vw,54px);border:1px solid #c4bdaa;box-shadow:0 4px 18px #06121160;border-radius:2px}
+.brief h1,.brief h2,.brief h3{line-height:1.12;font-weight:400;text-wrap:balance}
+.brief h1{font-size:clamp(39px,8.2vw,68px);letter-spacing:-.055em;margin:16px 0}
+.brief h2{font-size:clamp(30px,5.2vw,45px);letter-spacing:-.046em;margin:10px 0 19px}
+.brief h3{font-size:1.22em;letter-spacing:-.025em;margin:1.45em 0 .42em}
+.brief p{margin:.73em 0}.brief .eyebrow,.brief .kicker{margin:0 0 10px;color:var(--rust);font:600 10px/1.45 var(--mono);letter-spacing:.1em;text-transform:uppercase}.brief .brief-header .eyebrow{padding-bottom:12px;border-bottom:1px solid #a7a99b}
+.brief a{color:#145358;text-underline-offset:.17em;text-decoration-thickness:1px}.brief .brief-nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;line-height:1.3;font:600 .83rem/1.4 system-ui,sans-serif}
+.brief>.brief-nav{margin:-2px 0 15px;padding:8px 14px;background:#e8dfcc;border-radius:2px}
+.brief-nav a{display:inline-flex;align-items:center;min-height:44px}.brief figure{margin:1.3em 0}.brief img,.brief video{display:block;max-width:100%;height:auto;border-radius:2px}.brief figure img,.brief video{width:100%}.brief video{background:#10232e}
+.brief figcaption,.brief cite,.brief .sources{font:normal .76rem/1.6 var(--mono);color:#555e56}.brief figcaption{margin-top:.55em}
+.brief blockquote{margin:1.05em 0;border-left:2px solid #aa8960;padding:.22em 0 .22em 1.02em;font:italic 1.22em/1.4 var(--serif);color:#174c50}
+.brief dl{margin:1em 0}.brief dt{font-weight:bold;margin:.7em 0 .15em}.brief dd{margin:0 0 .8em 1em}.brief .signature{font-style:italic;color:#24565a}
+#case-tools{max-width:725px;margin:0 auto;padding:6px 12px max(40px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#case-tools button{min-height:44px;background:#203434;border:1px solid #69786c;color:var(--ivory);padding:9px 15px;border-radius:3px;font:14px system-ui,sans-serif;cursor:pointer}
+#manual{width:min(95%,570px);padding:9px;font:14px var(--mono)}
+[hidden]{display:none!important}.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:430px){.caseart{width:98%;margin-top:57px;margin-bottom:32px}.shellhead{padding-top:19px}.case-label strong{font-size:clamp(24px,7vw,32px)}}
+@media(max-height:550px) and (orientation:landscape){.casebox{min-height:0}.caseart{width:225px;margin:20px auto 15px}.action{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{body{background:white}.shellhead,.casebox,#case-tools,.brief-nav{display:none!important}#docket{display:block!important;padding:0}.brief>header,.brief>section{break-inside:avoid;box-shadow:none;border:0;padding:12pt}}
+[hidden]{display:none!important}</style><meta name="referrer" content="no-referrer"><meta property="og:image" content="https://jujubeans85.github.io/ios/ringo-v-marsh/case-cover.jpg"><meta property="og:image:width" content="780"><meta property="og:image:height" content="410"><meta property="og:image:alt" content="Sealed leather briefcase labelled for Ben."></head>
+<body>
+<header class="shellhead"><span class="firm">Marsh Correspondence</span><span class="private">Private · For Ben</span></header>
+<div class="casebox">
+<details id="case"><summary class="cover" id="catchControl" aria-label="Open the briefcase">
+<span class="caseart" aria-hidden="true"><span class="handle"></span><span class="casebase"></span><span class="caseface"><span class="corners"><i class="brass"></i><i class="brass"></i><i class="brass"></i><i class="brass"></i></span><span class="case-label"><small>PERSONAL DELIVERY</small><strong>Ringo v Marsh</strong><em>FOR BEN</em></span></span><i class="catch brass left"></i><i class="catch brass right"></i></span>
+<span class="cap cover-kicker">Court of First Breakfast</span><span class="cover-title">Respondent’s submissions</span><span class="action" id="actionLabel">Open with the gift link</span></summary>
+<span class="inside-note">Case open.</span></details>
+<a hidden href="#docket" class="direct" id="direct">Read the brief directly</a><p id="case-help" role="status" style="color:#f5eedc;font:14px system-ui"></p><noscript><p>Enable JavaScript to open the sealed case.</p></noscript></div>
+<main id="docket" tabindex="-1"></main>
+<div id="case-tools" hidden><button type="button" id="close-case">Close the briefcase</button><button type="button" id="share-case" hidden>Share the sealed case</button><input id="manual" type="text" aria-label="Shareable case link" readonly hidden></div>
+<p class="sr" id="case-status" aria-live="polite"></p>
+<script src="case.js"></script></body></html>
