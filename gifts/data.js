@@ -22,7 +22,8 @@ window.COAST_DATA = {
       "Dams"
     ],
     "savedKey": "catherine-coast:places:v1",
-    "heroAlt": "Linocut illustration of sandstone layers beside a turquoise sea."
+    "heroAlt": "Dark sea stacks rise from the water beneath a coral, apricot and pink sunset.",
+    "skin": "sunset"
   },
   "places": [
     {

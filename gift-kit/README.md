@@ -52,6 +52,7 @@ A new folder and URL for each recipient keep old gifts and bookmarks available. 
 | `routes` | Optional outings. List one to four public place IDs in visiting order. The builder generates directions from the origin, including waypoints. |
 | `notes` | Optional glossary entries with `term`, `description` and an optional `source`. |
 | `cover`, `guide.heroAlt` | Optional local PNG, JPEG or WebP photo you can share, and its brief description. Give `cover` a path relative to the JSON. The generated illustration is the default. |
+| `guide.skin` | Set to `"sunset"` to carry your cover photo behind the whole guide, with warm tinted glass for controls and text. Omit this field for the illustrated layout. |
 
 For a site with restricted access, set `restricted` to `true` and give it an HTTPS `map` location link. Leave it out of route stops. A place can also have an `extra` link with an `extraLabel`, such as current trail conditions.
 

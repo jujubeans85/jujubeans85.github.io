@@ -381,3 +381,124 @@ footer span:first-child { color: var(--accent-strong); font: italic 1.3rem/1 var
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+/* The sunset edition takes its colour cues from its cover photograph. */
+body[data-skin="sunset"] {
+  isolation: isolate;
+  --paper: #fff4e9; --ink: #311a25; --muted: #543340;
+  --accent: #802b43; --accent-strong: #6b203b; --accent-tint: #ffd4bd;
+  --sea: #76263b; --sea-tint: #ffdfbb;
+  --lilac: #56315b; --lilac-tint: #f2d8e5;
+  --surface: #fff4ec; --line: #d8b8c2; --edge: #ad8492;
+  --cover: #402532; --cover-ink: #fff8ef; --cover-detail: #ffdcaf;
+  --on-active: #fff6e9; --focus: #7c2c6b;
+  --glass: rgb(255 240 231 / .90); --sea-glass: rgb(255 221 184 / .94);
+  --lilac-glass: rgb(247 216 230 / .95);
+  --card-glass: rgb(255 246 239 / .93);
+  --hero-scrim: rgb(46 18 34 / .82);
+  --camera-rim: rgb(255 233 220 / .63);
+  background: var(--paper);
+}
+body[data-skin="sunset"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-color: #a95b65;
+  background-image: var(--guide-backdrop);
+  background-size: cover; background-repeat: no-repeat; background-position: 50% 55%;
+}
+[data-skin="sunset"] .brand {
+  gap: .48rem; padding: .1rem .8rem .1rem .32rem;
+  border: 1px solid var(--camera-rim); border-radius: 999px;
+  background: var(--glass); box-shadow: inset 0 1px var(--highlight);
+}
+[data-skin="sunset"] .cover {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto;
+  min-height: clamp(20rem, 34vw, 27rem);
+  align-items: end; overflow: hidden; border-color: var(--camera-rim);
+  box-shadow: 0 12px 36px -16px rgb(43 15 31 / .55);
+}
+[data-skin="sunset"] .cover-image {
+  grid-area: auto; position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 59%;
+}
+[data-skin="sunset"] .cover-copy {
+  grid-area: 1 / 1; position: relative; align-self: end; justify-self: start;
+  width: min(32rem,calc(100% - 2rem)); margin: clamp(.68rem, 2.1vw, 1.45rem);
+  padding: clamp(.96rem, 2.2vw, 1.65rem);
+  color: var(--cover-ink); background: var(--hero-scrim);
+  border: 1px solid rgb(255 223 195 / .38); border-radius: 1rem;
+  box-shadow: inset 0 1px rgb(255 225 211 / .13), 0 6px 18px rgb(26 11 22 / .2);
+}
+[data-skin="sunset"] .cover h1 { font-size: clamp(2.25rem, 5vw, 4.05rem); }
+[data-skin="sunset"] .cover-copy p { color: var(--cover-ink); }
+[data-skin="sunset"] .nav {
+  background: var(--glass); border-color: var(--camera-rim);
+  box-shadow: inset 0 1px var(--highlight), 0 4px 16px rgb(45 18 36 / .23);
+}
+[data-skin="sunset"] #content { padding-top: clamp(.85rem, 1.8vw, 1.35rem); }
+[data-skin="sunset"] .heading-row,
+[data-skin="sunset"] .filters,
+[data-skin="sunset"] .result-note { margin: 0; background: var(--glass); padding-inline: 1rem; }
+[data-skin="sunset"] .heading-row { padding-top: .78rem; padding-bottom: .33rem; border-radius: 1rem 1rem 0 0; }
+[data-skin="sunset"] .filters { padding-block: .25rem; }
+[data-skin="sunset"] .result-note { border-radius: 0 0 1rem 1rem; padding-block: .21rem .68rem; margin-bottom: .72rem; }
+[data-skin="sunset"] #view-rock-notes > h2, [data-skin="sunset"] #view-routes > h2,
+[data-skin="sunset"] .view-intro { background: var(--glass); padding: .78rem 1rem; border-radius: 1rem; }
+[data-skin="sunset"] #view-routes > h2 { border-radius: 1rem 1rem 0 0; padding-bottom: .3rem; }
+[data-skin="sunset"] .view-intro { max-width: none; margin: 0; padding-top: .15rem; border-radius: 0 0 1rem 1rem; }
+[data-skin="sunset"] .place, [data-skin="sunset"] .note,
+[data-skin="sunset"] .route, [data-skin="sunset"] .empty {
+  background: var(--card-glass); border-color: var(--camera-rim);
+  box-shadow: inset 0 1px var(--highlight), 0 5px 18px -7px rgb(42 15 29 / .38);
+}
+[data-skin="sunset"] .action {
+  background: var(--accent-strong); color: var(--on-active); border-color: var(--accent-strong);
+}
+[data-skin="sunset"] .detail-toggle { color: var(--ink); background: var(--glass); border-color: var(--edge); }
+[data-skin="sunset"] .detail-toggle[aria-expanded="true"] { color: var(--accent-strong); background: var(--accent-tint); }
+[data-skin="sunset"] footer {
+  background: var(--glass); margin: 1.1rem 0 .75rem; padding: .65rem 1rem;
+  border: 1px solid var(--camera-rim); border-radius: .85rem;
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  [data-skin="sunset"] .cover-copy, [data-skin="sunset"] .brand {
+    -webkit-backdrop-filter: saturate(1.15) blur(10px); backdrop-filter: saturate(1.15) blur(10px);
+  }
+}
+@media (max-width: 42rem) {
+  [data-skin="sunset"] .cover { min-height: clamp(20.5rem, 88vw, 25rem); }
+  [data-skin="sunset"] .cover-image { object-position: 50% 74%; }
+  [data-skin="sunset"] .cover-copy {
+    width: calc(100% - 1.1rem); margin: .55rem; padding: .7rem .93rem .78rem;
+    border-radius: .82rem;
+  }
+  [data-skin="sunset"] .cover h1 { font-size: clamp(2rem, 8.1vw, 3.05rem); }
+  [data-skin="sunset"] .name-start { font-size: .69em; }
+  [data-skin="sunset"] .cover-copy p { font-size: .92rem; line-height: 1.38; }
+  [data-skin="sunset"] .heading-row, [data-skin="sunset"] .filters,
+  [data-skin="sunset"] .result-note { padding-inline: .78rem; }
+}
+@media (prefers-color-scheme: dark) {
+  body[data-skin="sunset"] {
+    --paper: #23151f; --ink: #fff3ec; --muted: #f0d9dc; --surface: #35232f;
+    --accent: #ffbaae; --accent-strong: #ffc3a0; --accent-tint: #603144;
+    --sea: #ffddae; --sea-tint: #603d3c; --lilac: #f3cef4; --lilac-tint: #55384f;
+    --edge: #987280; --line: #805966; --focus: #ffe5aa; --on-active: #321a28;
+    --glass: rgb(48 28 43 / .91); --card-glass: rgb(48 28 42 / .94);
+    --sea-glass: rgb(76 43 49 / .96); --lilac-glass: rgb(72 43 65 / .96);
+    --camera-rim: rgb(255 220 216 / .28);
+  }
+}
+@media (hover: hover) {
+  [data-skin="sunset"] .action:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  [data-skin="sunset"] .detail-toggle:hover { color: var(--accent-strong); background: var(--accent-tint); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  body[data-skin="sunset"] {
+    --glass: var(--surface); --card-glass: var(--surface); --hero-scrim: #352030;
+    --sea-glass: var(--sea-tint); --lilac-glass: var(--lilac-tint);
+  }
+  [data-skin="sunset"] .cover-copy, [data-skin="sunset"] .brand {
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+  }
+}

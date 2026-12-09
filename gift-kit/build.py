@@ -20,6 +20,7 @@ DEFAULT_ART = "Abstract field-guide print with a warm sun and layered hills."
 MODES = ("walking", "driving", "bicycling", "transit")
 SAFE_ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 PUBLIC_URL = "https://www.google.com/maps/dir/?"
+THEME_COLORS = {"": ("#fff6e9", "#241d25"), "sunset": ("#fff4e9", "#23151f")}
 
 
 def need(obj, key):
@@ -60,6 +61,10 @@ def decode_source(config):
     settings.setdefault("heroAlt", DEFAULT_ART)
     if not all(isinstance(val, str) for key, val in settings.items() if key != "categoryOrder"):
         raise ValueError("Guide labels must be text")
+    if settings.get("skin", "") not in ("", "sunset"):
+        raise ValueError("guide.skin can be sunset or omitted")
+    if settings.get("skin") == "sunset" and not config.get("cover"):
+        raise ValueError("Add a local cover image to use the sunset background")
     def directions(stops):
         params = {"api": "1", "origin": query, "destination": stops[-1], "travelmode": mode}
         if len(stops) > 1:
@@ -170,8 +175,21 @@ class Page(HTMLParser):
             return
         if tag == "html":
             attrs["lang"] = self.language
+        if tag == "body":
+            attrs.pop("data-skin", None)
+            style = [item for item in attrs.pop("style", "").split(";")
+                     if item.strip() and item.split(":", 1)[0].strip() != "--guide-backdrop"]
+            if self.settings.get("skin") == "sunset":
+                attrs["data-skin"] = "sunset"
+                style.append(f"--guide-backdrop:url('{self.hero}')")
+            if style:
+                attrs["style"] = ";".join(style)
         if "cover-image" in attrs.get("class", "").split():
+            attrs.pop("width", None)
+            attrs.pop("height", None)
             attrs.update(src=self.hero, alt=self.settings["heroAlt"])
+            if self.hero == "share.png":
+                attrs.update(width="1000", height="530")
         if tag == "a" and "brand" in attrs.get("class", "").split():
             attrs["aria-label"] = self.data["name"] + " home"
         self.output.append("<" + tag + "".join(" " + name + ('="' + escape(value, quote=True) + '"' if value is not None else "") for name, value in attrs.items()) + ">")
@@ -192,7 +210,8 @@ class Page(HTMLParser):
                 return
         if tag == "head":
             name, desc = escape(self.data["name"], quote=True), escape(self.settings["subtitle"], quote=True)
-            self.output.extend(['<meta name="theme-color" content="#fff6e9" media="(prefers-color-scheme: light)">','<meta name="theme-color" content="#241d25" media="(prefers-color-scheme: dark)">', f'<meta name="description" content="{desc}">',f'<meta property="og:title" content="{name}">',
+            light, dark = THEME_COLORS[self.settings.get("skin", "")]
+            self.output.extend([f'<meta name="theme-color" content="{light}" media="(prefers-color-scheme: light)">',f'<meta name="theme-color" content="{dark}" media="(prefers-color-scheme: dark)">', f'<meta name="description" content="{desc}">',f'<meta property="og:title" content="{name}">',
                                 f'<meta property="og:description" content="{desc}">','<meta property="og:type" content="website">'])
             if self.public_url:
                 base = escape(self.public_url, quote=True)
@@ -270,8 +289,9 @@ def build(config_path, output, runtime, public_url):
         if size != 180:
             icons.append(dict(src=file, sizes=f"{size}x{size}", type="image/png", purpose="any"))
     settings = data["guide"]
+    theme_color = THEME_COLORS[settings.get("skin", "")][0]
     manifest = dict(id="./",name=data["name"],short_name=settings["monogram"],description=settings["subtitle"],
-                    lang=language, scope="./",start_url="./",display="standalone",background_color="#fff6e9",theme_color="#fff6e9",icons=icons)
+                    lang=language, scope="./",start_url="./",display="standalone",background_color=theme_color,theme_color=theme_color,icons=icons)
     files["manifest.webmanifest"] = json.dumps(manifest,ensure_ascii=False,indent=2).encode()
     files["data.js"] = ("window.COAST_DATA = " + json.dumps(data,ensure_ascii=False,indent=2) + ";\n").encode()
     page = Page(data,hero,public_url,language)

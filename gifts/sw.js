@@ -1,6 +1,6 @@
 const prefix = 'ccc-field-guide:' + self.registration.scope + ':';
-const cacheName = prefix + 'e7d351bfe572';
-const assets = ["index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "hero.webp", "icon-180.png", "icon-192.png", "icon-512.png"];
+const cacheName = prefix + '1180224df5e6';
+const assets = ["index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "sunset.jpg", "icon-180.png", "icon-192.png", "icon-512.png"];
 const local = file => new URL(file, self.registration.scope).href;
 const assetUrls = new Set(assets.map(local));
 self.addEventListener('install', event => {
