@@ -1,5 +1,5 @@
 window.COAST_DATA = {
-  "name": "Catherine’s Curious Coast",
+  "name": "Catherine’s Coastal Compass",
   "places": [
     {
       "id": "terrigal-haven",

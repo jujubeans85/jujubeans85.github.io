@@ -1,5 +1,5 @@
 const prefix = 'ccc-field-guide:' + self.registration.scope + ':';
-const cacheName = prefix + '4852865bdd26';
+const cacheName = prefix + 'b767f794903b';
 const assets = ["index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "hero.webp", "icon-180.png", "icon-192.png", "icon-512.png"];
 const local = file => new URL(file, self.registration.scope).href;
 const assetUrls = new Set(assets.map(local));
