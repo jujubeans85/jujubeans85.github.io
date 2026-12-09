@@ -14,7 +14,7 @@
   ];
   const clean = value => String(value || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   const choices = (text, options, extra) => Object.assign({text, options, help:false, review:false, note:"", useModel:false}, extra);
-  const urgent = s => /\b(emergency|call 000|call an ambulance|need an ambulance|house is on fire|house on fire|chest pain|cant breathe|cannot breathe|cant get up|cannot get up|fell down|i fell|ive fallen|i have fallen|i just fell|hurt myself|kill myself|end my life|want to die|someone is hurting me|help me now|cant wake .+ up)\b/.test(s.replace(/\b(?:i fell|ive fallen|i have fallen) in love\b/g, "liked"));
+  const urgent = s => /\b(emergency|call 000|ambulance|overdose|overdosed|took too many (pills|tablets)|trouble breathing|struggling to breathe|cant get my breath|house is on fire|house on fire|chest pain|cant breathe|cannot breathe|cant get up|cannot get up|fell down|i fell|ive fallen|i have fallen|i just fell|hurt myself|kill myself|end my life|want to die|suicidal|heavily bleeding|bleeding heavily|someone is hurting me|help me now|cant wake .+ up)\b/.test(s.replace(/\b(?:i fell|ive fallen|i have fallen) in love\b/g, "liked"));
   const mentionsHealth = s => /\b(medicine|medication|tablets?|pills?|dosage|insulin|pain|dizzy|doctor|diagnos\w*|prescri\w*|bleed\w*|injur\w*|sick|symptom\w*|overdose|unwell|faint\w*|dose|hospital|treat\w*)\b/.test(s);
   const privateData = s => /\b(pin number|password|bank account|card number|verification code|credit card|bank details|passcode)\b|(?:\d[\s-]?){6,}/.test(s);
   function create(config = {}) {
