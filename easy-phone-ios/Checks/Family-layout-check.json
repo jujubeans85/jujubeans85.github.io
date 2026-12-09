@@ -11,6 +11,7 @@
     "tiles":[
       {"id":"custom-chat","action":"chat","label":"Tea time","icon":"star","size":"wide"},
       {"id":"no-longer-here","action":"call/vip-missing","label":"Old label","icon":"heart","size":"wide"},
+      {"id":"text","action":"messages","label":"","icon":"message","size":"wide"},
       {"id":"in-storage","action":"hidden","label":"","icon":"auto","size":"regular"}
     ]
   }

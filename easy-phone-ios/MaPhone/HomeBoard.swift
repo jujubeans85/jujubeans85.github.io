@@ -175,6 +175,7 @@ struct HomeBoard: View {
         case "phone": return "Open the phone keypad."
         case "contacts": return "Open your contacts."
         case "chat": return "Open the chat companion."
+        case "messages": return "Open Messages on this iPhone."
         default: return ""
         }
     }

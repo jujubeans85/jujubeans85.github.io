@@ -7,6 +7,7 @@ struct PhoneBackup: Codable {
     var version = 1
     var people: [PhonePerson]
     var layout: PhoneLayout? = nil
+    var defaultLayoutRevision: Int? = nil
 
     static let slots = [("slot1", "Contact 1"), ("slot2", "Contact 2"),
                         ("slot3", "Contact 3"), ("primary", "My person")]
@@ -20,7 +21,7 @@ struct PhoneBackup: Codable {
     }
 
     static func external(_ people: [PhonePerson], layout: PhoneLayout) -> PhoneBackup {
-        PhoneBackup(version: 2, people: people, layout: layout)
+        PhoneBackup(version: 2, people: people, layout: layout, defaultLayoutRevision: 2)
     }
     func validatedLayout() throws -> PhoneLayout? {
         if version == 1 { return nil }
@@ -79,12 +80,18 @@ final class PhoneConfiguration: ObservableObject {
             guard let data = defaults.data(forKey: key) else { return nil }
             return try? JSONDecoder().decode(PhoneBackup.self, from: data)
         }
-        for backup in stored + [PhoneBackup.packagedProfile].compactMap({ $0 }) {
+        let candidates = stored + [PhoneBackup.packagedProfile].compactMap({ $0 })
+        for (index, backup) in candidates.enumerated() {
             guard let saved = try? backup.validatedPeople() else { continue }
             do {
                 let savedLayout = try backup.validatedLayout()
                 people = saved
-                if let savedLayout { layout = savedLayout }
+                if let savedLayout {
+                    let needsUpgrade = index < stored.count && (backup.defaultLayoutRevision ?? 1) < 2
+                    let upgraded = needsUpgrade ? savedLayout.addingMessagesToOriginalHome(appTitle: layout.title) : savedLayout
+                    layout = upgraded
+                    if upgraded != savedLayout { try store(.external(saved, layout: upgraded)) }
+                }
                 break
             } catch { continue }
         }

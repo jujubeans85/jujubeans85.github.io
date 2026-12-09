@@ -9,6 +9,8 @@ The Xcode project includes its source files, icon, offline conversation script a
 
 The project uses Apple system frameworks. There are no package dependencies, server credentials, test phone numbers, or signing certificates in the project. The Simulator can exercise navigation, chat, contact entry and configuration. Check the torch, calls, SMS, radio, Siri keyboard dictation and Assistive Access on your family member’s iPhone. Use your own second phone for calling and texting during setup.
 
+**Text messages** asks iOS to open Messages. iOS chooses the opening screen. If the handoff is blocked and this iPhone can compose a message, the app offers a blank new text. To read replies in Assistive Access, include Apple Messages in its allowed apps.
+
 The Info.plist opts into full-screen presentation above the system Back button in Assistive Access. The final tap to start a call or send a message belongs to iOS or to the person using the device. If system app handoffs are restricted in Assistive Access, use its **Calls** and **Messages** apps and configure allowed contacts there. The acceptance test in the setup guide covers these handoffs.
 
 [Apple’s guide to running your app on a device](https://developer.apple.com/documentation/xcode/running-your-app-in-simulator-or-on-a-device) · [Assistive Access design](https://developer.apple.com/documentation/accessibility/optimizing-your-app-for-assistive-access)

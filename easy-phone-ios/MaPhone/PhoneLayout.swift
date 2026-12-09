@@ -7,8 +7,8 @@ struct LayoutTile: Identifiable, Codable, Equatable {
     var icon: String
     var size: String
 
-    static let actions = ["help", "contacts", "torch", "radio", "chat", "phone", "google", "hidden"]
-    static let icons = ["auto", "phone", "people", "help", "light", "radio", "chat", "google", "home", "heart", "star"]
+    static let actions = ["help", "contacts", "torch", "radio", "chat", "messages", "phone", "google", "hidden"]
+    static let icons = ["auto", "phone", "people", "help", "light", "radio", "chat", "message", "google", "home", "heart", "star"]
     static let sizes = ["regular", "wide", "compact"]
 
     var contactID: String? {
@@ -28,6 +28,7 @@ struct LayoutTile: Identifiable, Codable, Equatable {
         case "torch": return "Torch"
         case "radio": return "2GB radio"
         case "chat": return "Chat"
+        case "messages": return "Text messages"
         case "phone": return "Phone"
         case "google": return "Google"
         default: return "Hidden"
@@ -42,6 +43,7 @@ struct LayoutTile: Identifiable, Codable, Equatable {
         case "torch", "light": return "flashlight.off.fill"
         case "radio": return "radio.fill"
         case "chat": return "bubble.left.and.bubble.right.fill"
+        case "messages", "message": return "message.fill"
         case "google": return "magnifyingglass"
         case "home": return "house.fill"
         case "heart": return "heart.fill"
@@ -95,7 +97,7 @@ struct PhoneLayout: Codable, Equatable {
     static let sizes = ["standard", "large", "largest"]
     static let presetNames = ["Everyday", "Big and bold", "Fewer choices"]
 
-    static let standard: PhoneLayout = {
+    private static let originalEveryday: PhoneLayout = {
         let actions = ["help", "call/slot1", "call/slot2", "call/slot3", "contacts", "torch", "radio", "call/primary", "chat", "phone", "google"]
         let tiles = actions.enumerated().map { index, action in
             LayoutTile(id: "tile\(index + 1)", action: action, label: "", icon: "auto",
@@ -103,6 +105,23 @@ struct PhoneLayout: Codable, Equatable {
         }
         return PhoneLayout(title: "My phone", theme: "familiar", textSize: "standard", targetSize: "standard", tiles: tiles)
     }()
+
+    static let standard: PhoneLayout = {
+        var layout = originalEveryday
+        layout.tiles.append(LayoutTile(id: "tile12", action: "messages", label: "", icon: "auto", size: "regular"))
+        return layout
+    }()
+
+    /// Only update an unedited copy of the previous built-in home already on this device.
+    func addingMessagesToOriginalHome(appTitle: String) -> PhoneLayout {
+        guard title == Self.originalEveryday.title || title == appTitle else { return self }
+        var original = Self.originalEveryday
+        original.title = title
+        guard self == original else { return self }
+        var updated = Self.standard
+        updated.title = title
+        return updated
+    }
 
     static func preset(_ name: String) -> PhoneLayout {
         var layout = standard

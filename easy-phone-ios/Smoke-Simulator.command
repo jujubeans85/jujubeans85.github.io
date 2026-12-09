@@ -84,7 +84,7 @@ cp Checks/Family-layout-check.json "$custom_app/Family.json"
 xcrun simctl install "$device" "$custom_app"
 launch_screen "$custom_id" "$output/custom-screen.png" "$output/custom-visible-text.txt"
 tr '\n' ' ' < "$output/custom-visible-text.txt" > "$work_dir/custom-labels.txt"
-for expected in 'Kitchen phone' 'Emergency' 'Tea time' 'Choose a contact'; do
+for expected in 'Kitchen phone' 'Emergency' 'Tea time' 'Choose a contact' 'Text messages'; do
   if ! grep -Fiq "$expected" "$work_dir/custom-labels.txt"; then
     echo "Custom screen is missing $expected" >&2
     cat "$output/custom-visible-text.txt" >&2

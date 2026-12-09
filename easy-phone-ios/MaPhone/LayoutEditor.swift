@@ -297,6 +297,7 @@ private struct TileOptions: View {
         let builtins = [
             LayoutChoice("help", "Emergency options"), LayoutChoice("contacts", "Contacts"),
             LayoutChoice("torch", "Torch"), LayoutChoice("radio", "2GB radio"), LayoutChoice("chat", "Chat"),
+            LayoutChoice("messages", "Text messages"),
             LayoutChoice("phone", "Phone keypad"), LayoutChoice("google", "Google"),
             LayoutChoice("hidden", "Hide this button")
         ]
@@ -322,6 +323,7 @@ private struct TileOptions: View {
                         LayoutChoice("people", "People"), LayoutChoice("help", "Medical cross"),
                         LayoutChoice("light", "Torch"), LayoutChoice("radio", "Radio"),
                         LayoutChoice("chat", "Speech bubbles"), LayoutChoice("google", "Magnifier"),
+                        LayoutChoice("message", "Message bubble"),
                         LayoutChoice("home", "House"), LayoutChoice("heart", "Heart"), LayoutChoice("star", "Star")
                     ])
                     ChoiceMenu(title: "Width", value: $tile.size, choices: [

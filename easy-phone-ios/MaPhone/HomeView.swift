@@ -17,14 +17,27 @@ struct HomeView: View {
     @StateObject private var device = DeviceServices()
     @State private var sheet: PhonePanel?
     @State private var notice: HomeNotice?
+    @State private var textFailed = false
 
     var body: some View {
         HomeBoard(layout: layout, people: people, preview: false,
                   onSettings: settings, onTile: activate, torchOn: device.torchOn, radioStatus: device.radio,
                   footer: AnyView(errors))
-        .sheet(item: $sheet) { selected in
-            PhonePanelView(panel: selected, people: people, beforeCall: device.stopRadio)
-                .dynamicTypeSize(layout.minimumTypeSize...)
+        .sheet(item: $sheet, onDismiss: {
+            if textFailed {
+                textFailed = false
+                notice = HomeNotice("Message could not be sent", "Check your connection and try again.")
+            }
+        }) { selected in
+            if selected == .newText {
+                MessageEditor(draft: MessageDraft(recipients: [], body: "")) { result in
+                    textFailed = result == .failed
+                    sheet = nil
+                }
+            } else {
+                PhonePanelView(panel: selected, people: people, beforeCall: device.stopRadio)
+                    .dynamicTypeSize(layout.minimumTypeSize...)
+            }
         }
         .alert(item: $notice) { $0.alert }
         .onReceive(NotificationCenter.default.publisher(for: .showPhoneHelp)) { _ in sheet = .emergency }
@@ -53,6 +66,7 @@ struct HomeView: View {
         case "help": sheet = .emergency
         case "contacts": sheet = .contacts
         case "phone": sheet = .keypad
+        case "messages": openMessages()
         case "google": openWebsite("https://www.google.com.au/")
         case "chat": device.stopRadio(); chat()
         case "torch": device.torchError = nil; device.toggleTorch()
@@ -84,10 +98,24 @@ struct HomeView: View {
         }
     }
 
+    private func openMessages() {
+        guard let url = URL(string: "sms:") else { return }
+        device.stopRadio()
+        openURL(url) { opened in
+            guard !opened else { return }
+            if MFMessageComposeViewController.canSendText() {
+                notice = HomeNotice("Messages did not open", "Write a new text here, or go back. To read replies, open Messages from the iPhone Home Screen.",
+                                    action: .default(Text("Write a new text")) { sheet = .newText })
+            } else {
+                notice = HomeNotice("Messages did not open", "Open Messages from the iPhone Home Screen. In Assistive Access, ask your helper to add Messages if it is missing.")
+            }
+        }
+    }
+
 }
 
 private enum PhonePanel: String, Identifiable {
-    case emergency, contacts, keypad
+    case emergency, contacts, keypad, newText
     var id: Self { self }
 }
 
@@ -95,9 +123,17 @@ private struct HomeNotice: Identifiable {
     let id = UUID()
     let title: String
     let message: String
+    let action: Alert.Button?
 
-    init(_ title: String, _ message: String) { self.title = title; self.message = message }
-    var alert: Alert { Alert(title: Text(title), message: Text(message), dismissButton: .default(Text("OK"))) }
+    init(_ title: String, _ message: String, action: Alert.Button? = nil) {
+        self.title = title; self.message = message; self.action = action
+    }
+    var alert: Alert {
+        if let action {
+            return Alert(title: Text(title), message: Text(message), primaryButton: action, secondaryButton: .cancel(Text("Back")))
+        }
+        return Alert(title: Text(title), message: Text(message), dismissButton: .default(Text("OK")))
+    }
 }
 
 @MainActor
@@ -135,6 +171,7 @@ private struct PhonePanelView: View {
                     case .emergency: emergency
                     case .contacts: contacts
                     case .keypad: keypad
+                    case .newText: EmptyView() // HomeView presents the system composer directly.
                     }
                 }
                 .padding()
