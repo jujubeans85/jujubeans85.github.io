@@ -63,6 +63,24 @@ enum LayoutProblem: LocalizedError {
 struct LayoutTemplate: Codable {
     var format: String
     var layout: PhoneLayout
+
+    static func forSharing(_ draft: PhoneLayout) throws -> LayoutTemplate {
+        LayoutTemplate(format: "easy-phone-layout", layout: try draft.validated().genericTemplate())
+    }
+
+    /// Messages carries a web draft in the fragment; longer designs travel as JSON files.
+    var webDraftURL: URL? {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        guard let data = try? encoder.encode(self) else { return nil }
+        let encoded = data.base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
+        let link = "https://jujubeans85.github.io/easy-phone/#layout=" + encoded
+        guard link.utf8.count <= 4000 else { return nil }
+        return URL(string: link)
+    }
 }
 
 struct PhoneLayout: Codable, Equatable {

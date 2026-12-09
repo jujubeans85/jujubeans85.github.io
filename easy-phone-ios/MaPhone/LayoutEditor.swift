@@ -225,10 +225,20 @@ struct LayoutEditor: View {
 
     @ViewBuilder private var sharing: some View {
         Section {
+            if let template = try? LayoutTemplate.forSharing(draft) {
+                if let url = template.webDraftURL {
+                    ShareLink(item: url) {
+                        Label("Share a preview link", systemImage: "square.and.arrow.up")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityHint("Opens the iPhone share sheet. The recipient can preview and save a copy of this design.")
+                } else {
+                    Text("This design is too long for a message link. Export the layout template to share it as a file.")
+                }
+            }
             Button("Export layout template") {
                 do {
-                    let clean = try draft.validated()
-                    let template = LayoutTemplate(format: "easy-phone-layout", layout: clean.genericTemplate())
+                    let template = try LayoutTemplate.forSharing(draft)
                     let encoder = JSONEncoder()
                     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
                     file = try ContactFile(data: encoder.encode(template))
@@ -238,7 +248,7 @@ struct LayoutEditor: View {
             Button("Import layout template") { importing = true }
             Button("Return to saved layout") { reverting = true }
         } header: { Text("Reuse this design") } footer: {
-            Text("The template includes anything you type into titles and labels. Contacts and chats stay on this phone. Use Phone setup for a private backup with numbers.")
+            Text("The link opens a draft in the browser. The recipient taps Save to use it. Your titles and labels are included. The contact list, numbers from contacts and chats stay on this phone.")
         }
     }
 
@@ -253,7 +263,7 @@ struct LayoutEditor: View {
             guard data.count <= 96_000 else { show("This file is too large for a layout template."); return }
             let template = try JSONDecoder().decode(LayoutTemplate.self, from: data)
             guard template.format == "easy-phone-layout" else { show("Choose an exported phone layout template."); return }
-            importCandidate = try template.layout.validated()
+            importCandidate = try LayoutTemplate.forSharing(template.layout).layout
             confirmImport = true
         } catch { report(error) }
     }
