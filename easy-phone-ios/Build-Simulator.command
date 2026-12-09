@@ -23,7 +23,9 @@ test -f "$app_path/Family.json"
 test -f "$app_path/PrivacyInfo.xcprivacy"
 echo "Simulator app built at $app_path"
 
-if [ "${1:-}" = "--open" ]; then
+if [ "${1:-}" = "--smoke" ]; then
+  bash Smoke-Simulator.command "$app_path" "${MA_PHONE_SMOKE_OUTPUT:-$build_dir/Smoke}"
+elif [ "${1:-}" = "--open" ]; then
   xcrun simctl install booted "$app_path"
   bundle_id="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app_path/Info.plist")"
   xcrun simctl launch booted "$bundle_id"

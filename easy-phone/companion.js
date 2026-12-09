@@ -10,7 +10,24 @@
     "The garden fork has asked for a day off. It’s been under a lot of mulch.",
     "My new book about glue is magnificent. I simply can’t put it down.",
     "I asked the calendar for a date. It offered me the whole month.",
-    "I used to be a baker. I kneaded a change."
+    "I used to be a baker. I kneaded a change.",
+    "I packed a picnic for two. The seagull and I disagree about who the second person was.",
+    "The tide and I have a very easy friendship. It comes round twice a day and never stays for washing up.",
+    "The magpie does a marvellous dawn concert. I just wish it sold tickets to the afternoon show.",
+    "I asked the radio for something quiet. It put on an ad for power tools.",
+    "Someone said to let the tea draw. I’ve left it a pencil and gone for a biscuit.",
+    "I made a list of things to do in the garden. So far I’ve done the sitting-down-to-make-a-list part.",
+    "My neighbour grows prizewinning herbs. I asked how she finds the thyme.",
+    "I tried a new recipe. It said ‘serves four’. We’ll never know. There were only two of us.",
+    "My beach towel has a special talent. It can bring home half the beach.",
+    "I put a biscuit aside for later. Turns out later was about eleven seconds away.",
+    "I gave the washing line the day off. It looked a bit highly strung.",
+    "The crossword wanted four letters for ‘relax’. I put it down. Seemed close enough.",
+    "A kookaburra laughed just as I sat on the folding chair. I got up and checked every hinge.",
+    "The pelican and I had lunch by the water. Splendid company, but you should have seen the size of the bill.",
+    "I’ve mastered the trick to folding a fitted sheet. Call it abstract art.",
+    "I planted a row of mint and gave it a corner of the garden. It appears to have read that as a starting point.",
+    "A friend asked if I could keep a pot plant alive. I said, ‘How long are you going away?’"
   ];
   const clean = value => String(value || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   const choices = (text, options, extra) => Object.assign({text, options, help:false, review:false, note:"", useModel:false}, extra);
@@ -31,7 +48,10 @@
     let lastReply = null;
     let lastSuggestions = [];
     let noSuggestions = false;
-    let jokeIndex = 0;
+    const today = new Date();
+    // Use the local calendar date even across DST changes. The launch-day joke starts the cycle.
+    const day = (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(2026, 11, 9)) / 86400000;
+    let jokeIndex = ((day % jokes.length) + jokes.length) % jokes.length;
     function setTopic(name) { topic = name; stage = 0; }
     function joke() {
       setTopic("jokes");

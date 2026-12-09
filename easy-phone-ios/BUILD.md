@@ -3,7 +3,7 @@
 The Xcode project includes its source files, icon, offline conversation script and shared MaPhone scheme. Its minimum device version is iOS 17. Open the folder as a complete unit. The simulator build needs no Apple account.
 
 1. Open **MaPhone.xcodeproj** in Xcode. Use Xcode 26 or later for the current iPhone SDK and install the iOS platform if Xcode asks.
-2. Select **MaPhone** and an **iPhone simulator** in the toolbar. Click **Run**. You can also double-click **Build-Simulator.command** to compile and check the bundle. Running `bash Build-Simulator.command --open` from this directory also installs the app on an already-booted simulator.
+2. Select **MaPhone** and an **iPhone simulator** in the toolbar. Click **Run**. You can also double-click **Build-Simulator.command** to compile and check the bundle. Running `bash Build-Simulator.command --smoke` also selects an available iPhone simulator, boots it, launches the app, checks that it stays open, and confirms visible home controls from its screenshot. The script prints the folder containing the PNG and zipped simulator app. Running `bash Build-Simulator.command --open` from this directory also installs the app on an already-booted simulator.
 3. For a real phone, connect the unlocked iPhone to the Mac and trust the Mac when asked. Select the **MaPhone** project, select its **MaPhone** target, then open **Signing & Capabilities**. Choose your own development team and a unique bundle identifier. Use the same team and identifier for future updates.
 4. Choose the connected iPhone as the destination and click **Run**. Follow Xcode’s prompt to enable Developer Mode on the test phone if needed. For ongoing family use, see the distribution options and acceptance test in the top-level setup guide.
 

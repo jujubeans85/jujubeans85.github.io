@@ -24,8 +24,18 @@ jobs:
           persist-credentials: false
       - name: Show toolchain
         run: xcodebuild -version
-      - name: Build simulator app and verify bundled resources
-        run: bash Build-Simulator.command
+      - name: Build and launch simulator app
+        env:
+          MA_PHONE_SMOKE_OUTPUT: ${{ runner.temp }}/easy-phone-smoke
+        run: bash Build-Simulator.command --smoke
+      - name: Upload simulator app and first screen
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Easy-Phone-Simulator
+          path: ${{ runner.temp }}/easy-phone-smoke/
+          retention-days: 7
+          if-no-files-found: warn
       - name: Build unsigned iPhone release
         run: |
           xcodebuild build -project MaPhone.xcodeproj -scheme MaPhone -configuration Release \
