@@ -1,6 +1,6 @@
 'use strict';
 const prefix='easy-phone:'+self.registration.scope+':';
-const cacheName=prefix+'ab5e7765c58d';
+const cacheName=prefix+'14ccfbf4503c';
 const assets=['./','./index.html','./styles.css','./builder.css','./layout.js','./builder.js','./design-guide.html','./phone.js','./companion.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 const url=file=>new URL(file,self.registration.scope).href;
 const urls=assets.map(url);

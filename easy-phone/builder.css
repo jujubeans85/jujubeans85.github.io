@@ -44,6 +44,7 @@ header .bar h1 {min-width:0}
   min-width:0;min-height:var(--box);border-radius:var(--round);padding:.75rem .9rem;text-align:left;
 }
 .home-tile .tile-text {min-width:0;max-width:100%}
+a.home-tile {text-decoration:none}
 .home-tile b,.builder-preview .home-tile b {display:block;color:inherit;overflow-wrap:anywhere;line-height:1.14}
 .home-tile .tile-text small {display:block;margin-top:3px;font-size:.92rem;font-weight:500}
 .home-tile.sz-wide {grid-column:1/-1;flex-direction:row;justify-content:flex-start;align-items:center;gap:.85rem}

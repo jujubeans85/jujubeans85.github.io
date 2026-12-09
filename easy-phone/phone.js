@@ -53,11 +53,17 @@
     const existing=localStorage.getItem(DB);
     if(existing){
       const file=JSON.parse(existing);people=decodeProfile(file);
-      if(file.version===2)layout=PhoneLayout.read(file.layout);
+      if(file.version===2){
+        layout=PhoneLayout.read(file.layout);
+        if(file.defaultLayoutRevision==null && PhoneLayout.isOriginalInstalledLayout(layout)){
+          layout=PhoneLayout.withMessages(layout);
+          try{save(people,layout);}catch(err){storageWarning=err.message;}
+        }
+      }
     }
   }catch{storageWarning='There was a problem reading this phone setup. Open Phone setup to restore your backup.';}
   function save(next,nextLayout=layout){
-    try{localStorage.setItem(DB,JSON.stringify({version:2,people:next,layout:nextLayout}));}
+    try{localStorage.setItem(DB,JSON.stringify({version:2,defaultLayoutRevision:2,people:next,layout:nextLayout}));}
     catch{throw Error('This browser could not save the changes. Try Safari outside Private Browsing.');}
     people=next;layout=nextLayout;
   }
@@ -93,12 +99,14 @@
       const caller=t.action.startsWith('call/'),p=caller?person(t.action.slice(5)):null;
       const isHelp=t.action==='help',name=PhoneLayout.caption(t,people);
       const iconName=t.icon==='auto'&&caller&&!p?'people':PhoneLayout.symbol(t);
-      const visual=t.icon==='auto'&&caller&&p&&t.size!=='compact'?portrait(p,slots.indexOf(p.id)+1):utility(iconName,iconName);
+      const visual=t.icon==='auto'&&caller&&p&&t.size!=='compact'?portrait(p,slots.indexOf(p.id)+1):utility(iconName,iconName==='message'?'text-message':iconName);
       const action=caller&&!p?'contacts':t.action;
       const meta=isHelp?'<small>'+(t.size==='wide'?'Call 000 or tell someone':'Call 000')+'</small>':'';
       const css='home-tile tile sz-'+t.size+(isHelp?' emergency-tile':'')+(t.action==='chat'?' chat-tile':'')+(t.action==='torch'?' torch-tile':'')+(t.action==='radio'?' radio-tile':'');
       const content=visual+'<span class="tile-text"><b>'+escape(name)+'</b>'+meta+'</span>';
-      return preview?'<div class="'+css+'">'+content+'</div>':button(content,action,css,'data-tile="'+escape(t.id)+'"');
+      if(preview)return '<div class="'+css+'">'+content+'</div>';
+      if(action==='messages')return '<a class="'+css+'" data-tile="'+escape(t.id)+'" href="sms:">'+content+'</a>';
+      return button(content,action,css,'data-tile="'+escape(t.id)+'"');
     }).join('')+'</div>';
   }
   function home(){
@@ -106,9 +114,15 @@
     return homeTiles(layout);
   }
   function page(title,body){return '<h1 class="page-title">'+escape(title)+'</h1><div class="stack">'+body+'</div>';}
+  const hasMessages=()=>layout.tiles.some(t=>t.action==='messages');
+  function addMessages(){
+    if(hasMessages())return page('Text messages is on your phone',backToHome());
+    if(layout.tiles.length>=20)return page('Your screen has 20 boxes','<p class="panel">Choose a box in Phone builder and change its function to Text messages.</p>'+button('Open Phone builder','builder','action')+backToHome());
+    return page('Add Text messages?','<p class="panel">Add a button at the end of your screen. It opens the phone’s messaging app.</p>'+button(icon('message')+' Add Text messages','save-messages','action')+backToHome());
+  }
   function setup(){
     const list=people.map(p=>button('<span><b>'+escape(p.name)+'</b><br><span class="hint">'+escape(p.number||'Add a number')+(p.notify?' · Helper':'')+'</span></span>'+icon('next'),'edit/'+p.id,'person')).join('');
-    return page('Phone setup',button(icon('settings')+' Phone builder','builder','action')+'<div class="panel"><h2>People on this phone</h2><p>Choose a name to enter their number. Assign people to home buttons in Phone builder.</p></div><div class="stack">'+list+'</div>'
+    return page('Phone setup',button(icon('settings')+' Phone builder','builder','action')+(hasMessages()?'':button(icon('message')+' Add Text messages','add-messages','quiet'))+'<div class="panel"><h2>People on this phone</h2><p>Choose a name to enter their number. Assign people to home buttons in Phone builder.</p></div><div class="stack">'+list+'</div>'
       +(people.length<15?button('Add a person','new','action'):'<p>All 15 places are in use.</p>')
       +'<section class="panel stack"><h2>Keep a backup</h2><p>This private file includes your contacts, numbers, helper choices and home layout. Keep it somewhere safe before a reset.</p>'
       +button('Save private phone backup','export','quiet')+'<label class="filelabel">Choose a backup to restore<input id="import" type="file" accept="application/json,.json" aria-label="Choose contacts backup"></label></section>'
@@ -224,7 +238,7 @@
     if(r==='home') main.innerHTML=home();
     else{
       header.innerHTML=button(icon('back')+' Back','back','back')+button(icon('home')+' My phone','home','settings');
-      const screens={setup,contacts,help,helpers,phone,radio,torch,google,chat,builder:()=>editor.errorBox(signals.error)+editor.screen(),'builder-preview':()=>editor.errorBox()+editor.preview()};
+      const screens={setup,contacts,help,helpers,phone,radio,torch,google,chat,'add-messages':addMessages,builder:()=>editor.errorBox(signals.error)+editor.screen(),'builder-preview':()=>editor.errorBox()+editor.preview()};
       const body=screen==='call'?call(id):screen==='edit'?edit(id):screen==='new'?edit('new'):screen==='message'?draft(id,false):screen==='note'?draft('primary',true):screen==='dial'?dial(id)
         :screen==='restore'&&pendingProfile?page('Restore this phone setup?','<div class="panel"><h2>'+pendingProfile.people.length+' people</h2><p>'+(pendingProfile.withLayout?'This replaces your current contacts and layout.':'This older backup replaces contacts and keeps your current layout.')+'</p></div>'+button('Restore backup','commit-restore','action')+button('Keep current phone setup','setup','quiet'))
         :screen==='remove'&&person(id)&&!slots.includes(id)?page('Remove '+person(id).name+'?',button('Remove contact','delete/'+id,'action')+button('Keep contact','setup','quiet')):screens[screen]?screens[screen]():missing();
@@ -251,7 +265,11 @@
       try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(el.value);say('Copied. Open Messages, then paste.');}
       catch{el.focus();el.select();let copied=false;try{copied=document.execCommand('copy');}catch{}say(copied?'Copied. Open Messages, then paste.':'Your words are selected. Tap Copy, then open Messages.');}return;
     }
-    if(act==='export'){download({version:2,people,layout},'My-Phone-Private-Backup.json');return;}
+    if(act==='save-messages'){
+      try{save(people,PhoneLayout.withMessages(layout));nav('home',true);}
+      catch(err){say(err.message);}return;
+    }
+    if(act==='export'){download({version:2,defaultLayoutRevision:2,people,layout},'My-Phone-Private-Backup.json');return;}
     if(act==='commit-restore'){
       if(!pendingProfile)return;
       try{save(pendingProfile.people,pendingProfile.layout);editor.forget();pendingProfile=null;bot=null;helperDrafts.clear();noteDraft='';signals.notice='Phone setup restored.';nav('setup',true);}catch(err){say(err.message);}return;

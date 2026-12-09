@@ -1,20 +1,24 @@
 /* Portable screen layouts. Numbers, conversations and helper permissions belong to the phone profile. */
 (function (root) {
   'use strict';
-  const actions = {help:'Emergency',contacts:'Contacts',torch:'Torch',radio:'2GB radio',chat:'Chat',phone:'Phone',google:'Google',hidden:'Hidden'};
-  const icons = {auto:'Automatic',phone:'Handset',people:'People',help:'Cross',light:'Torch',radio:'Radio',chat:'Speech bubble',google:'Magnifier',home:'House',heart:'Heart',star:'Star'};
+  const actions = {help:'Emergency',contacts:'Contacts',torch:'Torch',radio:'2GB radio',chat:'Chat',phone:'Phone',google:'Google',messages:'Text messages',hidden:'Hidden'};
+  const icons = {auto:'Automatic',phone:'Handset',people:'People',help:'Cross',light:'Torch',radio:'Radio',chat:'Speech bubble',message:'Text message',google:'Magnifier',home:'House',heart:'Heart',star:'Star'};
   const themes = {familiar:'Familiar',contrast:'High contrast',calm:'Calm blue'};
   const sizes = {standard:'Standard',large:'Large',largest:'Extra large'};
   const widths = {compact:'Compact',regular:'Regular',wide:'Full row'};
   const slots = ['slot1','slot2','slot3','primary'];
-  const symbols = {help:'help',contacts:'people',torch:'light',radio:'radio',chat:'chat',phone:'phone',google:'google',hidden:'star'};
+  const symbols = {help:'help',contacts:'people',torch:'light',radio:'radio',chat:'chat',phone:'phone',google:'google',messages:'message',hidden:'star'};
   function tile(index,action,size='regular'){
     return {id:'tile'+index,action,label:'',icon:'auto',size};
   }
-  function preset(key='everyday') {
+  function originalLayout() {
     const order=['help','call/slot1','call/slot2','call/slot3','contacts','torch','radio','call/primary','chat','phone','google'];
-    const result={version:1,title:'My phone',theme:'familiar',textSize:'standard',targetSize:'standard',
+    return {version:1,title:'My phone',theme:'familiar',textSize:'standard',targetSize:'standard',
       tiles:order.map((action,i)=>tile(i+1,action,i===0?'wide':i>=7?'compact':'regular'))};
+  }
+  function preset(key='everyday') {
+    const result=originalLayout();
+    result.tiles.push(tile(12,'messages'));
     if(key==='bold'){
       result.theme='contrast';result.textSize='large';result.targetSize='large';
       result.tiles.forEach(t=>{if(t.size==='compact')t.size='regular';});
@@ -47,6 +51,19 @@
     exported.tiles=exported.tiles.map(t=>t.action.startsWith('call/')&&!slots.includes(t.action.slice(5))
       ?{...t,action:'contacts',label:'',icon:'auto'}:t);
     return {format:'easy-phone-layout',layout:exported};
+  }
+  // Apply new default buttons to the original installed layout only. Imported
+  // designs and any layout saved in the current editor are explicit choices.
+  function isOriginalInstalledLayout(layout){
+    return JSON.stringify(layout)===JSON.stringify(originalLayout());
+  }
+  function withMessages(layout){
+    if(layout.tiles.some(t=>t.action==='messages'))return layout;
+    if(layout.tiles.length>=20)throw Error('Your screen has 20 boxes. Open Phone builder and choose Text messages as the function for a box.');
+    const used=new Set(layout.tiles.map(t=>t.id));
+    let i=layout.tiles.length+1;
+    while(used.has('tile'+i))i++;
+    return {...layout,tiles:[...layout.tiles,tile(i,'messages')]};
   }
   const linkLimit=4000;
   function shareURL(layout,base){
@@ -87,7 +104,7 @@
     if(!list.some(t=>t.action==='help'))list.unshift(tile('fallback','help','wide'));
     return list;
   }
-  const api={actions,icons,themes,sizes,widths,slots,tile,preset,read,portable,shareURL,linkedLayout,caption,symbol,visible};
+  const api={actions,icons,themes,sizes,widths,slots,tile,preset,read,portable,isOriginalInstalledLayout,withMessages,shareURL,linkedLayout,caption,symbol,visible};
   root.PhoneLayout=api;
   if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof globalThis==='object'?globalThis:this);
