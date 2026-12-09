@@ -1,5 +1,29 @@
 window.COAST_DATA = {
   "name": "Catherine’s Coastal Compass",
+  "guide": {
+    "monogram": "CCC",
+    "guideLabel": "Field guide",
+    "region": "Central Coast, NSW",
+    "footerRegion": "Central Coast, New South Wales",
+    "subtitle": "Rock formations, quiet coves and picnic spots from Point Clare.",
+    "originLabel": "Point Clare Station",
+    "notesLabel": "Rock notes",
+    "notesHeading": "Read the rocks",
+    "routesHeading": "Routes from Point Clare",
+    "routeIntro": "Each route starts at Point Clare Station. Open a route for turn-by-turn driving directions.",
+    "notesFilter": "Rocks",
+    "notesSourceLabel": "Geology source",
+    "noteHeading": "What to look for",
+    "categoryOrder": [
+      "Rocks",
+      "Picnics",
+      "Beaches",
+      "Garden",
+      "Dams"
+    ],
+    "savedKey": "catherine-coast:places:v1",
+    "heroAlt": "Linocut illustration of sandstone layers beside a turquoise sea."
+  },
   "places": [
     {
       "id": "terrigal-haven",

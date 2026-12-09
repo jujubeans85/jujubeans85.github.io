@@ -1,0 +1,63 @@
+{
+  "name": "Melbourne Sketchbook",
+  "guide": {
+    "monogram": "MS",
+    "region": "Melbourne, Victoria",
+    "subtitle": "Two Swanston Street buildings to draw on a slow afternoon.",
+    "guideLabel": "Sketch guide",
+    "notesLabel": "Sketch notes",
+    "notesHeading": "Look before you draw",
+    "noteHeading": "Try a sketch",
+    "notesSourceLabel": "Building history",
+    "notesFilter": "Sketching",
+    "categoryOrder": ["Architecture", "Sketching"]
+  },
+  "origin": {
+    "label": "Flinders Street Station",
+    "mapQuery": "Flinders Street Station, Melbourne VIC, Australia",
+    "travelMode": "walking"
+  },
+  "places": [
+    {
+      "id": "town-hall",
+      "title": "Melbourne Town Hall",
+      "town": "Melbourne CBD",
+      "category": "Architecture",
+      "summary": "Take the clock tower as your first subject. Draw its silhouette before adding the windows.",
+      "arrival": "Head for the Swanston Street frontage at the corner of Collins Street.",
+      "access": "Exterior sketch from the public footpath.",
+      "destination": "Melbourne Town Hall, 90–130 Swanston Street, Melbourne VIC, Australia",
+      "source": "https://whatson.melbourne.vic.gov.au/things-to-do/melbourne-town-hall",
+      "note": "Draw the shadow under the portico with one dark patch. Leave the bright stone as bare paper."
+    },
+    {
+      "id": "state-library",
+      "title": "State Library Victoria",
+      "town": "Melbourne CBD",
+      "category": "Sketching",
+      "summary": "Use the rhythm of the columns to draw the Swanston Street portico.",
+      "arrival": "Find the library forecourt at 328 Swanston Street.",
+      "access": "Outdoor sketch from the forecourt.",
+      "destination": "State Library Victoria, 328 Swanston Street, Melbourne VIC, Australia",
+      "source": "https://www.slv.vic.gov.au/node/4823957",
+      "note": "Look at the gaps between columns. Drawing the gaps first can make the spacing easier to judge."
+    }
+  ],
+  "routes": [
+    {
+      "title": "A two-stop sketch walk",
+      "summary": "From Flinders Street Station, draw the Town Hall clock tower, then continue up Swanston Street to the library.",
+      "stops": ["town-hall", "state-library"]
+    }
+  ],
+  "notes": [
+    {
+      "term": "Negative space",
+      "description": "Choose one gap between solid shapes, such as the space between two columns. Sketch the outline of that gap to check the proportions."
+    },
+    {
+      "term": "Light and shadow",
+      "description": "Squint at a façade until only its strongest shapes remain. Block in one shadow and leave the sunlit surface as plain paper."
+    }
+  ]
+}

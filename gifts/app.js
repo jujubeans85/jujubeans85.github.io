@@ -3,6 +3,7 @@
   const data = window.COAST_DATA;
   if (!data || !Array.isArray(data.places)) return;
   const $ = (selector, root = document) => root.querySelector(selector);
+  const guide = data.guide || {};
   const icons = {
     share: '<path d="M12 15V3m-4 4 4-4 4 4M7 10H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/>',
     pin: '<path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.25"/>',
@@ -18,13 +19,28 @@
     return '<svg aria-hidden="true" viewBox="0 0 24 24" class="icon">' + icons[name] + '</svg>';
   }
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+  const labels = {
+    monogram: '', guideLabel: 'Field guide', region: '', subtitle: '',
+    notesLabel: 'Field notes', notesHeading: 'Field notes', routesHeading: 'Routes',
+    routeIntro: guide.originLabel ? 'Routes start at ' + guide.originLabel + '.' : '',
+    footerRegion: guide.region || '', ...guide
+  };
+  document.querySelectorAll('[data-guide]').forEach(el => {
+    el.textContent = labels[el.dataset.guide] || '';
+    el.hidden = !el.textContent;
+  });
+  $('.cover-image').alt = guide.heroAlt || '';
   document.title = data.name;
   const words = data.name.split(/\s+/);
-  $('#guide-name').innerHTML = '<span class="name-start">' + escape(words.shift()) + '</span>' + escape(words.join(' '));
+  $('#guide-name').innerHTML = '<span class="name-start">' + escape(words.shift()) + '</span> ' + escape(words.join(' '));
   const validCategories = new Set(data.places.map(p => p.category));
-  const categories = ['All', ...['Rocks','Picnics','Beaches','Garden','Dams'].filter(c => validCategories.has(c))];
+  if (guide.notesFilter && data.places.some(p => p.geo)) validCategories.add(guide.notesFilter);
+  const categories = ['All', ...new Set([...(guide.categoryOrder || []), ...validCategories]
+    .filter(c => c && c !== 'All' && validCategories.has(c)))];
   const views = ['places','rock-notes','routes'];
-  const savesKey = 'catherine-coast:places:v1';
+  const savesKey = guide.savedKey || 'gift-guide:places:' + new URL('./', location.href).pathname;
+  $('#nav-rock-notes').hidden = !data.geology?.length;
+  $('#nav-routes').hidden = !data.routes?.length;
   let saved = new Set();
   try {
     const stored = JSON.parse(localStorage.getItem(savesKey) || '[]');
@@ -107,8 +123,9 @@
     const id = escape(p.id), open = expanded.has(p.id);
     const link = p.restricted ? (p.map || p.source) : (p.directions || p.map);
     const linkName = p.restricted ? 'View location' : p.directions ? 'Directions' : 'View map';
-    const headings = (heading, content) => content ? '<h4>' + heading + '</h4><p>' + escape(content) + '</p>' : '';
-    return '<article class="place type-' + escape(p.category.toLowerCase()) + '" id="place-' + id + '" data-place="' + id + '">' +
+    const headings = (heading, content) => content ? '<h4>' + escape(heading) + '</h4><p>' + escape(content) + '</p>' : '';
+    const tone = 1 + Math.max(0, categories.indexOf(p.category) - 1) % 5;
+    return '<article class="place tone-' + tone + '" id="place-' + id + '" data-place="' + id + '">' +
       '<div class="eyebrow">' + escape(p.category + ' · ' + p.town) + '</div>' +
       '<button type="button" class="save" data-act="save" ' + bookmarkAttributes(p) + '>' + icon('bookmark') + '</button>' +
       '<h3>' + escape(p.title) + '</h3><p class="summary">' + escape(p.summary) + '</p>' +
@@ -117,8 +134,8 @@
       'Details' + icon('down') + '</button></div>' +
       '<div class="place-details" id="detail-' + id + '"' + (open ? '' : ' hidden') + '>' +
       headings(p.restricted ? 'Location' : 'Getting there', p.arrival) +
-      headings('Access', p.access) + headings('What to look for', p.geo) +
-      '<div class="detail-links">' + outbound(p.source, 'Visitor guide') + outbound(p.geoSource, 'Geology source') +
+      headings('Access', p.access) + headings(guide.noteHeading || 'What to look for', p.geo) +
+      '<div class="detail-links">' + outbound(p.source, 'Visitor guide') + outbound(p.geoSource, guide.notesSourceLabel || 'Field note source') +
       outbound(p.extra, p.extraLabel || 'More information') +
       '<button class="text-action" type="button" data-act="share">' + icon('share') + 'Share place</button>' +
       '</div></div></article>';
@@ -133,7 +150,7 @@
   }
   function renderPlaces() {
     const items = data.places.filter(p => {
-      const matchesCategory = category === 'All' || p.category === category || (category === 'Rocks' && Boolean(p.geo));
+      const matchesCategory = category === 'All' || p.category === category || (category === guide.notesFilter && Boolean(p.geo));
       return matchesCategory && (!savedOnly || saved.has(p.id));
     });
     const noun = items.length === 1 ? 'place' : 'places';
@@ -195,7 +212,8 @@
     if (hash.startsWith('place=')) {
       try { const id = decodeURIComponent(hash.slice(6)); place = data.places.find(p => p.id === id); } catch (_) {}
     }
-    const view = views.includes(hash) ? hash : 'places';
+    const target = hash === 'notes' ? 'rock-notes' : hash;
+    const view = views.includes(target) && !$('#nav-' + target).hidden ? target : 'places';
     views.forEach(name => {
       $('#view-' + name).hidden = name !== view;
       const nav = $('#nav-' + name);
