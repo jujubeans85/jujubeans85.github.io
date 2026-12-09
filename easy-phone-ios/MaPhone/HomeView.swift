@@ -7,103 +7,24 @@ extension Notification.Name {
 
 struct HomeView: View {
     let people: [PhonePerson]
+    let layout: PhoneLayout
     let radioURL: URL?
     let chat: () -> Void
     let settings: () -> Void
 
-    @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.openURL) private var openURL
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var device = DeviceServices()
     @State private var sheet: PhonePanel?
     @State private var notice: HomeNotice?
 
-    private var columnCount: Int { typeSize.isAccessibilitySize ? 1 : 2 }
-    private var dockCount: Int {
-        if typeSize.isAccessibilitySize { return 1 }
-        return typeSize >= .xxLarge ? 2 : 4
-    }
-
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(alignment: .center) {
-                    Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "My phone")
-                        .font(.largeTitle.weight(.bold))
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer(minLength: 4)
-                    Button(action: settings) {
-                        Image(systemName: "gearshape.fill")
-                            .font(.title3)
-                            .frame(minWidth: 48, minHeight: 48)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Phone setup")
-                }
-                Button { sheet = .emergency } label: {
-                    HStack(spacing: 14) {
-                        Image(systemName: "cross.fill").font(.largeTitle.bold())
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Emergency").font(.title.weight(.heavy))
-                            Text("Call 000 or ask for help").font(.headline)
-                        }
-                        Spacer(minLength: 0)
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(16)
-                    .frame(maxWidth: .infinity, minHeight: 84, alignment: .leading)
-                    .foregroundStyle(.white)
-                    .background(Color(red: 0.64, green: 0.075, blue: 0.13), in: RoundedRectangle(cornerRadius: 21))
-                }
-                .buttonStyle(.plain)
-                .accessibilityHint("Shows emergency calling and the people you can message.")
-
-                LazyVGrid(columns: columns(columnCount), spacing: 10) {
-                    personTile("slot1", fallback: "Contact 1", tint: .rose)
-                    personTile("slot2", fallback: "Contact 2", tint: .rose)
-                    personTile("slot3", fallback: "Contact 3", tint: .rose)
-                    tile("Contacts", symbol: "person.2.fill", tint: .rose, hint: "Shows your VIP contacts.") { sheet = .contacts }
-                    tile(device.torchOn ? "Torch on" : "Torch off", symbol: device.torchOn ? "flashlight.on.fill" : "flashlight.off.fill", tint: .gold, hint: device.torchOn ? "Tap to turn off." : "Tap to turn on.") {
-                        device.torchError = nil
-                        device.toggleTorch()
-                    }
-                    tile(radioTitle, symbol: device.radio == .stopped ? "radio.fill" : "stop.circle.fill", tint: .gold, hint: device.radio == .stopped ? "Listen to live radio." : "Stop the radio.") {
-                        if device.radio != .stopped {
-                            device.stopRadio()
-                        } else if let radioURL {
-                            device.playRadio(radioURL)
-                        } else {
-                            openWebsite("https://www.2gb.com/listen-live/")
-                        }
-                    }
-                }
-                if let error = device.torchError { Text(error).font(.body) }
-                if let error = device.radioError {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(error)
-                        Button("Open 2GB website") { openWebsite("https://www.2gb.com/listen-live/") }
-                            .frame(minHeight: 48)
-                    }
-                }
-                Divider().padding(.vertical, 2)
-                LazyVGrid(columns: columns(dockCount), spacing: 9) {
-                    dock(primaryLabel, symbol: "heart.fill", hint: "Call \(primaryLabel).") { callPerson("primary", fallback: primaryLabel) }
-                    dock("Chat", symbol: "bubble.left.and.bubble.right.fill", hint: "Talk with your chat companion.") {
-                        device.stopRadio()
-                        chat()
-                    }
-                    dock("Phone", symbol: "phone.fill", hint: "Dial a number.") { sheet = .keypad }
-                    dock("Google", symbol: "magnifyingglass", hint: "Open Google in the browser.") { openWebsite("https://www.google.com.au/") }
-                }
-            }
-            .frame(maxWidth: 620)
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-        }
-        .background(Color(uiColor: .systemBackground))
+        HomeBoard(layout: layout, people: people, preview: false,
+                  onSettings: settings, onTile: activate, torchOn: device.torchOn, radioStatus: device.radio,
+                  footer: AnyView(errors))
         .sheet(item: $sheet) { selected in
             PhonePanelView(panel: selected, people: people, beforeCall: device.stopRadio)
+                .dynamicTypeSize(layout.minimumTypeSize...)
         }
         .alert(item: $notice) { $0.alert }
         .onReceive(NotificationCenter.default.publisher(for: .showPhoneHelp)) { _ in sheet = .emergency }
@@ -113,30 +34,42 @@ struct HomeView: View {
         }
     }
 
-    private var primaryLabel: String {
-        let label = people.first { $0.id == "primary" }?.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return label.flatMap { $0.isEmpty ? nil : $0 } ?? "My person"
-    }
-
-    private func columns(_ n: Int) -> [GridItem] {
-        Array(repeating: GridItem(.flexible(minimum: 0), spacing: 9), count: n)
-    }
-
-    private var radioTitle: String {
-        switch device.radio {
-        case .stopped: return "2GB radio"
-        case .connecting: return "2GB connecting"
-        case .playing: return "Stop 2GB"
+    @ViewBuilder private var errors: some View {
+        if let error = device.torchError { Text(error).font(.body) }
+        if let error = device.radioError {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(error)
+                Button("Open 2GB website") { openWebsite("https://www.2gb.com/listen-live/") }.frame(minHeight: 48)
+            }
         }
     }
 
-    private func personTile(_ id: String, fallback: String, tint: TileColour) -> some View {
-        let title = people.first { $0.id == id }?.name ?? fallback
-        return tile(title, symbol: "phone.fill", tint: tint, hint: "Call \(title).") { callPerson(id, fallback: title) }
+    private func activate(_ tile: LayoutTile) {
+        if let id = tile.contactID {
+            callPerson(id, fallback: people.first { $0.id == id }?.name ?? "this button")
+            return
+        }
+        switch tile.action {
+        case "help": sheet = .emergency
+        case "contacts": sheet = .contacts
+        case "phone": sheet = .keypad
+        case "google": openWebsite("https://www.google.com.au/")
+        case "chat": device.stopRadio(); chat()
+        case "torch": device.torchError = nil; device.toggleTorch()
+        case "radio":
+            if device.radio != .stopped { device.stopRadio() }
+            else if let radioURL { device.playRadio(radioURL) }
+            else { openWebsite("https://www.2gb.com/listen-live/") }
+        default: break
+        }
     }
 
     private func callPerson(_ id: String, fallback: String) {
-        guard let p = people.first(where: { $0.id == id }), let number = PhoneNumber.normalized(p.number) else {
+        guard let p = people.first(where: { $0.id == id }) else {
+            notice = HomeNotice("Choose a contact", "Open Phone setup, then Design the home screen to assign a contact to this button.")
+            return
+        }
+        guard let number = PhoneNumber.normalized(p.number) else {
             notice = HomeNotice("Number needed", "Add the phone number for \(fallback) in Phone setup.")
             return
         }
@@ -151,54 +84,6 @@ struct HomeView: View {
         }
     }
 
-    private func tile(_ name: String, symbol: String, tint: TileColour, hint: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 6) {
-                Image(systemName: symbol).font(.title3.weight(.semibold)).accessibilityHidden(true)
-                Text(name).font(.title2.weight(.bold)).fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.horizontal, 13)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, minHeight: 80, alignment: .leading)
-            .foregroundStyle(tint.ink)
-            .background(tint.fill, in: RoundedRectangle(cornerRadius: 17))
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint(hint)
-    }
-
-    private func dock(_ name: String, symbol: String, hint: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            VStack(spacing: 5) {
-                Image(systemName: symbol).font(.title2.weight(.semibold)).accessibilityHidden(true)
-                Text(name).font(.subheadline.weight(.bold)).fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.vertical, 10)
-            .frame(maxWidth: .infinity, minHeight: 70)
-            .foregroundStyle(TileColour.lilac.ink)
-            .background(TileColour.lilac.fill, in: RoundedRectangle(cornerRadius: 16))
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint(hint)
-    }
-}
-
-private enum TileColour {
-    case rose, gold, lilac
-    var fill: Color {
-        switch self {
-        case .rose: return Color(red: 1.00, green: 0.87, blue: 0.85)
-        case .gold: return Color(red: 1.00, green: 0.89, blue: 0.64)
-        case .lilac: return Color(red: 0.90, green: 0.86, blue: 0.99)
-        }
-    }
-    var ink: Color {
-        switch self {
-        case .rose: return Color(red: 0.26, green: 0.06, blue: 0.11)
-        case .gold: return Color(red: 0.24, green: 0.15, blue: 0.00)
-        case .lilac: return Color(red: 0.17, green: 0.08, blue: 0.32)
-        }
-    }
 }
 
 private enum PhonePanel: String, Identifiable {

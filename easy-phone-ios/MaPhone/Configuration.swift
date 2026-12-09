@@ -6,18 +6,27 @@ import UniformTypeIdentifiers
 struct PhoneBackup: Codable {
     var version = 1
     var people: [PhonePerson]
+    var layout: PhoneLayout? = nil
 
     static let slots = [("slot1", "Contact 1"), ("slot2", "Contact 2"),
                         ("slot3", "Contact 3"), ("primary", "My person")]
-    static var defaults: [PhonePerson] {
-        if let url = Bundle.main.url(forResource: "Family", withExtension: "json"),
-           let data = try? Data(contentsOf: url),
-           let file = try? JSONDecoder().decode(PhoneBackup.self, from: data),
-           let preset = try? file.validatedPeople() { return preset }
-        return slots.map { PhonePerson(id: $0.0, name: $0.1, number: "", notify: false) }
+    static var packagedProfile: PhoneBackup? {
+        guard let url = Bundle.main.url(forResource: "Family", withExtension: "json"),
+              let data = try? Data(contentsOf: url) else { return nil }
+        return try? JSONDecoder().decode(PhoneBackup.self, from: data)
+    }
+    static var emptyPeople: [PhonePerson] {
+        slots.map { PhonePerson(id: $0.0, name: $0.1, number: "", notify: false) }
     }
 
-    static func external(_ people: [PhonePerson]) -> PhoneBackup { PhoneBackup(people: people) }
+    static func external(_ people: [PhonePerson], layout: PhoneLayout) -> PhoneBackup {
+        PhoneBackup(version: 2, people: people, layout: layout)
+    }
+    func validatedLayout() throws -> PhoneLayout? {
+        if version == 1 { return nil }
+        guard version == 2, let layout else { throw SetupError.invalid }
+        return try layout.validated()
+    }
 
     static func contactNumber(_ value: String) -> String? {
         guard let number = PhoneNumber.normalized(value),
@@ -26,13 +35,13 @@ struct PhoneBackup: Codable {
     }
 
     func validatedPeople() throws -> [PhonePerson] {
-        guard version == 1, (4...15).contains(people.count) else { throw SetupError.invalid }
+        guard (1...2).contains(version), (4...15).contains(people.count) else { throw SetupError.invalid }
         var ids = Set<String>()
         var cleaned: [PhonePerson] = []
         for item in people {
             var person = item
             person.name = item.name.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !person.id.isEmpty, person.id.count <= 80, ids.insert(person.id).inserted,
+            guard PhoneLayout.validIdentifier(person.id), ids.insert(person.id).inserted,
                   !person.name.isEmpty, person.name.count <= 60 else { throw SetupError.invalid }
             let raw = item.number.trimmingCharacters(in: .whitespacesAndNewlines)
             if raw.isEmpty {
@@ -52,25 +61,48 @@ struct PhoneBackup: Codable {
 
 private enum SetupError: LocalizedError {
     case invalid
-    var errorDescription: String? { "Choose a version 1 phone backup with four home contacts and up to 15 people in total. Check the names and phone numbers." }
+    var errorDescription: String? { "Choose a phone backup with four home contacts and up to 15 people in total. Check the names and phone numbers." }
 }
 
 @MainActor
 final class PhoneConfiguration: ObservableObject {
     @Published private(set) var people: [PhonePerson]
-    private static let key = "ma.phone.contacts.v1"
+    @Published private(set) var layout = PhoneLayout.standard
+    private static let key = "ma.phone.profile.v2"
+    private static let previousKey = "ma.phone.contacts.v1"
 
     init() {
-        people = PhoneBackup.defaults
-        if let data = UserDefaults.standard.data(forKey: Self.key),
-           let backup = try? JSONDecoder().decode(PhoneBackup.self, from: data),
-           let saved = try? backup.validatedPeople() { people = saved }
+        people = PhoneBackup.emptyPeople
+        layout.title = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "My phone"
+        let defaults = UserDefaults.standard
+        let stored = [Self.key, Self.previousKey].compactMap { key -> PhoneBackup? in
+            guard let data = defaults.data(forKey: key) else { return nil }
+            return try? JSONDecoder().decode(PhoneBackup.self, from: data)
+        }
+        for backup in stored + [PhoneBackup.packagedProfile].compactMap({ $0 }) {
+            guard let saved = try? backup.validatedPeople() else { continue }
+            do {
+                let savedLayout = try backup.validatedLayout()
+                people = saved
+                if let savedLayout { layout = savedLayout }
+                break
+            } catch { continue }
+        }
     }
+
     func replace(_ newPeople: [PhonePerson]) throws {
-        let clean = try PhoneBackup(people: newPeople).validatedPeople()
-        let data = try JSONEncoder().encode(PhoneBackup.external(clean))
+        try store(PhoneBackup.external(newPeople, layout: layout))
+    }
+    func setLayout(_ newLayout: PhoneLayout) throws {
+        try store(PhoneBackup.external(people, layout: newLayout))
+    }
+    func store(_ backup: PhoneBackup) throws {
+        let cleanPeople = try backup.validatedPeople()
+        let cleanLayout = try backup.validatedLayout() ?? layout
+        let data = try JSONEncoder().encode(PhoneBackup.external(cleanPeople, layout: cleanLayout))
         UserDefaults.standard.set(data, forKey: Self.key)
-        people = clean
+        people = cleanPeople
+        layout = cleanLayout
     }
 }
 
@@ -122,12 +154,20 @@ struct PhoneSetupView: View {
     @State private var exportDoc: ContactFile?
     @State private var exporting = false
     @State private var importing = false
-    @State private var pendingImport: [PhonePerson]?
+    @State private var pendingImport: PhoneBackup?
     @State private var confirmImport = false
 
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    NavigationLink {
+                        LayoutEditor(configuration: configuration)
+                    } label: {
+                        Label("Design the home screen", systemImage: "rectangle.grid.2x2")
+                            .frame(minHeight: 48)
+                    }
+                }
                 Section("People on the phone") {
                     ForEach(configuration.people) { person in
                         Button { editing = person } label: {
@@ -149,17 +189,17 @@ struct PhoneSetupView: View {
                     }
                 }
                 Section {
-                    Button("Save contact backup to Files") {
+                    Button("Save private phone backup to Files") {
                         do {
                             let encoder = JSONEncoder()
                             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-                            exportDoc = try ContactFile(data: encoder.encode(PhoneBackup.external(configuration.people)))
+                            exportDoc = try ContactFile(data: encoder.encode(PhoneBackup.external(configuration.people, layout: configuration.layout)))
                             exporting = true
                         } catch { note = error.localizedDescription }
                     }
-                    Button("Restore contact backup") { importing = true }
+                    Button("Restore phone or contact backup") { importing = true }
                 } header: { Text("Next phone") } footer: {
-                    Text("The backup contains names, numbers and chosen help contacts. Keep it somewhere private outside this phone. Chats are never included.")
+                    Text("The private backup contains the layout, names, numbers and chosen help contacts. Keep it somewhere private outside this phone. Chats are never included.")
                 }
                 if !note.isEmpty { Text(note).accessibilityLabel(note) }
             }
@@ -173,8 +213,8 @@ struct PhoneSetupView: View {
                     try configuration.replace(all)
                 }, remove: { try configuration.replace(configuration.people.filter { $0.id != person.id }) })
             }
-            .fileExporter(isPresented: $exporting, document: exportDoc, contentType: .json, defaultFilename: "My-phone-contacts") { result in
-                switch result { case .success: note = "Contact backup saved."; case .failure(let error): note = error.localizedDescription }
+            .fileExporter(isPresented: $exporting, document: exportDoc, contentType: .json, defaultFilename: "My-phone-backup") { result in
+                switch result { case .success: note = "Phone backup saved."; case .failure(let error): note = error.localizedDescription }
             }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
                 do {
@@ -183,19 +223,22 @@ struct PhoneSetupView: View {
                     defer { if access { url.stopAccessingSecurityScopedResource() } }
                     let size = try url.resourceValues(forKeys: [.fileSizeKey]).fileSize
                     guard let size, size <= 96_000 else { throw SetupError.invalid }
-                    pendingImport = try JSONDecoder().decode(PhoneBackup.self, from: Data(contentsOf: url)).validatedPeople()
+                    let incoming = try JSONDecoder().decode(PhoneBackup.self, from: Data(contentsOf: url))
+                    _ = try incoming.validatedPeople()
+                    _ = try incoming.validatedLayout()
+                    pendingImport = incoming
                     confirmImport = true
                 } catch { note = error.localizedDescription }
             }
-            .alert("Replace current contacts?", isPresented: $confirmImport) {
+            .alert(pendingImport?.version == 2 ? "Replace contacts and layout?" : "Replace current contacts?", isPresented: $confirmImport) {
                 Button("Cancel", role: .cancel) { pendingImport = nil }
                 Button("Restore") {
                     guard let replacement = pendingImport else { return }
-                    do { try configuration.replace(replacement); note = "Contacts restored." }
+                    do { try configuration.store(replacement); note = replacement.version == 2 ? "Contacts and layout restored." : "Contacts restored." }
                     catch { note = error.localizedDescription }
                     pendingImport = nil
                 }
-            } message: { Text("Restore \(pendingImport?.count ?? 0) people from this backup, including the selected help contacts.") }
+            } message: { Text("Restore \(pendingImport?.people.count ?? 0) people from this backup, including the selected help contacts. \(pendingImport?.version == 2 ? "The saved home screen will also be restored." : "Your current home screen layout will be kept.")") }
         }
     }
 }

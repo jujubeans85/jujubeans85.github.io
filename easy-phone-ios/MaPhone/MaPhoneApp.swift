@@ -21,7 +21,7 @@ private struct MainPhoneView: View {
     private let stream = URL(string: "https://playerservices.streamtheworld.com/api/livestream-redirect/2GB.mp3")
 
     var body: some View {
-        HomeView(people: configuration.people, radioURL: stream,
+        HomeView(people: configuration.people, layout: configuration.layout, radioURL: stream,
                  chat: { presented = .chat }, settings: { presented = .setup })
         .sheet(item: $presented, onDismiss: {
             if openHelpAfterChat {
@@ -36,6 +36,8 @@ private struct MainPhoneView: View {
                     openHelpAfterChat = true
                     presented = nil
                 }
+                .dynamicTypeSize(configuration.layout.minimumTypeSize...)
+                .preferredColorScheme(configuration.layout.colourScheme)
             }
         }
     }

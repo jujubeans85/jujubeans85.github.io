@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "people": [
+    {"id":"slot1","name":"Contact one","number":"","notify":false},
+    {"id":"slot2","name":"Contact two","number":"","notify":false},
+    {"id":"slot3","name":"Contact three","number":"","notify":false},
+    {"id":"primary","name":"Family contact","number":"","notify":false}
+  ],
+  "layout": {
+    "version":1, "title":"Kitchen phone", "theme":"contrast", "textSize":"large", "targetSize":"large",
+    "tiles":[
+      {"id":"custom-chat","action":"chat","label":"Tea time","icon":"star","size":"wide"},
+      {"id":"no-longer-here","action":"call/vip-missing","label":"Old label","icon":"heart","size":"wide"},
+      {"id":"in-storage","action":"hidden","label":"","icon":"auto","size":"regular"}
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-# Build Ma’s Phone on a Mac
+# Build My Phone on a Mac
 
 The Xcode project includes its source files, icon, offline conversation script and shared MaPhone scheme. Its minimum device version is iOS 17. Open the folder as a complete unit. The simulator build needs no Apple account.
 
@@ -7,7 +7,7 @@ The Xcode project includes its source files, icon, offline conversation script a
 3. For a real phone, connect the unlocked iPhone to the Mac and trust the Mac when asked. Select the **MaPhone** project, select its **MaPhone** target, then open **Signing & Capabilities**. Choose your own development team and a unique bundle identifier. Use the same team and identifier for future updates.
 4. Choose the connected iPhone as the destination and click **Run**. Follow Xcode’s prompt to enable Developer Mode on the test phone if needed. For ongoing family use, see the distribution options and acceptance test in the top-level setup guide.
 
-The project uses Apple system frameworks. There are no package dependencies, server credentials, test phone numbers, or signing certificates in the project. The Simulator can exercise navigation, chat, contact entry and configuration. Check the torch, calls, SMS, radio, Siri keyboard dictation and Assistive Access on Ma’s iPhone. Use your own second phone for calling and texting during setup.
+The project uses Apple system frameworks. There are no package dependencies, server credentials, test phone numbers, or signing certificates in the project. The Simulator can exercise navigation, chat, contact entry and configuration. Check the torch, calls, SMS, radio, Siri keyboard dictation and Assistive Access on your family member’s iPhone. Use your own second phone for calling and texting during setup.
 
 The Info.plist opts into full-screen presentation above the system Back button in Assistive Access. The final tap to start a call or send a message belongs to iOS or to the person using the device. If system app handoffs are restricted in Assistive Access, use its **Calls** and **Messages** apps and configure allowed contacts there. The acceptance test in the setup guide covers these handoffs.
 
