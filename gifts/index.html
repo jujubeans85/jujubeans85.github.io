@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9f6ee">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="A pocket guide to waterfront picnics, sandstone, and coastal walks from Point Clare on the NSW Central Coast.">
+  <title>Catherine’s Curious Coast</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+<!-- Social preview -->
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="canonical" href="https://jujubeans85.github.io/gifts/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Catherine’s Curious Coast">
+  <meta property="og:description" content="Follow sandstone beds at Terrigal, walk to Bouddi’s tiled shore, or choose a waterfront picnic from Point Clare.">
+  <meta property="og:url" content="https://jujubeans85.github.io/gifts/">
+  <meta property="og:image" content="https://jujubeans85.github.io/gifts/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustrated sandstone headlands beside a turquoise sea.">
+  <!-- End preview -->
+</head>
+<body>
+  <a class="skip" href="#content">Skip to guide</a>
+  <div class="frame">
+    <header class="masthead">
+      <a class="brand" href="#places" aria-label="Coastal field guide home"><span class="monogram" aria-hidden="true">CCC</span><span>Field guide</span></a>
+      <button type="button" id="share-guide" class="share-main"><span class="ico" data-icon="share" aria-hidden="true"></span>Share</button>
+    </header>
+    <main>
+      <section class="cover" aria-labelledby="guide-name">
+        <img class="cover-image" src="hero.webp" alt="Terracotta sandstone layers beside a turquoise sea, in a coastal linocut illustration." fetchpriority="high">
+        <div class="cover-copy">
+          <span class="region">Central Coast, NSW</span>
+          <h1 id="guide-name">Catherine’s Curious Coast</h1>
+          <p>Rock formations, quiet coves and picnic spots from Point Clare.</p>
+        </div>
+      </section>
+      <nav class="nav" aria-label="Field guide">
+        <a href="#places" id="nav-places"><span data-icon="pin" aria-hidden="true"></span>Places</a>
+        <a href="#rock-notes" id="nav-rock-notes"><span data-icon="strata" aria-hidden="true"></span>Rock notes</a>
+        <a href="#routes" id="nav-routes"><span data-icon="route" aria-hidden="true"></span>Routes</a>
+      </nav>
+      <div id="content" tabindex="-1">
+        <section id="view-places" aria-labelledby="place-heading">
+          <div class="heading-row">
+            <h2 id="place-heading">Choose a place</h2>
+            <button id="saved-filter" type="button" class="saved-filter" aria-pressed="false"><span data-icon="bookmark" aria-hidden="true"></span>Saved <b id="saved-count">0</b></button>
+          </div>
+          <div class="filters" id="filters" aria-label="Filter places"></div>
+          <div class="result-note" id="result-note" aria-live="polite"></div>
+          <div id="place-list" class="place-grid"></div>
+        </section>
+        <section id="view-rock-notes" aria-labelledby="geo-heading" hidden>
+          <h2 id="geo-heading">Read the rocks</h2>
+          <div id="geo-list" class="notes"></div>
+        </section>
+        <section id="view-routes" aria-labelledby="route-heading" hidden>
+          <h2 id="route-heading">Routes from Point Clare</h2>
+          <p class="view-intro">Each route starts at Point Clare Station. Open a route for turn-by-turn driving directions.</p>
+          <div id="route-list" class="routes"></div>
+        </section>
+      </div>
+      <noscript>Turn on JavaScript in your browser to see the places and driving directions.</noscript>
+    </main>
+    <footer><span>CCC</span><span>Central Coast, New South Wales</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="share-panel" class="overlay" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="share-title">
+      <h2 id="share-title">Share this link</h2>
+      <p>Press and hold the link to copy it.</p>
+      <input id="share-url" type="url" aria-label="Link to copy" readonly>
+      <button id="share-done" type="button">Done</button>
+    </div>
+  </div>
+</body>
+</html>

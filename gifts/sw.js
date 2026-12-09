@@ -1,0 +1,31 @@
+const prefix = 'ccc-field-guide:' + self.registration.scope + ':';
+const cacheName = prefix + '4852865bdd26';
+const assets = ["index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest", "hero.webp", "icon-180.png", "icon-192.png", "icon-512.png"];
+const local = file => new URL(file, self.registration.scope).href;
+const assetUrls = new Set(assets.map(local));
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll([...assetUrls].map(url => new Request(url, {cache: 'reload'})));
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  url.search = '';
+  const entry = event.request.mode === 'navigate' && (url.href === self.registration.scope || url.href === local('index.html'));
+  const key = entry ? local('index.html') : url.href;
+  if (!assetUrls.has(key)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    return (await cache.match(key)) || fetch(event.request);
+  })());
+});
