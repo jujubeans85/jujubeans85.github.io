@@ -1,7 +1,7 @@
 'use strict';
 const prefix='easy-phone:'+self.registration.scope+':';
-const cacheName=prefix+'c386aa2aa2a2';
-const assets=['./','./index.html','./styles.css','./phone.js','./companion.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const cacheName=prefix+'ab5e7765c58d';
+const assets=['./','./index.html','./styles.css','./builder.css','./layout.js','./builder.js','./design-guide.html','./phone.js','./companion.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 const url=file=>new URL(file,self.registration.scope).href;
 const urls=assets.map(url);
 self.addEventListener('install',event=>{

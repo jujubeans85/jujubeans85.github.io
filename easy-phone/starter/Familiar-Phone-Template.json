@@ -1,0 +1,40 @@
+{
+  "format": "easy-phone-layout",
+  "layout": {
+    "version": 1,
+    "title": "My phone",
+    "theme": "calm",
+    "textSize": "large",
+    "targetSize": "large",
+    "tiles": [
+      {
+        "id": "tile1",
+        "action": "help",
+        "label": "",
+        "icon": "auto",
+        "size": "wide"
+      },
+      {
+        "id": "tile2",
+        "action": "call/primary",
+        "label": "",
+        "icon": "heart",
+        "size": "wide"
+      },
+      {
+        "id": "tile3",
+        "action": "radio",
+        "label": "2GB radio",
+        "icon": "radio",
+        "size": "regular"
+      },
+      {
+        "id": "tile4",
+        "action": "chat",
+        "label": "Chat",
+        "icon": "chat",
+        "size": "regular"
+      }
+    ]
+  }
+}

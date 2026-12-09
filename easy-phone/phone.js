@@ -6,6 +6,8 @@
   const blank = () => ['Favourite 1','Favourite 2','Favourite 3','Family'].map((name,i) => ({id:slots[i],name,number:'',notify:false}));
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const glyph = {
+    heart:'<path d="M20.8 4.8a5.5 5.5 0 0 0-7.8 0L12 5.9l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.4a5.5 5.5 0 0 0 0-7.8z"/>',
+    star:'<path d="m12 2 3.1 6.5 7.1 1-5.1 5 1.2 7.1-6.3-3.3-6.3 3.3 1.2-7.1-5.1-5 7.1-1z"/>',
     phone:'<path d="m8 3 3 5-2 2c1.4 2.7 2.9 4.1 5.7 5.6l1.8-2 4.5 2.8c.8.5.8 1.2.5 2.2l-.6 1.9c-.2.7-.9 1.1-1.8 1C11.4 21.1 3 12.8 2.8 5.1c0-.9.3-1.4 1.1-1.7l2.1-.8c1-.4 1.6-.2 2 .4z"/>',
     people:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M16 5a3 3 0 0 1 0 6m2 3c2.5.5 4 2.3 4 5"/>',
     help:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
@@ -29,7 +31,7 @@
   const isDialable = v => /^\+?\d{3,15}$/.test(v);
   const validContactNumber = v => isDialable(v) && !['000','112','106','911','999'].includes(v.replace(/^\+/,''));
   function decodeProfile(v) {
-    if (!v || v.version !== 1 || !Array.isArray(v.people) || v.people.length<4 || v.people.length>15) throw Error('Choose a My Phone backup with 4 to 15 people.');
+    if (!v || ![1,2].includes(v.version) || !Array.isArray(v.people) || v.people.length<4 || v.people.length>15) throw Error('Choose a My Phone backup with 4 to 15 people.');
     const namedSlots = v.people.some(p=>p && slots.includes(p.id));
     const ids = new Set();
     const parsed = v.people.map((p,i)=>{
@@ -46,12 +48,22 @@
   }
   let people=blank(), storageWarning='', route='', bot=null, conversation=null, lastUser='', lastAnswer='', noteDraft='', pendingProfile=null;
   const helperDrafts = new Map();
-  try { const existing=localStorage.getItem(DB); if(existing) people=decodeProfile(JSON.parse(existing)); }
-  catch { storageWarning='Saved contacts could not be read. Open Phone setup to restore your backup.'; }
-  function save(next){
-    try {localStorage.setItem(DB,JSON.stringify({version:1,people:next}));}
-    catch {throw Error('This browser could not save the changes. Try Safari outside Private Browsing.');}
-    people=next;
+  let layout=PhoneLayout.preset();
+  try {
+    const existing=localStorage.getItem(DB);
+    if(existing){
+      const file=JSON.parse(existing);people=decodeProfile(file);
+      if(file.version===2)layout=PhoneLayout.read(file.layout);
+    }
+  }catch{storageWarning='There was a problem reading this phone setup. Open Phone setup to restore your backup.';}
+  function save(next,nextLayout=layout){
+    try{localStorage.setItem(DB,JSON.stringify({version:2,people:next,layout:nextLayout}));}
+    catch{throw Error('This browser could not save the changes. Try Safari outside Private Browsing.');}
+    people=next;layout=nextLayout;
+  }
+  function download(data,name){
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
   if(location.hash.startsWith('#family=')){
     const names = new URLSearchParams(location.hash.slice(1)).get('family')?.split('|').map(s=>s.trim()) || [];
@@ -73,25 +85,33 @@
     render(true);
   };
   const back = () => {if(history.state?.easyPhone)history.back();else nav('home',true);};
-  const tile = (text,visual,act,css='')=>button(visual+'<b>'+escape(text)+'</b>',act,'tile '+css);
   const initial = name => [...name][0]?.toLocaleUpperCase() || '•';
   const portrait = (p,i)=>'<span aria-hidden="true" class="portrait t'+i+'">'+escape(initial(p.name))+'</span>';
   const utility = (name,css='') => '<span class="utility-icon '+css+'">'+icon(name)+'</span>';
+  function homeTiles(screen,preview=false){
+    return '<div class="phone-grid">'+PhoneLayout.visible(screen).map(t=>{
+      const caller=t.action.startsWith('call/'),p=caller?person(t.action.slice(5)):null;
+      const isHelp=t.action==='help',name=PhoneLayout.caption(t,people);
+      const iconName=t.icon==='auto'&&caller&&!p?'people':PhoneLayout.symbol(t);
+      const visual=t.icon==='auto'&&caller&&p&&t.size!=='compact'?portrait(p,slots.indexOf(p.id)+1):utility(iconName,iconName);
+      const action=caller&&!p?'contacts':t.action;
+      const meta=isHelp?'<small>'+(t.size==='wide'?'Call 000 or tell someone':'Call 000')+'</small>':'';
+      const css='home-tile tile sz-'+t.size+(isHelp?' emergency-tile':'')+(t.action==='chat'?' chat-tile':'')+(t.action==='torch'?' torch-tile':'')+(t.action==='radio'?' radio-tile':'');
+      const content=visual+'<span class="tile-text"><b>'+escape(name)+'</b>'+meta+'</span>';
+      return preview?'<div class="'+css+'">'+content+'</div>':button(content,action,css,'data-tile="'+escape(t.id)+'"');
+    }).join('')+'</div>';
+  }
   function home(){
-    header.innerHTML='<div class="bar"><span class="mark">'+icon('phone')+'</span><h1>My phone</h1></div>'+button(icon('settings')+' Phone setup','setup','settings');
-    const list=slots.slice(0,3).map((id,i)=>tile(person(id).name,portrait(person(id),i+1),'call/'+id));
-    list.push(tile('Contacts',utility('people'),'contacts'),tile('Torch',utility('light','light'),'torch','torch-tile'),tile('2GB radio',utility('radio','radio'),'radio','radio-tile'));
-    const dock=[[family().name,'phone','call/primary'],['Chat','chat','chat'],['Phone','phone','phone'],['Google','google','google']];
-    return button('<span class="symbol">'+icon('help')+'</span><span><b>Emergency</b><small>Call 000 or tell someone</small></span><span class="end">'+icon('next')+'</span>','help','emergency')
-      +'<div class="tiles">'+list.join('')+'</div><nav class="dock" aria-label="Quick actions">'+dock.map(([label,symbol,d])=>button(icon(symbol)+'<span>'+escape(label)+'</span>',d,'short '+(d==='chat'?'chat':''))).join('')+'</nav>';
+    header.innerHTML='<div class="bar"><span class="mark">'+icon('phone')+'</span><h1>'+escape(layout.title)+'</h1></div>'+button(icon('settings')+' Phone setup','setup','settings');
+    return homeTiles(layout);
   }
   function page(title,body){return '<h1 class="page-title">'+escape(title)+'</h1><div class="stack">'+body+'</div>';}
   function setup(){
     const list=people.map(p=>button('<span><b>'+escape(p.name)+'</b><br><span class="hint">'+escape(p.number||'Add a number')+(p.notify?' · Helper':'')+'</span></span>'+icon('next'),'edit/'+p.id,'person')).join('');
-    return page('Phone setup','<div class="panel"><h2>People on this phone</h2><p>Choose a name to enter their number. The first three buttons and the family button appear on the front screen.</p></div><div class="stack">'+list+'</div>'
+    return page('Phone setup',button(icon('settings')+' Phone builder','builder','action')+'<div class="panel"><h2>People on this phone</h2><p>Choose a name to enter their number. Assign people to home buttons in Phone builder.</p></div><div class="stack">'+list+'</div>'
       +(people.length<15?button('Add a person','new','action'):'<p>All 15 places are in use.</p>')
-      +'<section class="panel stack"><h2>Keep a backup</h2><p>Names and numbers stay in this browser. Save a private copy before a reset, or to move the contacts into the Home Screen app.</p>'
-      +button('Save contacts backup','export','quiet')+'<label class="filelabel">Choose a backup to restore<input id="import" type="file" accept="application/json,.json" aria-label="Choose contacts backup"></label></section>'
+      +'<section class="panel stack"><h2>Keep a backup</h2><p>This private file includes your contacts, numbers, helper choices and home layout. Keep it somewhere safe before a reset.</p>'
+      +button('Save private phone backup','export','quiet')+'<label class="filelabel">Choose a backup to restore<input id="import" type="file" accept="application/json,.json" aria-label="Choose contacts backup"></label></section>'
       +'<section class="panel stack"><h2>Chat companion</h2><label class="check"><input id="suggestions" type="checkbox" '+(allowSuggestions?'checked':'')+'>Occasionally suggest sharing a story with '+escape(family().name)+'</label><p class="hint">A suggestion never sends a message. Conversations end when the page closes.</p></section>'+'<section class="panel"><h2>Use as a Home Screen app</h2><p>In Safari, open Share, then Add to Home Screen. Keep Open as Web App on. Set up the numbers from the new icon.</p><p>'+escape(offlineMessage())+'</p></section>'+backToHome());
   }
   function edit(id){
@@ -189,22 +209,30 @@
   let offlineReady=false;
   const offlineMessage=()=>offlineReady?'The phone screen and chat are ready offline on this device.':'Open online once and leave the page open while the offline copy is saved.';
   function render(move){
+    if(location.hash.startsWith('#layout=')){
+      let destination='builder-preview';
+      try{editor.receive(location.href);}
+      catch(err){editor.forget();destination='builder';signals.error=err.message;signals.notice=err.message;}
+      history.replaceState(null,'',location.pathname+location.search+'#'+destination);
+    }
     const r=location.hash.replace(/^#/,'')||'home', prior=route;route=r;
     if(prior==='torch' && r!=='torch')releaseTorch();
     if(prior==='chat' && r!=='chat' && window.speechSynthesis)window.speechSynthesis.cancel();
     const [screen,id='']=r.split('/');
+    if(r!=='builder'&&r!=='builder-preview'&&(prior==='builder'||prior==='builder-preview'))editor.forget();
+    editor.applyViewSettings(layout);
     if(r==='home') main.innerHTML=home();
     else{
       header.innerHTML=button(icon('back')+' Back','back','back')+button(icon('home')+' My phone','home','settings');
-      const screens={setup,contacts,help,helpers,phone,radio,torch,google,chat};
+      const screens={setup,contacts,help,helpers,phone,radio,torch,google,chat,builder:()=>editor.errorBox(signals.error)+editor.screen(),'builder-preview':()=>editor.errorBox()+editor.preview()};
       const body=screen==='call'?call(id):screen==='edit'?edit(id):screen==='new'?edit('new'):screen==='message'?draft(id,false):screen==='note'?draft('primary',true):screen==='dial'?dial(id)
-        :screen==='restore'&&pendingProfile?page('Restore these contacts?','<div class="panel"><h2>'+pendingProfile.length+' people</h2><p>This will replace the contacts on this phone with the names and numbers in your backup.</p></div>'+button('Restore these contacts','commit-restore','action')+button('Keep current contacts','setup','quiet'))
+        :screen==='restore'&&pendingProfile?page('Restore this phone setup?','<div class="panel"><h2>'+pendingProfile.people.length+' people</h2><p>'+(pendingProfile.withLayout?'This replaces your current contacts and layout.':'This older backup replaces contacts and keeps your current layout.')+'</p></div>'+button('Restore backup','commit-restore','action')+button('Keep current phone setup','setup','quiet'))
         :screen==='remove'&&person(id)&&!slots.includes(id)?page('Remove '+person(id).name+'?',button('Remove contact','delete/'+id,'action')+button('Keep contact','setup','quiet')):screens[screen]?screens[screen]():missing();
       main.innerHTML=body;
     }
     if(r==='home' && storageWarning){const er=document.createElement('p');er.className='alert';er.textContent=storageWarning;main.append(er);}
     document.title=(document.querySelector('h1')?.textContent||'My phone')+' · My Phone';
-    say(signals.notice||'');signals.notice='';
+    say(signals.notice||'');signals.notice='';signals.error='';
     if(move){main.focus({preventScroll:true});window.scrollTo(0,0);}
   }
   document.addEventListener('click',async e=>{
@@ -223,13 +251,10 @@
       try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(el.value);say('Copied. Open Messages, then paste.');}
       catch{el.focus();el.select();let copied=false;try{copied=document.execCommand('copy');}catch{}say(copied?'Copied. Open Messages, then paste.':'Your words are selected. Tap Copy, then open Messages.');}return;
     }
-    if(act==='export'){
-      const blob=new Blob([JSON.stringify({version:1,people},null,2)],{type:'application/json'}), url=URL.createObjectURL(blob);
-      const a=document.createElement('a');a.href=url;a.download='My-Phone-Contacts.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);return;
-    }
+    if(act==='export'){download({version:2,people,layout},'My-Phone-Private-Backup.json');return;}
     if(act==='commit-restore'){
       if(!pendingProfile)return;
-      try{save(pendingProfile);pendingProfile=null;bot=null;helperDrafts.clear();noteDraft='';signals.notice='Contacts restored.';nav('setup',true);}catch(err){say(err.message);}return;
+      try{save(pendingProfile.people,pendingProfile.layout);editor.forget();pendingProfile=null;bot=null;helperDrafts.clear();noteDraft='';signals.notice='Phone setup restored.';nav('setup',true);}catch(err){say(err.message);}return;
     }
     if(act.startsWith('delete/')){
       const id=act.split('/')[1];if(slots.includes(id)||!person(id))return;
@@ -274,9 +299,12 @@
     if(e.target.id!=='import')return;
     try{
       const f=e.target.files?.[0];if(!f)return;if(f.size>64000)throw Error('Choose the small JSON contacts backup.');
-      const text=await f.text();pendingProfile=decodeProfile(JSON.parse(text));nav('restore');
+      const data=JSON.parse(await f.text());const people=decodeProfile(data);
+      pendingProfile={people,layout:data.version===2?PhoneLayout.read(data.layout):layout,withLayout:data.version===2};nav('restore');
     }catch(err){pendingProfile=null;say(err instanceof SyntaxError?'This file is not a My Phone contacts backup.':err.message);e.target.value='';}
   });
+  const editor=createPhoneBuilder({escape,icon,people:()=>people,getLayout:()=>layout,
+    saveLayout:next=>save(people,next),download,render:()=>render(false),go:nav,say,homeTiles});
   window.addEventListener('hashchange',()=>render(true));
   render(false);
   if('serviceWorker' in navigator && location.protocol!=='file:'){
