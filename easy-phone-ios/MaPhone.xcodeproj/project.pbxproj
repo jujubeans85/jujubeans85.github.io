@@ -1,0 +1,292 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"FB62A66555ECB65B85BC9FE3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "MaPhoneApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"397FED41C9B696507D1083BA" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Configuration.swift";
+			"sourceTree" = "<group>";
+		};
+		"C08950F31E30FAAA83DF58E3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "HomeView.swift";
+			"sourceTree" = "<group>";
+		};
+		"2A848BCD755BBE752088C07B" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "DeviceServices.swift";
+			"sourceTree" = "<group>";
+		};
+		"3802EF4519C42EE447487FD8" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "ChatView.swift";
+			"sourceTree" = "<group>";
+		};
+		"23CED41956BBB293C45D6324" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "Companion.swift";
+			"sourceTree" = "<group>";
+		};
+		"220E8596E081F6921893BB00" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"FA3AA65FD3F1592B589241AB" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.javascript";
+			"path" = "companion.js";
+			"sourceTree" = "<group>";
+		};
+		"9F41722FF2D7BA27F988CB88" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.json";
+			"path" = "Family.json";
+			"sourceTree" = "<group>";
+		};
+		"4766E939EEEE66D924EE2F10" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"path" = "PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"879363A5BDFC8D94B12A3ABB" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"34CB8B09F03F5ED9F8A99591" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FB62A66555ECB65B85BC9FE3";
+		};
+		"DEFB83ABA180B5C119BA873B" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "397FED41C9B696507D1083BA";
+		};
+		"3C256E2AE584812B9F403DA1" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C08950F31E30FAAA83DF58E3";
+		};
+		"AFCBFA34184E9CCD809DB3F9" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "2A848BCD755BBE752088C07B";
+		};
+		"52A8A931818AE2298A818A10" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "3802EF4519C42EE447487FD8";
+		};
+		"D37D33F058F1C8AEEECB5E94" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "23CED41956BBB293C45D6324";
+		};
+		"EB9CDD01EB18C4AE78AEB4BB" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "220E8596E081F6921893BB00";
+		};
+		"84D2A746FD1AD6A6818B1B74" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FA3AA65FD3F1592B589241AB";
+		};
+		"165F42955634F5A72139E6F2" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "9F41722FF2D7BA27F988CB88";
+		};
+		"D854CA342F6E85AD5857438E" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "4766E939EEEE66D924EE2F10";
+		};
+		"2C408D167C47285CAFB78E15" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A9AA8701C2B26B193ADA911A";
+		};
+		"10C051E3A423B4E3F94484C3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.strings";
+			"name" = "en";
+			"path" = "en.lproj/InfoPlist.strings";
+			"sourceTree" = "<group>";
+		};
+		"A9AA8701C2B26B193ADA911A" = {
+			"isa" = "PBXVariantGroup";
+			"children" = ( "10C051E3A423B4E3F94484C3", );
+			"name" = "InfoPlist.strings";
+			"sourceTree" = "<group>";
+		};
+		"D63B4478DC01367E634980D3" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "MaPhone.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"028D94B4510E5DE123E86782" = {
+			"isa" = "PBXGroup";
+			"children" = ( "B53EB69C4A8124DF66E2F5E9", "9E51306F7F7EF08EE6148B61", );
+			"sourceTree" = "<group>";
+		};
+		"B53EB69C4A8124DF66E2F5E9" = {
+			"isa" = "PBXGroup";
+			"children" = ( "FB62A66555ECB65B85BC9FE3", "397FED41C9B696507D1083BA", "C08950F31E30FAAA83DF58E3", "2A848BCD755BBE752088C07B", "3802EF4519C42EE447487FD8", "23CED41956BBB293C45D6324", "220E8596E081F6921893BB00", "FA3AA65FD3F1592B589241AB", "9F41722FF2D7BA27F988CB88", "4766E939EEEE66D924EE2F10", "A9AA8701C2B26B193ADA911A", "879363A5BDFC8D94B12A3ABB", );
+			"path" = "MaPhone";
+			"sourceTree" = "<group>";
+		};
+		"9E51306F7F7EF08EE6148B61" = {
+			"isa" = "PBXGroup";
+			"children" = ( "D63B4478DC01367E634980D3", );
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"D3236B5BB216318496E70E55" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ( "34CB8B09F03F5ED9F8A99591", "DEFB83ABA180B5C119BA873B", "3C256E2AE584812B9F403DA1", "AFCBFA34184E9CCD809DB3F9", "52A8A931818AE2298A818A10", "D37D33F058F1C8AEEECB5E94", );
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"1A41CFCB98CF9372CB10F412" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ( "EB9CDD01EB18C4AE78AEB4BB", "84D2A746FD1AD6A6818B1B74", "165F42955634F5A72139E6F2", "D854CA342F6E85AD5857438E", "2C408D167C47285CAFB78E15", );
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"826F85AF1937E7B474784673" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ( );
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"CB13D435558D3537C5C925A2" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "BDA74C5B7923B7B8D0FD398B";
+			"buildPhases" = ( "D3236B5BB216318496E70E55", "826F85AF1937E7B474784673", "1A41CFCB98CF9372CB10F412", );
+			"buildRules" = ( );
+			"dependencies" = ( );
+			"name" = "MaPhone";
+			"productName" = "MaPhone";
+			"productReference" = "D63B4478DC01367E634980D3";
+			"productType" = "com.apple.product-type.application";
+		};
+		"7FB20980B8257A8C26C10B07" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = "YES";
+				"LastUpgradeCheck" = "2600";
+				"TargetAttributes" = {
+					"CB13D435558D3537C5C925A2" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+				};
+			};
+			"buildConfigurationList" = "B6D955DFC1125C22B54DB515";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = ( "en", "Base", );
+			"mainGroup" = "028D94B4510E5DE123E86782";
+			"productRefGroup" = "9E51306F7F7EF08EE6148B61";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ( "CB13D435558D3537C5C925A2", );
+		};
+		"1BD1ED7B7137CDEB997CCFE7" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "DEBUG $(inherited)";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+			};
+			"name" = "Debug";
+		};
+		"9ABE47ADFD0E8BA5EE17B4C4" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SDKROOT" = "iphoneos";
+				"SWIFT_VERSION" = "5.0";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+				"VALIDATE_PRODUCT" = "YES";
+			};
+			"name" = "Release";
+		};
+		"B6D955DFC1125C22B54DB515" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ( "1BD1ED7B7137CDEB997CCFE7", "9ABE47ADFD0E8BA5EE17B4C4", );
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"887F36095E3A7259692B6ECE" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"ENABLE_PREVIEWS" = "YES";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"INFOPLIST_FILE" = "MaPhone/Info.plist";
+				"LD_RUNPATH_SEARCH_PATHS" = ( "$(inherited)", "@executable_path/Frameworks", );
+				"MARKETING_VERSION" = "1.0";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "au.mafamily.MaPhone";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD" = "NO";
+				"TARGETED_DEVICE_FAMILY" = "1";
+			};
+			"name" = "Debug";
+		};
+		"BE9B32FC975A9A8CAAA53A85" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"ENABLE_PREVIEWS" = "YES";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"INFOPLIST_FILE" = "MaPhone/Info.plist";
+				"LD_RUNPATH_SEARCH_PATHS" = ( "$(inherited)", "@executable_path/Frameworks", );
+				"MARKETING_VERSION" = "1.0";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "au.mafamily.MaPhone";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD" = "NO";
+				"TARGETED_DEVICE_FAMILY" = "1";
+			};
+			"name" = "Release";
+		};
+		"BDA74C5B7923B7B8D0FD398B" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ( "887F36095E3A7259692B6ECE", "BE9B32FC975A9A8CAAA53A85", );
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+	};
+	"rootObject" = "7FB20980B8257A8C26C10B07";
+}

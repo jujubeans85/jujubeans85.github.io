@@ -1,0 +1,3 @@
+/* Localised names and permission descriptions. */
+"CFBundleDisplayName" = "Ma’s Phone";
+"NSCameraUsageDescription" = "Use the rear light when you switch on Torch.";

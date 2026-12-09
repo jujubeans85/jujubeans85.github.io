@@ -1,0 +1,34 @@
+name: Easy Phone iOS build
+
+on:
+  push:
+    paths:
+      - 'easy-phone-ios/**'
+      - '.github/workflows/easy-phone-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: easy-phone-ios
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: xcodebuild -version
+      - name: Build simulator app and verify bundled resources
+        run: bash Build-Simulator.command
+      - name: Build unsigned iPhone release
+        run: |
+          xcodebuild build -project MaPhone.xcodeproj -scheme MaPhone -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/EasyPhone-iOS" \
+            CODE_SIGNING_ALLOWED=NO
+          test -x "$RUNNER_TEMP/EasyPhone-iOS/Build/Products/Release-iphoneos/MaPhone.app/MaPhone"

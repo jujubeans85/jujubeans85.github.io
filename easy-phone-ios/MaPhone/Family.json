@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "people": [
+    {
+      "id": "slot1",
+      "name": "Contact 1",
+      "number": "",
+      "notify": false
+    },
+    {
+      "id": "slot2",
+      "name": "Contact 2",
+      "number": "",
+      "notify": false
+    },
+    {
+      "id": "slot3",
+      "name": "Contact 3",
+      "number": "",
+      "notify": false
+    },
+    {
+      "id": "primary",
+      "name": "My person",
+      "number": "",
+      "notify": false
+    }
+  ]
+}
