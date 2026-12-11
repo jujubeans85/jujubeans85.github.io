@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11141b">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A Point Clare visitor guide to cafés, shops, water, live music and street art within three train stops.">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://jujubeans85.github.io/penang/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Last Train to Penangsville">
+  <meta property="og:description" content="Come for a cuppa. Stay for the whole shebang. Six station tickets for coffee, shops and waterfront wanders around Point Clare.">
+  <meta property="og:url" content="https://jujubeans85.github.io/penang/">
+  <meta property="og:image" content="https://jujubeans85.github.io/penang/assets/share.jpg?v=guest-01">
+  <meta property="og:image:alt" content="Last Train to Penangsville. Six fireworks over a graffiti-covered train and breaking surf. Three stations each way from Point Clare.">
+  <title>Last Train to Penangsville</title>
+  <link rel="preload" href="assets/barlow-condensed-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="departure.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/field-notes.js"></script>
+  <link rel="stylesheet" href="show-fx.css">
+  <script defer src="show-fx.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="departure.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#hero" aria-label="Last Train to Penangsville home"><span class="rail-mark" aria-hidden="true">P</span><span class="brand-word">Penang</span></a>
+      <nav class="mast-nav" aria-label="Field guide"><a id="browse" href="#rides">Rides</a><a href="#stops">Stops</a><a href="#passport">Passport</a></nav>
+      <div class="mast-controls">
+        <button class="motion-switch" id="motion-switch" type="button" aria-pressed="false">Stop fireworks</button>
+        <button class="sound-switch" id="sound" type="button" aria-label="Sound" aria-pressed="false"><span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>Sound on</span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="hero" class="hero" aria-labelledby="guide-title">
+      <div class="hero-art"><img src="assets/train.jpg" width="559" height="1021" decoding="async" fetchpriority="high" alt="A graffiti-painted train races past the platform in streaks of pink, blue and gold."></div>
+      <div class="light-trace" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-from"><span class="rail-dot" aria-hidden="true"></span> Your visitor guide · Point Clare, NSW</p>
+          <h1 id="guide-title"><span>Last train to</span> <em>Penangsville</em></h1>
+          <p class="gift-note">Come for a cuppa. Stay for the whole shebang.</p>
+          <div class="hero-actions">
+            <button id="surprise" class="cta cta-primary" type="button"><span class="dice-icon" aria-hidden="true">⚄</span>Draw a station ticket</button>
+            <a class="cta cta-mystery" href="#stops" data-browse-category="Cafés">Find a café</a>
+            <a class="cta cta-mystery" href="#stops" data-browse-category="Shops">Browse the shops</a>
+          </div>
+          <div class="show-tools guest-tools"><button id="share-guide" type="button">Share this guide</button><a href="#departure">Plan a visit</a><a href="soundtrack.html">Play the soundtrack</a><button id="replay-show" type="button">Launch a volley</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-panel rides-panel" id="rides" aria-labelledby="rides-heading">
+      <div class="panel-inner">
+        <div class="section-intro">
+          <div><h2 id="rides-heading">Six station tickets</h2></div>
+          <p>Point Clare is home base. Pick a ticket up to three stations north or south on the all-stops line.</p>
+        </div>
+        <div id="ride-list" class="ride-list"></div>
+        <noscript><p class="noscript-note">The <a href="assets/Penang-Pocket-Guide.pdf">pocket PDF</a> has all six rides and their walking maps.</p></noscript>
+      </div>
+    </section>
+
+    <section id="departure" class="departure-board" aria-labelledby="visit-title">
+      <div class="panel-inner">
+        <div class="departure-ticket">
+          <div class="departure-map">
+            <p class="departure-overline"><span class="departure-lamp" aria-hidden="true"></span>Point Clare Station</p>
+            <h2 id="visit-title">Before you <em>board.</em></h2>
+            <ul class="departure-legs">
+              <li><b aria-hidden="true">☕</b><div><strong><a href="#place=point-clare-piggy">This Little Piggy</a></strong><small>Cross at the lights for a coffee at the Talinga Avenue shops. Handy if the train’s still a way off.</small></div></li>
+              <li><b aria-hidden="true">♢</b><div><strong><a href="#place=point-clare-fairhaven">Fairhaven Op Shopping Village</a></strong><small>Got a spare morning? Head further along Brisbane Water Drive to rummage through the books, plants and collectables.</small></div></li>
+            </ul>
+          </div>
+          <div class="departure-stub">
+            <h3>Plan your visit</h3>
+            <form id="journey-planner" action="https://www.google.com/maps/dir/" method="get" target="_blank" rel="noopener">
+              <input type="hidden" name="api" value="1"><input type="hidden" name="travelmode" value="transit">
+              <label for="start-from">Travelling from</label>
+              <input id="start-from" type="text" name="origin" placeholder="Your location or a station" autocomplete="off">
+              <label for="coast-stop">Arrival station</label>
+              <select id="coast-stop" name="destination">
+                <option value="Woy Woy Station, NSW, Australia" data-stop="10101135">Woy Woy</option>
+                <option value="Koolewong Station, NSW, Australia" data-stop="10101136">Koolewong</option>
+                <option value="Tascott Station, NSW, Australia" data-stop="10101137">Tascott</option>
+                <option value="Point Clare Station, NSW, Australia" data-stop="10101138" selected>Point Clare</option>
+                <option value="Gosford Station, NSW, Australia" data-stop="10101139">Gosford</option>
+                <option value="Narara Station, NSW, Australia" data-stop="10101140">Narara</option>
+                <option value="Niagara Park Station, NSW, Australia" data-stop="10101141">Niagara Park</option>
+              </select>
+              <button class="departure-go" type="submit">Get transit directions ↗</button>
+            </form>
+            <p>Leave the start blank to use your current location in Maps.</p>
+            <div class="planner-links"><a id="nsw-planner" class="alerts-link" href="https://transportnsw.info/trip-planner/plan?to=10101138" target="_blank" rel="noopener">NSW Trip Planner</a><a class="alerts-link" href="https://transportnsw.info/alerts" target="_blank" rel="noopener">Live alerts</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide-panel stops-panel" id="stops" aria-labelledby="stops-heading">
+      <div class="panel-inner">
+        <div class="section-intro">
+          <div><h2 id="stops-heading">Find a stop</h2></div>
+          <p>Choose what you’re in the mood for. Every stop has directions, a local fact and a joke from the ticket inspector.</p>
+        </div>
+        <div class="filter-row"><div id="filters" class="filters" role="group" aria-label="Filter stops by interest"></div><button id="saved-only" class="saved-only" type="button" aria-pressed="false">Saved stops</button></div>
+        <div id="stop-list" class="stop-list"></div>
+      </div>
+    </section>
+
+    <section class="guide-panel passport-panel" id="passport" aria-labelledby="passport-heading">
+      <div class="panel-inner passport-inner">
+        <div class="passport-head"><div><h2 id="passport-heading">Your passport</h2></div><span id="stamp-count" class="stamp-count">0 / 6</span></div>
+        <p class="passport-intro">One stamp per station. Punch all six for the finale. Your passport stays on this device.</p>
+        <div id="stamp-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><div class="foot-inner"><a href="#hero" class="footer-brand"><span class="rail-mark" aria-hidden="true">P</span> Last Train to Penangsville</a><a href="assets/Penang-Pocket-Guide.pdf" class="pdf-link" download="Penang-Pocket-Guide.pdf">Download pocket PDF</a></div></footer>
+  <dialog id="ticket-dialog" class="ticket-dialog" aria-labelledby="ticket-title"><div id="dialog-inner"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
