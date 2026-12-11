@@ -140,12 +140,7 @@ a{color:inherit;text-underline-offset:.18em}button{font:inherit;color:inherit;cu
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 @media(forced-colors:active){.rail-dot,.rail-mark,.ride-card,.stop-card,.passport-stamp,.cta,.sound-switch{border:1px solid ButtonText}.hero-from,.gift-note span,.hero h1 em{color:CanvasText}}
 /* A ride ticket reuses the print from the card the reader opened. */
-.ride-ticket[data-ride="mann-street"]{--ticket-art:url("assets/rides/mann-street.webp")}
-.ride-ticket[data-ride="brooklyn"]{--ticket-art:url("assets/rides/brooklyn.webp");--ticket-high:#a1e8de}
-.ride-ticket[data-ride="woy-woy"]{--ticket-art:url("assets/rides/woy-woy.webp");--ticket-high:#f6b5cc}
-.ride-ticket[data-ride="newcastle"]{--ticket-art:url("assets/rides/newcastle.webp");--ticket-high:#c0d7eb}
-.ride-ticket[data-ride="newtown"]{--ticket-art:url("assets/rides/newtown.webp");--ticket-high:#e2c3ea}
-.ride-ticket[data-ride="cronulla"]{--ticket-art:url("assets/rides/cronulla.webp");--ticket-high:#c3dfb8}
+
 .ride-ticket .ticket-header{padding-top:0}
 .ride-ticket .ticket-header:before{content:"";display:block;margin:0 calc(-1 * clamp(1.1rem,4vw,1.8rem)) 1rem;height:clamp(3.6rem,13vw,5rem);background:var(--ticket-art) center 47% / cover no-repeat;border-bottom:1px solid rgb(33 49 37 / .3)}
 .ticket-sources{display:flex;gap:.5rem 1.1rem;flex-wrap:wrap}
@@ -153,3 +148,6 @@ a{color:inherit;text-underline-offset:.18em}button{font:inherit;color:inherit;cu
 .stop-empty{grid-column:1/-1;border:1px dashed #a4b0a5;border-radius:.3rem;padding:1rem}.stop-empty p{margin-bottom:.65rem}
 @media(min-width:43.01rem){body.ticket-open{overflow:hidden}}
 @media(max-width:43rem){.ticket-close{width:2.75rem;height:2.75rem}}
+
+.passport-stamp[data-punched="false"]{color:#d9eddf;background:transparent;border:1.5px dashed #7e9f90;box-shadow:none;transform:none}.passport-stamp[data-punched="true"]{background:var(--stamp-ink);color:#232d24;box-shadow:2px 2px 0 #101b1b}
+.local-gigs{margin:1.35rem 0 0;border:2px solid #a74170;border-radius:.35rem;background:#fff1dc;color:#25212a}.local-gigs summary{padding:.8rem 1rem;cursor:pointer;font-weight:750}.local-gigs>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.85rem;padding:0 1rem 1rem}.local-gigs a{font-weight:700;color:#72314e}

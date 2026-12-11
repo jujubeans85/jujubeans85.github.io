@@ -2,13 +2,6 @@
   'use strict';
   const select = document.querySelector('#coast-stop');
   if (!select) return;
-  const ferry = window.TAM_NOTES?.['manly-wharf'];
-  const ferryClue = document.querySelector('#ferry-clue');
-  if (ferry) {
-    ferryClue.querySelector('[data-boat-fact]').textContent = ferry.fact;
-    ferryClue.querySelector('[data-boat-joke]').textContent = ferry.joke;
-    ferryClue.querySelector('[data-boat-source]').href = ferry.source;
-  } else { ferryClue.hidden = true; }
   const localDate = Object.fromEntries(
     new Intl.DateTimeFormat('en-AU', {
       timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -21,6 +14,7 @@
   document.querySelector('[data-launch-label]').textContent = tomorrow ? 'Plan tomorrow’s ride' : today ? 'Plan today’s ride' : 'Plan a ride from Manly';
   document.querySelector('#ride-day').textContent = firstWeekend ? 'Saturday 12 December · Northbound' : 'Northbound from Manly';
   document.querySelector('#saturday-advice').hidden = !firstWeekend;
+  document.querySelector('#local-gigs').hidden = !firstWeekend;
   document.querySelector('#time-hint').textContent = firstWeekend
     ? 'Choose Saturday 12 December and your leave time in Trip Planner.'
     : 'Choose your day and leave time in Trip Planner.';

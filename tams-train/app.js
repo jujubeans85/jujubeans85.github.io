@@ -8,14 +8,13 @@
   const dialogInner = $('#dialog-inner');
   const places = new Map(data.places.map(item => [item.id, item]));
   const rides = new Map(data.routes.map(item => [item.id, item]));
+  const rideForPlace = new Map(data.routes.flatMap(ride => ride.stops.map(id => [id, ride])));
   const notes = window.TAM_NOTES || {};
   const savedKey = 'tams-train:saved:v1';
-  const stampsKey = 'tams-train:passport:v1';
+  const stampsKey = 'tams-train:station-passport:v2';
   const sessionOnly = new Set();
   const publicBase = 'https://jujubeans85.github.io/tams-train/';
   const categories = data.guide.categoryOrder;
-  const names = { 'mann-street':'Gosford', brooklyn:'Brooklyn', 'woy-woy':'Woy Woy', newcastle:'Newcastle', newtown:'Newtown', cronulla:'Cronulla' };
-  const marks = { 'History':'⌛', 'Water spots':'≈', 'Beaches':'☀', 'Music':'♫', 'Street art':'✳' };
   const bookmark = '<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4.5c0-.8.6-1.5 1.5-1.5h9c.9 0 1.5.7 1.5 1.5V21l-6-4-6 4z"/></svg>';
   let saved = readList(savedKey);
   let stamps = readList(stampsKey);
@@ -33,9 +32,14 @@
     if (sessionOnly.has(key)) return fallback;
     try {
       const raw = localStorage.getItem(key);
+      if (raw === null && key === stampsKey) {
+        const previous = readList('tams-train:passport:v1');
+        return new Set([...previous].map(id => rideForPlace.get(id)?.id).filter(Boolean));
+      }
       if (raw === null) return new Set();
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? new Set(parsed.filter(id => places.has(id))) : new Set();
+      const allowed = key === stampsKey ? rides : places;
+      return Array.isArray(parsed) ? new Set(parsed.filter(id => allowed.has(id))) : new Set();
     } catch { return fallback; }
   }
   function toggleItem(key, current, id) {
@@ -62,7 +66,9 @@
     const match = /^#(ride|place)=(.+)$/.exec(hash);
     if (!match) return null;
     try {
-      const item = (match[1] === 'ride' ? rides : places).get(decodeURIComponent(match[2]));
+      let id = decodeURIComponent(match[2]);
+      if (match[1] === 'ride' && id === 'mann-street') id = 'gosford';
+      const item = (match[1] === 'ride' ? rides : places).get(id);
       return item ? {kind:match[1],item} : null;
     } catch { return null; }
   }
@@ -79,13 +85,12 @@
 
   function renderRides() {
     $('#ride-list').innerHTML = data.routes.map(ride => {
-      const town = names[ride.id] || ride.station;
+      const town = ride.town;
       const art = 'assets/rides/' + encodeURIComponent(ride.id) + '.webp';
-      return '<a class="ride-card" data-ride="' + escape(ride.id) + '" href="' + hashFor('ride', ride.id) + '">' +
+      return '<a class="ride-card" style="--ticket:' + escape(ride.ink) + '" data-ride="' + escape(ride.id) + '" href="' + hashFor('ride', ride.id) + '">' +
         '<span class="ride-print" aria-hidden="true" style="background-image:url(&quot;' + art + '&quot;)"></span>' +
         '<span class="ride-town">' + escape(town) + '</span><h3>' + escape(ride.title) + '</h3>' +
-        '<span class="ride-theme">' + escape(ride.tagline) + '</span><span class="ride-meta">' + ride.stops.length +
-        (ride.stops.length === 1 ? ' stop' : ' stops') + '</span></a>';
+        '<span class="ride-theme">' + escape(ride.tagline) + '</span><span class="ride-meta">' + escape(ride.distanceLabel) + '</span></a>';
     }).join('');
   }
   function renderFilters() {
@@ -112,14 +117,15 @@
       '</p><button class="button secondary" type="button" data-reset-filters>See all stops</button></div>';
   }
   function renderPassport() {
-    $('#stamp-count').textContent = stamps.size + ' / ' + places.size;
+    $('#stamp-count').textContent = stamps.size + ' / ' + rides.size;
     const list = $('#stamp-list');
-    list.classList.toggle('stamp-grid', Boolean(stamps.size));
-    list.innerHTML = stamps.size ? [...stamps].map(id => {
-      const p = places.get(id);
-      return '<a class="passport-stamp" data-category="' + escape(p.category) + '" href="' + hashFor('place', id) + '">' +
-        '<span class="stamp-symbol" aria-hidden="true">' + marks[p.category] + '</span><span class="stamp-name">' + escape(p.title) + '</span></a>';
-    }).join('') : '<p class="stamp-empty">Open a stop and tap <strong>Punch my passport</strong> to collect its stamp.</p>';
+    list.classList.add('stamp-grid');
+    list.innerHTML = data.routes.map(ride => {
+      const punched = stamps.has(ride.id);
+      return '<a class="passport-stamp" style="--stamp-ink:' + escape(ride.ink) + '" data-punched="' + punched + '" href="' + hashFor('ride', ride.id) + '" aria-label="' +
+        escape(ride.town + (punched ? ', collected stamp' : ', empty stamp')) + '">' +
+        '<span class="stamp-symbol" aria-hidden="true">' + (punched ? '★' : '○') + '</span><span class="stamp-name">' + escape(ride.town) + '</span></a>';
+    }).join('');
   }
   function renderLibrary() { renderStops(); renderFilters(); renderPassport(); }
 
@@ -137,22 +143,27 @@
   }
   const shareButton = '<button type="button" class="button secondary" data-share>Share ticket</button>';
   function rideTicket(ride) {
-    const schedule = external(ride.railUrl, 'Plan trip to ' + ride.station, 'button primary');
-    return '<div class="ticket-sheet ride-ticket" data-ride="' + escape(ride.id) + '">' +
-      header('Ride ticket', names[ride.id] || ride.station, ride.title, ride.summary) +
+    const schedule = external(ride.railUrl, 'From Point Clare to ' + ride.town, 'button secondary');
+    const art = 'assets/rides/' + encodeURIComponent(ride.id) + '.webp';
+    return '<div class="ticket-sheet ride-ticket" style="--ticket-high:' + escape(ride.ink) + ';--ticket-art:url(&quot;' + art + '&quot;)" data-ride="' + escape(ride.id) + '">' +
+      header('Ride ticket', ride.town + ' · ' + ride.distanceLabel, ride.title, ride.summary) +
       '<div class="ticket-body"><section class="ticket-section"><h3>Your stops</h3><ol class="ticket-stops">' +
       ride.stops.map(id => {
         const p = places.get(id);
         if (!p) return '';
         return '<li><a href="' + hashFor('place',id) + '"><span class="stop-category">' + escape(p.category) +
           '</span><strong class="stop-title">' + escape(p.title) + '</strong></a></li>';
-      }).join('') + '</ol></section><div class="ticket-actions">' + schedule +
+      }).join('') + '</ol></section><div class="ticket-actions">' + punchButton(ride.id) + schedule +
       '<button type="button" class="button secondary" data-draw>Draw another ride</button>' + shareButton + '</div></div></div>';
   }
-  function punchLabel(id) { return stamps.has(id) ? 'Remove passport stamp' : 'Punch my passport'; }
+  function punchLabel(id) { return stamps.has(id) ? 'Remove station stamp' : 'Punch my passport'; }
+  function punchButton(id) {
+    return '<button class="button primary punch-button" type="button" data-punch="' + escape(id) +
+      '" aria-pressed="' + stamps.has(id) + '">' + punchLabel(id) + '</button>';
+  }
   function placeTicket(p) {
     const n = notes[p.id];
-    const firstRide = data.routes.find(ride => ride.stops.includes(p.id));
+    const firstRide = rideForPlace.get(p.id);
     const fun = n ? details('A fact for the ride', n.fact, 'fact-reveal', external(n.source, 'Fact source', 'ticket-source')) +
       details('Ticket inspector’s joke', n.joke, 'joke-reveal') : '';
     const guide = external(p.source, 'Visitor guide', 'ticket-source');
@@ -160,11 +171,10 @@
     return '<div class="ticket-sheet place-ticket" data-category="' + escape(p.category) + '" data-ride="' + escape(firstRide?.id) + '">' +
       header('Stop ticket', p.town + ' · ' + p.category, p.title, p.summary) +
       '<div class="ticket-body">' + section('Look or listen for', p.note || p.geo) + fun +
-      '<div class="ticket-actions"><button class="button primary punch-button" type="button" data-punch="' + escape(p.id) +
-      '" aria-pressed="' + stamps.has(p.id) + '">' + punchLabel(p.id) + '</button>' + bookmarkButton(p) + '</div>' +
+      '<div class="ticket-actions">' + punchButton(firstRide.id) + bookmarkButton(p) + '</div>' +
       section('From the platform', p.arrival) + section('On the ground', p.access) +
-      '<div class="ticket-actions">' + external(p.railUrl,'Plan trip to ' + p.station,'button secondary') +
-      external(p.walkUrl, 'Walk from ' + (p.walkStop || p.station), 'button secondary') + '</div>' +
+      '<div class="ticket-actions">' + external(p.railUrl,'Train from Point Clare','button secondary') +
+      external(p.walkUrl, p.walkLabel || 'Walk from ' + (p.walkStop || p.station), 'button secondary') + '</div>' +
       '<div class="ticket-sources">' + guide + ' ' + extra + '</div>' +
       '<div class="ticket-actions">' + (firstRide ? '<a class="button secondary" href="' + hashFor('ride',firstRide.id) + '">See the whole ride</a>' : '') +
       shareButton + '</div></div></div>';
@@ -201,6 +211,7 @@
       history.pushState({tamDepth:depth}, '', target);
     }
     showFromAddress();
+    if (kind === 'ride') window.TamShow?.cue('draw',id);
   }
   function closeTicket() {
     const depth = history.state?.tamDepth;
@@ -220,7 +231,6 @@
     const last = rideDeck.length - 1;
     if (last > 0 && rideDeck[last] === avoid) [rideDeck[0],rideDeck[last]] = [rideDeck[last],rideDeck[0]];
     lastDrawn = rideDeck.pop();
-    playChime('draw');
     openTicket('ride',lastDrawn,trigger);
   }
   async function shareTicket() {
@@ -248,22 +258,6 @@
       input.value = shareUrl; input.focus(); input.select();
     }
   }
-  function playChime(kind) {
-    if (!soundOn || !audioContext || audioContext.state !== 'running') return;
-    const tones = kind === 'stamp' ? [392,523.25] : [523.25,783.99];
-    tones.forEach((frequency,i) => {
-      const start = audioContext.currentTime + i * 0.11;
-      const osc = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      osc.type = 'sine'; osc.frequency.value = frequency;
-      gain.gain.setValueAtTime(0.001,start);
-      gain.gain.exponentialRampToValueAtTime(0.07,start + 0.014);
-      gain.gain.exponentialRampToValueAtTime(0.001,start + 0.26);
-      osc.connect(gain); gain.connect(audioContext.destination);
-      osc.onended = () => { osc.disconnect(); gain.disconnect(); };
-      osc.start(start); osc.stop(start + 0.27);
-    });
-  }
   async function setSound() {
     if (!soundOn) {
       try {
@@ -277,7 +271,7 @@
     const button = $('#sound');
     button.setAttribute('aria-pressed', String(soundOn));
     (button.querySelector('[data-sound-label]') || button).textContent = soundOn ? 'Sound on' : 'Sound off';
-    playChime('draw');
+    window.TamShow?.setSound(soundOn ? audioContext : null);
   }
 
   document.addEventListener('click', event => {
@@ -301,12 +295,12 @@
     if (trigger.matches('#sound')) { setSound(); return; }
     if (trigger.matches('[data-punch]')) {
       const id = trigger.dataset.punch;
-      if (!places.has(id)) return;
+      if (!rides.has(id)) return;
       stamps = toggleItem(stampsKey, stamps, id);
       trigger.setAttribute('aria-pressed', String(stamps.has(id)));
       trigger.textContent = punchLabel(id); renderPassport();
-      if (stamps.has(id)) playChime('stamp');
-      notify(stamps.has(id) ? 'Passport punched. ' + stamps.size + ' of ' + places.size + ' stamps.' : 'Stamp removed.');
+      if (stamps.has(id)) window.TamShow?.cue('stamp',stamps.size === rides.size);
+      notify(stamps.has(id) ? rides.get(id).town + ' stamped. ' + stamps.size + ' of ' + rides.size + '.' : 'Stamp removed.');
       return;
     }
     if (trigger.matches('[data-save]')) {
@@ -334,17 +328,23 @@
     }
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeTicket(); });
+  dialog.addEventListener('toggle', event => {
+    if (event.target.open && event.target.matches('.fact-reveal,.joke-reveal')) window.TamShow?.cue('reveal');
+  },true);
   window.addEventListener('popstate', showFromAddress);
   window.addEventListener('hashchange', showFromAddress);
   window.addEventListener('storage', event => {
     if (event.key && event.key !== stampsKey && event.key !== savedKey) return;
     saved = readList(savedKey,saved); stamps = readList(stampsKey,stamps);
     renderLibrary();
+    const punch = dialogInner.querySelector('[data-punch]');
+    if (punch) {
+      punch.textContent = punchLabel(punch.dataset.punch);
+      punch.setAttribute('aria-pressed',String(stamps.has(punch.dataset.punch)));
+    }
     if (selection()?.kind === 'place') {
       const p = selection().item;
-      const punch = dialogInner.querySelector('[data-punch]');
       const save = dialogInner.querySelector('[data-save]');
-      if (punch) { punch.textContent = punchLabel(p.id); punch.setAttribute('aria-pressed',String(stamps.has(p.id))); }
       if (save) { save.setAttribute('aria-pressed',String(saved.has(p.id))); save.title = saved.has(p.id) ? 'Remove bookmark' : 'Save stop'; }
     }
   });
