@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11141b">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A pocket rail adventure for Tam. Start in Manly and discover painted walls, Australian records and little beaches along the coast.">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="canonical" href="https://jujubeans85.github.io/tams-train/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Tam’s Train">
+  <meta property="og:description" content="From Manly to the coast. Draw a mystery ride, find a new favourite stop and stamp your passport. A gift from Adam.">
+  <meta property="og:url" content="https://jujubeans85.github.io/tams-train/">
+  <meta property="og:image" content="https://jujubeans85.github.io/tams-train/assets/share.jpg">
+  <meta property="og:image:alt" content="Tam’s Train, a rail adventure for Tam, beside a graffiti-covered train in motion.">
+  <title>Tam’s Train</title>
+  <link rel="preload" href="assets/barlow-condensed-bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="departure.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/field-notes.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="departure.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#hero" aria-label="Tam’s Train home"><span class="rail-mark" aria-hidden="true">TT</span><span class="brand-word">Tam’s Train</span></a>
+      <nav class="mast-nav" aria-label="Field guide"><a id="browse" href="#rides">Rides</a><a href="#stops">Stops</a><a href="#passport">Passport</a></nav>
+      <button class="sound-switch" id="sound" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>Sound off</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="hero" class="hero" aria-labelledby="guide-title">
+      <div class="hero-art"><img src="assets/train.jpg" width="559" height="1021" decoding="async" fetchpriority="high" alt="A graffiti-painted train races past the platform in streaks of pink, blue and gold."></div>
+      <div class="light-trace" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-from"><span class="rail-dot" aria-hidden="true"></span> Departing Manly, NSW</p>
+          <h1 id="guide-title"><span>Tam’s</span> <em>Train</em></h1>
+          <p class="gift-note">Tam, take the window seat. Bring back a good story and a track for the ride home. <span>— Adam</span></p>
+          <div class="hero-actions">
+            <a class="cta cta-primary" href="#departure"><span class="ticket-icon" aria-hidden="true"></span><span data-launch-label>Plan a ride from Manly</span></a>
+            <button id="surprise" class="cta cta-mystery" type="button"><span class="dice-icon" aria-hidden="true">⚄</span>Draw a mystery ride</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="departure" class="departure-board" aria-labelledby="first-ride-title">
+  <div class="panel-inner">
+    <div class="departure-ticket">
+      <div class="departure-map">
+        <p class="departure-overline"><span class="departure-lamp" aria-hidden="true"></span><span id="ride-day">Northbound from Manly</span></p>
+        <h2 id="first-ride-title">Harbour to <em>headlands.</em></h2>
+        <ol class="departure-legs">
+          <li><b>F1</b><div><strong>Manly Wharf → Circular Quay</strong><small>Start on the ferry. The harbour gets first billing.</small></div></li>
+          <li><b>L2/L3</b><div><strong>Circular Quay → Central</strong><small>Take either light rail line to Central Chalmers Street. Walk into the station.</small></div></li>
+          <li><b>CCN</b><div><strong>Central → <span id="rail-destination">the Central Coast</span></strong><small>Choose a Central Coast &amp; Newcastle Line train that calls at your stop.</small></div></li>
+        </ol>
+      </div>
+      <div class="departure-stub">
+        <h3>Catch your ride</h3>
+        <label for="coast-stop">Where are you hopping off?</label>
+        <select id="coast-stop">
+          <option value="">Choose in Trip Planner</option>
+          <option value="10101135">Woy Woy</option>
+          <option value="10101138">Point Clare</option>
+          <option value="10101139">Gosford</option>
+        </select>
+        <p id="time-hint">Pick your departure time in the planner.</p>
+        <a id="plan-north" class="departure-go" href="https://transportnsw.info/trip-planner/plan?from=209573" target="_blank" rel="noopener">Find my connections</a>
+        <p id="saturday-advice" hidden>Allow extra time on Saturday. Transport for NSW expects heat-related speed restrictions. <a href="https://transportnsw.info/events/2026/12/epik" target="_blank" rel="noopener">Weekend travel advice</a></p>
+        <a class="alerts-link" href="https://transportnsw.info/alerts" target="_blank" rel="noopener">Live alerts and trackwork</a>
+      </div>
+    </div>
+    <div class="window-extras">
+    <details class="bridge-clue" id="ferry-clue">
+      <summary><span aria-hidden="true">≈</span> For the ferry <strong>Which end is the front?</strong></summary>
+      <div><p data-boat-fact></p><p class="inspector-note" data-boat-joke></p><a data-boat-source target="_blank" rel="noopener">See the ferry diagram</a></div>
+    </details>
+    <details class="bridge-clue">
+      <summary><span aria-hidden="true">◉</span> Window-seat challenge <strong>Find the missing bridge</strong></summary>
+      <div><p>After Hawkesbury River Station, look out as your train crosses the river. See those stone piers standing on their own? They held up the first railway bridge, opened in 1889. The trains moved next door in 1946. The piers stayed put.</p>
+      <a href="https://collection.powerhouse.com.au/object/31304" target="_blank" rel="noopener">See the original piers in the Powerhouse collection</a></div>
+    </details>
+    </div>
+  </div>
+</section>
+
+
+    <section class="guide-panel rides-panel" id="rides" aria-labelledby="rides-heading">
+      <div class="panel-inner">
+        <div class="section-intro">
+          <div><h2 id="rides-heading">Choose a ride</h2></div>
+          <p>Pick a destination. Open its ticket for stops, directions and a few detours worth taking.</p>
+        </div>
+        <div id="ride-list" class="ride-list"></div>
+        <noscript><p class="noscript-note">The <a href="assets/Tams-Train.pdf">pocket PDF</a> has all six rides and their walking maps.</p></noscript>
+      </div>
+    </section>
+
+    <section class="guide-panel stops-panel" id="stops" aria-labelledby="stops-heading">
+      <div class="panel-inner">
+        <div class="section-intro">
+          <div><h2 id="stops-heading">Find a stop</h2></div>
+          <p>Chasing a swim, a wall or a record? Pick a filter. Save anything you fancy for later.</p>
+        </div>
+        <div class="filter-row"><div id="filters" class="filters" role="group" aria-label="Filter stops by interest"></div><button id="saved-only" class="saved-only" type="button" aria-pressed="false">Saved stops</button></div>
+        <div id="stop-list" class="stop-list"></div>
+      </div>
+    </section>
+
+    <section class="guide-panel passport-panel" id="passport" aria-labelledby="passport-heading">
+      <div class="panel-inner passport-inner">
+        <div class="passport-head"><div><h2 id="passport-heading">Your passport</h2></div><span id="stamp-count" class="stamp-count">0 / 15</span></div>
+        <p class="passport-intro">A little record of where you’ve been. Stamps stay on this device.</p>
+        <div id="stamp-list" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot"><div class="foot-inner"><a href="#hero" class="footer-brand"><span class="rail-mark" aria-hidden="true">TT</span> Tam’s Train</a><a href="assets/Tams-Train.pdf" class="pdf-link" download="Tams-Train.pdf">Download pocket PDF</a></div></footer>
+  <dialog id="ticket-dialog" class="ticket-dialog" aria-labelledby="ticket-title"><div id="dialog-inner"></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
