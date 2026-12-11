@@ -22,8 +22,13 @@
   let savedOnly = false;
   let rideDeck = [];
   let lastDrawn = '';
-  let soundOn = false;
+  const soundPreference = 'tams-train:sound:v1';
+  const SoundContext = window.AudioContext || window.webkitAudioContext;
+  const soundButton = $('#sound');
+  let soundWanted = true;
+  try { soundWanted = localStorage.getItem(soundPreference) !== 'off'; } catch {}
   let audioContext;
+  let connectedAudio = null;
   let opener;
   let shownHash = '';
   let toastTimer;
@@ -258,21 +263,54 @@
       input.value = shareUrl; input.focus(); input.select();
     }
   }
-  async function setSound() {
-    if (!soundOn) {
-      try {
-        const Context = window.AudioContext || window.webkitAudioContext;
-        if (!Context) throw new Error();
-        audioContext ||= new Context();
-        if (audioContext.state !== 'running') await audioContext.resume();
-      } catch { notify('Audio is unavailable on this browser.'); return; }
+  function syncSound() {
+    const playing = soundWanted && audioContext?.state === 'running';
+    const connection = playing && !document.hidden ? audioContext : null;
+    if (connectedAudio !== connection) {
+      window.TamShow?.setSound(connection);
+      connectedAudio = connection;
     }
-    soundOn = !soundOn;
-    const button = $('#sound');
-    button.setAttribute('aria-pressed', String(soundOn));
-    (button.querySelector('[data-sound-label]') || button).textContent = soundOn ? 'Sound on' : 'Sound off';
-    window.TamShow?.setSound(soundOn ? audioContext : null);
+    const state = !SoundContext ? 'unavailable' : !soundWanted ? 'off' : playing ? 'on' : 'waiting';
+    if (soundButton.dataset.soundState === state) return;
+    soundButton.dataset.soundState = state;
+    soundButton.disabled = state === 'unavailable';
+    soundButton.setAttribute('aria-pressed', String(state === 'on'));
+    const label = {on:'Sound on', off:'Sound off', waiting:'Tap for sound', unavailable:'No audio'}[state];
+    soundButton.querySelector('[data-sound-label]').textContent = label;
+    soundButton.title = {on:'Mute the show', off:'Turn sound on', waiting:'Tap anywhere to start the sound', unavailable:'Audio is unavailable in this browser'}[state];
+    soundButton.setAttribute('aria-label', label);
   }
+  function startAudio() {
+    if (!SoundContext || !soundWanted || document.hidden) { syncSound(); return; }
+    try {
+      if (!audioContext || audioContext.state === 'closed') {
+        audioContext = new SoundContext();
+        audioContext.addEventListener('statechange', syncSound);
+      }
+      // A gesture can grant playback while the initial resume promise is still pending.
+      if (audioContext.state !== 'running') audioContext.resume().then(syncSound, syncSound);
+    } catch { /* A later user gesture can retry. */ }
+    syncSound();
+  }
+  function toggleSound() {
+    const audible = soundWanted && audioContext?.state === 'running';
+    soundWanted = !audible;
+    try { localStorage.setItem(soundPreference, soundWanted ? 'on' : 'off'); } catch {}
+    if (soundWanted) startAudio();
+    else syncSound();
+  }
+  function unlockOnGesture(event) {
+    if (!soundWanted || audioContext?.state === 'running') return;
+    if (event.type === 'keydown' && !['Enter',' '].includes(event.key)) return;
+    if (event.target.closest?.('#sound, #motion-switch[aria-pressed="false"]')) return;
+    startAudio();
+  }
+  for (const type of ['click','touchend','keydown']) {
+    document.addEventListener(type, unlockOnGesture, {capture:true, passive:true});
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? syncSound() : startAudio());
+  window.addEventListener('pageshow', startAudio);
+  startAudio();
 
   document.addEventListener('click', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -292,7 +330,7 @@
     if (trigger.matches('#surprise,[data-draw]')) { draw(trigger); return; }
     if (trigger.matches('[data-close]')) { closeTicket(); return; }
     if (trigger.matches('[data-share]')) { shareTicket(); return; }
-    if (trigger.matches('#sound')) { setSound(); return; }
+    if (trigger.matches('#sound')) { toggleSound(); return; }
     if (trigger.matches('[data-punch]')) {
       const id = trigger.dataset.punch;
       if (!rides.has(id)) return;
@@ -334,6 +372,10 @@
   window.addEventListener('popstate', showFromAddress);
   window.addEventListener('hashchange', showFromAddress);
   window.addEventListener('storage', event => {
+    if (event.key === soundPreference || event.key === null) {
+      soundWanted = event.newValue !== 'off';
+      startAudio();
+    }
     if (event.key && event.key !== stampsKey && event.key !== savedKey) return;
     saved = readList(savedKey,saved); stamps = readList(stampsKey,stamps);
     renderLibrary();

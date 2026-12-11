@@ -24,8 +24,8 @@
   <script defer src="assets/data.js"></script>
   <script defer src="assets/field-notes.js"></script>
   <link rel="stylesheet" href="show-fx.css">
-  <script defer src="app.js"></script>
   <script defer src="show-fx.js"></script>
+  <script defer src="app.js"></script>
   <script defer src="departure.js"></script>
 </head>
 <body>
@@ -34,7 +34,10 @@
     <div class="mast-inner">
       <a class="brand" href="#hero" aria-label="Tam’s Train home"><span class="rail-mark" aria-hidden="true">TT</span><span class="brand-word">Tam’s Train</span></a>
       <nav class="mast-nav" aria-label="Field guide"><a id="browse" href="#rides">Rides</a><a href="#stops">Stops</a><a href="#passport">Passport</a></nav>
-      <button class="sound-switch" id="sound" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>Sound off</span></button>
+      <div class="mast-controls">
+        <button class="motion-switch" id="motion-switch" type="button" aria-pressed="false">Stop fireworks</button>
+        <button class="sound-switch" id="sound" type="button" aria-label="Sound" aria-pressed="false"><span class="sound-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-sound-label>Sound on</span></button>
+      </div>
     </div>
   </header>
   <main id="main">
@@ -51,7 +54,7 @@
             <a class="cta cta-mystery" href="#departure"><span class="ticket-icon" aria-hidden="true"></span><span data-launch-label>Plan a ride from Manly</span></a>
             <a class="cta cta-mystery" href="soundtrack.html">Play the window-seat soundtrack</a>
           </div>
-          <div class="show-tools"><button id="replay-show" type="button">Replay fireworks</button><button id="motion-switch" type="button" aria-pressed="false">Pause effects</button></div>
+          <div class="show-tools"><button id="replay-show" type="button">Launch a volley</button></div>
         </div>
       </div>
     </section>

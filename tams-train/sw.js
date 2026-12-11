@@ -1,5 +1,5 @@
 const prefix = 'tams-train:' + self.registration.scope + ':';
-const cacheName = prefix + '1065d9423c2f6c07';
+const cacheName = prefix + 'b30c6c91c13cc48c';
 const assets = ["app.js", "assets/Tams-Train.pdf", "assets/barlow-condensed-bold.woff", "assets/data.js", "assets/field-notes.js", "assets/icon-192.png", "assets/icon-512.png", "assets/rides/gosford.webp", "assets/rides/koolewong.webp", "assets/rides/narara.webp", "assets/rides/niagara-park.webp", "assets/rides/tascott.webp", "assets/rides/woy-woy.webp", "assets/share.jpg", "assets/train.jpg", "departure.css", "departure.js", "index.html", "manifest.webmanifest", "show-fx.css", "show-fx.js", "soundtrack.html", "styles.css"];
 const local = file => new URL(file, self.registration.scope).href;
 const assetUrls = new Set(assets.map(local));
@@ -15,8 +15,8 @@ self.addEventListener('activate', event => {
     const keys = await caches.keys();
     await Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)));
     await self.clients.claim();
-    // The previous, wider edition had no listener for update messages.
-    if (keys.includes(prefix + '997365c0665f90be')) {
+    // Refresh open copies of older guides that used a cached copy of the opening screen.
+    if (keys.some(key => key.startsWith(prefix) && key !== cacheName)) {
       const windows = await self.clients.matchAll({type: 'window'});
       for (const client of windows) {
         const page = new URL(client.url);
