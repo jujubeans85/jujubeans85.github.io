@@ -1,6 +1,6 @@
 const prefix = 'tams-train:' + self.registration.scope + ':';
-const cacheName = prefix + '434503a24e5f6146';
-const assets = ["app.js", "assets/Tams-Train.pdf", "assets/barlow-condensed-bold.woff", "assets/data.js", "assets/field-notes.js", "assets/icon-192.png", "assets/icon-512.png", "assets/rides/gosford.webp", "assets/rides/koolewong.webp", "assets/rides/narara.webp", "assets/rides/niagara-park.webp", "assets/rides/tascott.webp", "assets/rides/woy-woy.webp", "assets/share.jpg", "assets/train.jpg", "departure.css", "departure.js", "index.html", "manifest.webmanifest", "show-fx.css", "show-fx.js", "styles.css"];
+const cacheName = prefix + '1065d9423c2f6c07';
+const assets = ["app.js", "assets/Tams-Train.pdf", "assets/barlow-condensed-bold.woff", "assets/data.js", "assets/field-notes.js", "assets/icon-192.png", "assets/icon-512.png", "assets/rides/gosford.webp", "assets/rides/koolewong.webp", "assets/rides/narara.webp", "assets/rides/niagara-park.webp", "assets/rides/tascott.webp", "assets/rides/woy-woy.webp", "assets/share.jpg", "assets/train.jpg", "departure.css", "departure.js", "index.html", "manifest.webmanifest", "show-fx.css", "show-fx.js", "soundtrack.html", "styles.css"];
 const local = file => new URL(file, self.registration.scope).href;
 const assetUrls = new Set(assets.map(local));
 self.addEventListener('install', event => {
