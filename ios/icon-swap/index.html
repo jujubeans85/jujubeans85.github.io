@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101013">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Icon Swap">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="Turn a photo, screenshot or sketch into a custom Home Screen icon. Crop, style and save your designs on this device.">
+<title>Icon Swap</title>
+<link rel="icon" href="touch.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="touch.png">
+<link rel="preload" href="dm700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="dj.webp" as="image">
+<link rel="stylesheet" href="app.css">
+<script defer src="effects.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9a2.73 2.73 0 1 1 4.42 2.16C12.5 12 12 12.5 12 13.5M12 17h.01" stroke-width="2.1"/></symbol>
+<symbol id="image" viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="4"/><path d="m3 17 4.5-4.5a2 2 0 0 1 3 0l2 2M10 17l5.8-6a2 2 0 0 1 3 0l2.7 2.9"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3.8 6.9H7l1.3-2.5A1.7 1.7 0 0 1 9.8 3.5h4.4a1.7 1.7 0 0 1 1.5.9L17 6.9h3.2A2.3 2.3 0 0 1 22.5 9v9a2.5 2.5 0 0 1-2.5 2.5H4A2.5 2.5 0 0 1 1.5 18V9A2.3 2.3 0 0 1 3.8 6.9Z"/><circle cx="12" cy="13.4" r="4.1"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m4 14 11.6-11.5a2.3 2.3 0 0 1 3.2 0l2.5 2.6a2.3 2.3 0 0 1 0 3.2L9.8 19.8 2.5 21.5 4 14Zm10-9.8 5.5 5.5M4 14l5.8 5.8M6.7 16.9l10-10"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M2 7V5.6A2.1 2.1 0 0 1 4.1 3.5h4l3 3H20a2 2 0 0 1 2 2v9.8a2.2 2.2 0 0 1-2.2 2.2H4.2A2.2 2.2 0 0 1 2 18.3Zm0 3h20"/></symbol>
+<symbol id="clipboard" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="5" rx="1.9"/><path d="M8 5H6a2 2 0 0 0-2 2v12.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 2.7V15m-5-5 5 5 5-5M3 15.5v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2M7.5 6.5 12 2l4.5 4.5M7.5 9.5h-2a2 2 0 0 0-2 2V20a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-8.5a2 2 0 0 0-2-2h-2"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="5.2" y="1.7" width="13.6" height="20.6" rx="3.3"/><path d="M10 19h4m-3-14h2"/></symbol>
+<symbol id="smaller" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 5.5 5.5M7 10h6"/></symbol>
+<symbol id="bigger" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 5.5 5.5M7 10h6m-3-3v6"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M8.2 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3M13 2a9 9 0 0 1 9 9m0-6v6h-6"/></symbol>
+<symbol id="flip" viewBox="0 0 24 24"><path d="M12 2v3m0 5v4m0 5v3M8 5v14l-6-1.5v-11ZM16 5v14l6-1.5v-11Z"/></symbol>
+<symbol id="fit" viewBox="0 0 24 24"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4"/><rect x="6.5" y="8.5" width="11" height="7" rx="1"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3.5 9a8.7 8.7 0 1 1 .2 6M3 3.5V9h5.5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="m8 3-6 6 6 6M2 9h13a6 6 0 0 1 0 12h-4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" stroke-width="2.2"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4.5-4.5M21 16H4l4.5 4.5" stroke-width="2.25"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v6m4-6v6"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.7" y="10" width="14.6" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
+<symbol id="eraser" viewBox="0 0 24 24"><path d="m12 20 9-10a2 2 0 0 0 0-3l-4-4a2 2 0 0 0-3 0L3 14a2 2 0 0 0 0 3l3 3h15M8 9l8 7"/></symbol>
+</svg>
+<header><div class="head wrap">
+  <h1><img alt="" src="touch.png" width="38" height="38">Icon Swap</h1>
+  <nav><button id="gallery" class="pill"><svg><use href="#grid"/></svg>My icons</button><button id="help" title="How it works" aria-label="How it works" class="icon"><svg><use href="#question"/></svg></button></nav>
+</div></header>
+<main class="wrap">
+  <section class="viewer" aria-label="Preview and crop">
+    <div class="heading">
+      <h2>Preview</h2>
+      <span class="dimensions">1024 × 1024</span>
+      <button class="sub end" id="export"><svg><use href="#save"/></svg>Save PNG</button>
+    </div>
+    <div id="stage">
+      <button class="icon" id="phoneView" aria-label="Preview at Home Screen size" title="Preview at Home Screen size"><svg><use href="#phone"/></svg></button>
+      <div class="sample">
+        <canvas id="preview" width="1024" height="1024" tabindex="0" role="img" aria-label="Icon crop. Drag with one finger, pinch to zoom, or use arrow keys to move."></canvas>
+        <span id="caption" dir="auto">Spotify</span>
+      </div>
+      <div id="drop" hidden>Drop image here</div>
+    </div>
+    <div class="tools">
+      <button class="icon" id="less" aria-label="Zoom out" title="Zoom out"><svg><use href="#smaller"/></svg></button>
+      <input id="zoom" aria-label="Zoom" type="range" min="0" max="1000" step="1" value="0">
+      <button class="icon" id="more" aria-label="Zoom in" title="Zoom in"><svg><use href="#bigger"/></svg></button>
+      <i></i>
+      <button class="icon" id="rotateBtn" title="Rotate 90°" aria-label="Rotate 90 degrees"><svg><use href="#rotate"/></svg></button>
+      <button class="icon" id="flipBtn" title="Flip horizontally" aria-label="Flip horizontally"><svg><use href="#flip"/></svg></button>
+      <button class="icon" id="fitBtn" title="Fit whole image or fill square" aria-label="Fit whole image or fill square"><svg><use href="#fit"/></svg></button>
+      <button class="icon" id="resetBtn" title="Reset crop and style" aria-label="Reset crop and style"><svg><use href="#reset"/></svg></button>
+    </div>
+    <div class="matte" id="matteRow" hidden><label for="matte">Background</label><input type="color" id="matte" value="#141317"><button id="fill" class="sub">Fill square</button></div>
+  </section>
+  <div class="controls">
+    <section>
+      <div class="heading"><h2>Artwork</h2><button id="paste" class="sub end"><svg><use href="#clipboard"/></svg>Paste</button></div>
+      <div class="inputs">
+        <button id="photosBtn" title="Pick a photo or screenshot"><svg><use href="#image"/></svg>Photos</button>
+        <button id="cameraBtn"><svg><use href="#camera"/></svg>Camera</button>
+        <button id="drawBtn"><svg><use href="#pencil"/></svg>Sketch</button>
+        <button id="filesBtn"><svg><use href="#folder"/></svg>Files</button>
+      </div>
+      <input type="file" accept="image/*" id="photos" hidden>
+      <input type="file" accept="image/*" capture="environment" id="cameraInput" hidden>
+      <input type="file" id="files" hidden>
+    </section>
+    <section>
+      <div class="heading picker"><button id="pickCharacters" aria-controls="penguins" aria-pressed="true">Penguins</button><button id="pickStyles" aria-controls="styles" aria-pressed="false">Styles</button></div>
+      <div id="penguins" role="group" aria-label="Choose a penguin"></div>
+      <div id="styles" hidden role="group" aria-label="Select a colour style"></div>
+    </section>
+    <section>
+      <div class="heading"><h2>Choose app</h2></div>
+      <button id="choose" aria-haspopup="dialog"><span class="badge" id="badge"></span><span dir="auto" id="chosen">Spotify</span><svg class="end"><use href="#chev"/></svg></button>
+    </section>
+    <div class="go">
+      <button class="primary" id="swapBtn" disabled><svg><use href="#swap"/></svg>Swap icon</button>
+      <div class="footnote">Home Screen setup uses Apple Shortcuts.</div>
+    </div>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="sheet">
+    <div class="heading modalhead"><h2 id="dialogTitle"></h2><button id="closeBtn" aria-label="Close" class="icon end"><svg><use href="#close"/></svg></button></div>
+    <div id="content"></div>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

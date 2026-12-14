@@ -1,0 +1,1 @@
+{"name":"Juice Icon Swap","short_name":"Icon Swap","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#101013","theme_color":"#101013","icons":[{"src":"icon512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"},{"src":"touch.png","sizes":"180x180","type":"image/png"}]}
