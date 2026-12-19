@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f3">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Offgrid • Central Coast</title>
+<style>
+:root{--ink:#192e2a;--pine:#154c40;--muted:#566b64;--border:#dce3de;--bg:#f6f8f5;--tint:#e9f2eb;--sun:#f19243;--amber:#934610;--paper:#fff;--shadow:0 2px 5px #15392b05;--round:20px;color:var(--ink);background:var(--bg);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,ul,ol{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,a,input,select,summary{touch-action:manipulation}
+button,a,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-weight:600;line-height:1.25;transition:background-color .14s}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cb6517;outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+a{color:var(--pine);text-underline-offset:3px}
+svg.i{flex:none;display:inline-block;vertical-align:middle;width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,h4,.brand{line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(2.8rem,4.9vw,4rem);letter-spacing:-.055em}
+h2{font-size:1.42rem}h3{font-size:1.15rem}h4{font-size:1.02rem}
+small,.sub{font-size:.9rem;color:var(--muted);line-height:1.45;font-weight:400}
+.sub{display:block;margin-top:.25rem}
+p,.text,small,h2,h3,h4,strong,li,.sub{overflow-wrap:anywhere}
+ul,ol{padding-left:1.35rem}li+li{margin-top:.45rem}
+[hidden]{display:none!important}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.top,.flex,.row,.between,.tools,.seg,.brand,.meta,.topactions,.tag,.source,.cardtitle,.titlebtn,.check{display:flex;align-items:center}
+.top,.between,.cardtitle{justify-content:space-between;gap:16px}
+.top{min-height:82px;padding:12px 0;display:grid;grid-template-columns:1fr auto 1fr}
+.brand{justify-self:start;font-size:1.83rem;gap:10px;font-weight:790;letter-spacing:-.057em;color:#153f35}
+.brand svg{width:44px;height:44px}
+.seg{padding:4px;border-radius:14px;background:#eef1ee;gap:3px}
+.seg button{min-height:42px;padding:0 22px;border-radius:10px;color:#496057;font-size:.96rem}
+.seg button[aria-pressed=true]{background:var(--pine);color:white;box-shadow:0 2px 4px #10272314}
+.topactions{gap:10px;justify-self:end}
+.btn,.icon,.pill{min-height:44px;border:1px solid #d6ded8;border-radius:11px;background:white;padding:0 16px;font-size:.94rem;color:var(--pine)}
+.icon{width:44px;flex:none;padding:0;font-size:1.05rem}
+.icon.flat{background:transparent;border:0}
+.primary{background:var(--pine);color:white;border-color:var(--pine)}
+.btn.danger{color:#923b19;background:#fff5ef;border-color:#efd3bf}
+.btn.light{background:#edf5f0;border:0}
+.btn.full{width:100%;min-height:48px}
+.link{color:var(--pine);font-size:.93rem;min-height:40px;text-decoration:underline;text-decoration-color:#8eb7aa;text-underline-offset:4px}
+.warning{background:#fff3e0;color:#80400b;padding:12px 16px;border-radius:12px;font-size:.95rem;margin:12px auto}
+#hero{isolation:isolate;position:relative;display:flex;align-items:center;background:#fbf2dc;min-height:clamp(205px,19vw,245px);border-radius:22px;overflow:hidden;margin:28px auto 14px}
+#hero>svg{z-index:-1;position:absolute;inset:0 0 0 auto;width:77%;height:100%;pointer-events:none}
+.intro{padding:34px 4%;color:#143f35}
+.eyebrow{display:flex;gap:7px;align-items:center;letter-spacing:.125em;text-transform:uppercase;font-weight:700;font-size:.8rem;line-height:1.3;color:#366151}
+.eyebrow svg.i{width:17px;height:17px;stroke-width:2.2}
+#hero h1{margin:13px 0 16px}
+.meta{gap:17px;font-size:1.05rem;font-weight:550}
+.meta button,.meta span{display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.meta i{height:17px;width:1px;background:currentColor;opacity:.35}
+.meta button{font-weight:550;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#16483d55}
+.meta button .i:last-child{width:16px}
+nav{display:flex;align-items:stretch;border-bottom:1px solid #d5ded6;gap:clamp(8px,2.1vw,34px);margin-bottom:26px}
+nav button{min-height:61px;position:relative;padding:0 10px;color:#52675f;font-size:1rem;white-space:nowrap;font-weight:550}
+nav button[aria-current=page]{color:var(--pine);font-weight:700}
+nav button[aria-current=page]:after{content:"";position:absolute;bottom:-1px;height:3px;background:var(--pine);border-radius:3px;left:0;right:0}
+main{min-height:38vh}
+.grid{display:grid;gap:22px;grid-template-columns:minmax(0,1.55fr) minmax(330px,1fr);align-items:start}
+.card{background:var(--paper);border:1px solid var(--border);border-radius:var(--round);padding:24px;box-shadow:var(--shadow);min-width:0}
+.cardtitle{margin-bottom:16px;min-height:32px}
+.cardtitle h2{font-size:1.37rem}
+.cardtitle .link{min-height:32px}
+.cardtitle small{font-size:.86rem}
+.boxicon{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;background:#ecf3ef;color:var(--pine);flex:none}
+.boxicon .i{width:25px;height:25px;stroke-width:1.85}
+.Water{color:#206794;background:#e4f2fd}
+.Food{color:#35753f;background:#e8f4e3}
+.Power{color:#a6600d;background:#fff1d0}
+.Home{color:#854b38;background:#fcebe3}
+.Fishing,.Prep{color:#4e658f;background:#ebedfa}
+.summaryrow{display:grid;grid-template-columns:auto 1fr minmax(132px,28%) auto;width:100%;gap:16px;text-align:left;min-height:82px;padding:12px 0}
+.summaryrow+.summaryrow,.check+.check,.line+.line{border-top:1px solid #e8ede9}
+.summaryrow .i:last-child:not(.boxicon .i){color:#708479;width:18px}
+.summaryrow b,.line b{font-size:1.03rem;font-weight:650;letter-spacing:-.015em}
+.bar{display:block;height:7px;background:#e9eeeb;border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:#328465;border-radius:inherit}
+.count{display:block;text-align:right;font-size:.9rem;font-weight:550;color:#496057}
+.tag{display:inline-flex;gap:6px;line-height:1.35;white-space:nowrap;font-size:.82rem;font-weight:600;letter-spacing:.005em;padding:5px 10px;border-radius:9px;background:var(--tint);color:var(--pine)}
+.tag.gray{background:#f0f2f1;color:var(--muted)}
+.tag.gold{color:var(--amber);background:#fff1dc}
+.tag.blue{color:#28587b;background:#e7f2fa}
+.check{gap:13px;min-height:62px;cursor:pointer;font-size:1rem;line-height:1.35}
+.check input,.tick{appearance:none;-webkit-appearance:none;margin:0;border:1.6px solid #86998d;border-radius:6px;height:22px;width:22px;flex:none;display:grid;place-items:center;cursor:pointer;background:white}
+.check input:checked,.tick[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+.check input:checked:after{content:"";border:solid white;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg);width:5px;height:11px}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.check span{flex:1}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stack{display:grid;gap:16px}
+.side .btn{margin-top:16px}
+.side .cardtitle{margin-bottom:10px}
+.emergency{background:#fcf1df;color:#663915;border:1px solid #f0dfc1;display:flex;align-items:center;gap:14px;justify-content:flex-start;text-align:left;padding:18px 20px;width:100%;border-radius:16px}
+.emergency>.i{width:26px;height:26px}
+.emergency .sub{color:#725636}
+.emergency span{flex:1}
+.emergency .i:last-child{width:19px}
+footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0 38px;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.875rem}
+footer span{display:flex;align-items:center;gap:6px}
+footer button{min-height:40px;font-size:.9rem}
+.row,.tools,.flex{gap:12px}
+.tools,.flex{flex-wrap:wrap}
+.pagehead{margin:0 0 22px}
+.pagehead h2{font-size:1.85rem}
+.pagehead p{color:var(--muted);margin-top:5px}
+input:not([type=checkbox]),textarea,select{max-width:100%;background:#fff;border:1px solid #cbd6cf;border-radius:10px;padding:10px 12px;width:100%;line-height:1.4;font-size:1rem;min-height:46px}
+select{appearance:none;padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23466354' stroke-width='1.8'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 11px center/16px no-repeat}
+textarea{resize:vertical;min-height:100px}
+.tools{margin:0 0 17px}
+.tools select,.tools input:not([type=checkbox]){width:auto;flex:1 1 165px}
+.tools input[type=search]{flex:2 1 250px}
+.pill{border-radius:24px;padding:8px 16px}
+.pill[aria-pressed=true]{color:#fff;background:var(--pine);border-color:var(--pine)}
+.line{display:flex;gap:14px;align-items:center;min-height:78px;padding:12px 0}
+.line button.name{flex:1;text-align:left;justify-content:flex-start;display:block;min-height:44px;overflow-wrap:anywhere}
+.line .num{min-width:90px;text-align:right}
+.line .num span{display:block}
+.line .num b{font-size:1rem}
+.line .btn{font-size:.9rem;padding:0 12px;min-width:80px}
+.line .tag{margin:3px 6px 0 0}
+.line .boxicon{width:40px;height:40px;border-radius:12px}
+.line .boxicon svg.i{height:22px;width:22px}
+.tablehead{border-bottom:1px solid var(--border);padding-bottom:14px}
+.tablehead h3{margin-right:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}
+td,th{padding:10px 6px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+th{color:var(--muted);font-size:.86rem}
+.details{padding:0;overflow:hidden}
+summary{display:flex;align-items:center;gap:14px;padding:18px 22px;list-style:none;font-size:1.07rem;font-weight:650;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary>.i:last-child{margin-left:auto}
+details[open] summary>.i:last-child{transform:rotate(180deg)}
+.body{padding:2px 24px 22px}
+.body li{padding-left:4px}
+.body li::marker{font-weight:700;color:var(--pine)}
+.body li+li{margin-top:11px}
+.body p,.source{margin-top:14px}
+.source{gap:5px 15px;flex-wrap:wrap;font-size:.875rem}
+.source a{padding:4px 0}
+.guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.guide h3{font-size:1.3rem;margin:9px 0 6px}
+.guide p{margin-top:14px}
+.guide ul{margin-top:8px;columns:2;column-gap:24px;font-size:.95rem}
+.guide li{break-inside:avoid}
+.guide h4{margin-top:16px}
+.para{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.mini{font-size:.88rem;color:var(--muted)}
+.notice{border-radius:12px;background:#eef4ef;padding:14px 16px;font-size:.95rem;margin-bottom:18px}
+.empty{padding:32px 18px;text-align:center}
+.empty p{margin:8px 0 0}
+dialog{margin:auto;border:none;border-radius:22px;width:min(540px,94vw);padding:0;color:var(--ink);max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#0f251e70;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dhead{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:14px 18px 12px 24px;border-bottom:1px solid var(--border);background:white;position:sticky;top:0;z-index:1}
+.dhead h2{font-size:1.24rem}
+.dbody{padding:18px 24px 24px}
+.dbody p+p{margin-top:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.fields label{display:grid;gap:5px;font-size:.9rem;font-weight:600;min-width:0;align-content:start}
+.fields input,.fields textarea,.fields select{font-weight:400}
+.wide{grid-column:1/-1}
+.dfoot{display:flex;align-items:center;justify-content:flex-end;gap:10px;position:sticky;bottom:0;border-top:1px solid var(--border);background:#fff;padding:14px 22px max(14px,env(safe-area-inset-bottom))}
+.dfoot .danger{margin-right:auto}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:92vw;width:max-content;padding:12px 20px;border-radius:12px;background:#122f26;color:white;z-index:10;box-shadow:0 3px 22px #122f2633;pointer-events:none}
+#toast:empty,#paper{display:none}
+@media(hover:hover){.btn:hover,.pill:hover,.icon:hover,.seg button[aria-pressed=false]:hover{background:#e3efe7}.primary:hover{background:#0b3a2f}.summaryrow:hover,summary:hover,.name:hover{background:#f8faf8}nav button:hover,.link:hover{color:#116c4e}.emergency:hover{background:#f8e7c9}}
+@media(max-width:970px){
+.wrap{width:94%}.grid{gap:16px;grid-template-columns:1.2fr 1fr}.card:not(.details){padding:19px}.summaryrow{grid-template-columns:auto 1fr auto;gap:12px}.summaryrow>span:nth-child(3){min-width:68px}.summaryrow>.i{display:none}.count{font-size:.81rem}nav{justify-content:space-between;gap:2px}nav button{font-size:.94rem;padding:0 7px}
+#hero>svg{width:74%}.top{gap:10px}.seg button{padding:0 16px}
+}
+@media(max-width:790px){
+.grid{grid-template-columns:1fr}.summaryrow{grid-template-columns:auto 1fr minmax(88px,26%) auto}.summaryrow>.i{display:block}.guide{grid-template-columns:1fr}.card:not(.details){padding:21px}
+#hero{min-height:186px;margin:18px auto 9px}#hero>svg{width:71%}.intro{padding:25px}.meta{gap:10px;font-size:.96rem}
+nav{margin-bottom:18px}nav button{flex-direction:column;gap:5px;min-height:67px;font-size:.88rem;flex:1;padding:0 2px}nav .i{font-size:1.06rem}
+.brand{font-size:1.5rem;gap:6px}.brand svg{width:38px;height:38px}.topactions{gap:8px}.topactions .btn{padding:0 10px}.seg button{font-size:.93rem;padding:0 12px}
+}
+@media(max-width:650px){
+.wrap{width:calc(100% - 28px)}.top{grid-template-columns:1fr auto;gap:10px;padding:10px 0 12px}.seg{grid-column:1/-1;grid-row:2}.seg button{flex:1;min-height:40px}.brand{font-size:1.58rem}
+#hero{min-height:160px;border-radius:16px;margin-top:14px}#hero>svg{width:83%;height:100%;left:26%;right:auto}
+.intro{padding:24px 17px}#hero h1{font-size:clamp(2.1rem,8.6vw,2.7rem);margin:9px 0 10px}.eyebrow{font-size:.7rem;letter-spacing:.08em;gap:4px}.eyebrow svg.i{width:14px;height:14px}.meta{font-size:.9rem;gap:9px}.meta .i{width:17px;height:17px}.meta span,.meta button{gap:5px}
+nav{gap:1px;justify-content:space-between}nav button{font-size:clamp(.73rem,2.75vw,.83rem);flex:0 1 auto;min-height:61px;gap:6px}nav button .i{height:20px;width:20px}
+nav button .long{display:none}
+.grid,.guide,.stack{gap:14px}.card:not(.details){padding:17px;border-radius:16px}
+.cardtitle{margin-bottom:8px;gap:7px}.cardtitle h2{font-size:1.18rem}.cardtitle .link,.cardtitle small{font-size:.84rem}
+.summaryrow{min-height:74px;gap:10px;grid-template-columns:auto 1fr 78px}.summaryrow>.i{display:none}
+.summaryrow b{font-size:.98rem}.summaryrow .sub,.line .sub{font-size:.84rem}.count{font-size:.8rem}.boxicon{width:40px;height:40px;border-radius:12px}.boxicon .i{width:21px;height:21px}
+.pagehead{align-items:flex-start;gap:8px;margin-bottom:15px;flex-wrap:wrap}.pagehead h2{font-size:1.42rem}.pagehead .btn{padding:0 10px}.pagehead>div{flex:1}.pagehead p{font-size:.91rem}
+.tools{gap:8px}.tools input[type=search]{flex-basis:100%}.tools select{flex-basis:120px;padding-left:9px}.pill{font-size:.9rem;min-height:42px;padding:8px 12px}
+.line{gap:9px;min-height:82px;flex-wrap:wrap}.line .boxicon{display:none}.line .num{min-width:54px}.line .btn{min-width:50px;padding:0 8px;font-size:.85rem}.line b{font-size:.96rem}.num .sub{font-size:.79rem}.line .num b{font-size:.9rem}.line .icon{width:36px}.tablehead{flex-wrap:wrap;gap:6px 10px}
+summary{padding:14px;gap:11px;font-size:1rem}.body{padding:4px 16px 18px}.dhead,.dbody,.dfoot{padding-inline:16px}.dbody{padding-top:15px}.fields{gap:12px 9px}
+footer{gap:0;font-size:.8rem}.guide ul{columns:1}td,th{padding:9px 4px;font-size:.85rem}
+}
+@media(max-width:380px){.wrap{width:calc(100% - 20px)}.summaryrow{gap:9px;grid-template-columns:36px 1fr 63px}.card:not(.details){padding:14px}.seg button{padding:0 4px}.summaryrow .boxicon{width:36px;height:36px}.meta i,.meta button .i:first-child{display:none}.intro{padding-left:12px}.topactions .btn{padding:0 8px}.line .icon{width:30px}.line{gap:6px}nav button{font-size:.695rem}}
+@media screen{
+nav{position:sticky;top:0;z-index:3;background:var(--bg)}
+details{scroll-margin-top:80px}
+}
+@media screen and (max-width:650px){
+ #hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fbf2dc 0%,#fbf2dc 37%,#fbf2dce6 43%,transparent 61%)}
+ #hero>svg{width:87%;left:22%}
+ #hero .meta{background:#fbf2dcf2;border-radius:8px;margin-left:-5px;padding:1px 6px;gap:7px;width:max-content}
+ #hero .meta .i:last-child{width:14px}
+ #hero .intro{padding-right:4px}
+ .count{font-size:.8rem}
+ .count .words{display:none}
+ .summaryrow .count{font-size:.9rem}
+ .summaryrow{grid-template-columns:auto 1fr 63px}
+ .summaryrow .bar{height:6px}
+}
+@media screen and (max-width:380px){#hero h1{font-size:1.94rem}.summaryrow{grid-template-columns:auto 1fr 48px}}
+@media print{
+@page{size:A4;margin:14mm 12mm}
+body,html{font:10pt/1.38 Arial,sans-serif;color:#172923;background:white}
+body>*:not(#paper){display:none!important}#paper{display:block}
+.printpart+.printpart{break-before:page}
+#paper h1{font-size:22pt;margin:3mm 0}
+#paper h2{font-size:15pt;margin:3mm 0}
+#paper h3{font-size:12pt;margin:3mm 0 1.5mm}
+#paper p{margin:1.5mm 0}#paper .printblock,#paper tr,#paper li{break-inside:avoid}
+#paper .printblock{padding:1.5mm 0 3mm;border-bottom:1px solid #bac8c0}
+#paper td,#paper th{font-size:9pt;line-height:1.3;padding:1.8mm 1mm}
+#paper thead{display:table-header-group}
+#paper a{text-decoration:none;color:inherit}
+#paper .source{margin-top:1mm;font-size:8.5pt}
+#paper .tag{padding:0;color:#182d25}
+#paper button{display:none}
+#paper .guide p{margin-top:1mm}
+#paper .check{min-height:7mm}
+#paper .notice{margin:2mm 0;padding:2mm 0}
+#paper .source a{padding:0}
+#paper .sub{font-size:9pt}
+#paper h2,#paper h3,#paper h4{break-after:avoid}
+#paper .log td{height:10mm}
+}
+</style>
+</head>
+<body>
+<header><div class="top wrap">
+<button class="brand" data-nav="Overview" aria-label="Offgrid home">
+<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="24" fill="#164a3e"/><circle cx="30.5" cy="15.5" r="7.8" fill="#ffb251"/><path d="M5 30 19 13l9 11 6-5 12 12q-8-2-15 0L19 19 9 31Z" fill="#fff9e8"/><path d="M8 34q7-4 16-1t18 0M14 39q5-2 11 0t11 0" fill="none" stroke="#fff9e8" stroke-width="2.5" stroke-linecap="round"/></svg>Offgrid</button>
+<div class="seg" id="homes" aria-label="Household"></div><div class="topactions" id="topactions"></div>
+</div></header>
+<div class="wrap">
+<div id="warning" role="alert" hidden class="warning"></div>
+<div id="hero"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+<defs>
+  <linearGradient id="art-sky" x1=".56" y1="0" x2=".49" y2=".76">
+    <stop stop-color="#b9dbce"/>
+    <stop offset=".55" stop-color="#faebc7"/>
+    <stop offset="1" stop-color="#ffd294"/>
+  </linearGradient>
+  <linearGradient id="art-light">
+    <stop stop-color="#FBF2DC"/>
+    <stop offset=".14" stop-color="#FBF2DC"/>
+    <stop offset=".32" stop-color="#FBF2DC" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="art-sea" x2=".1" y2="1">
+    <stop stop-color="#94d1bf"/>
+    <stop offset=".46" stop-color="#5eb5ad"/>
+    <stop offset="1" stop-color="#248f92"/>
+  </linearGradient>
+  <linearGradient id="art-sun" x2="0" y2="1">
+    <stop stop-color="#ffae3c"/>
+    <stop offset="1" stop-color="#f6753c"/>
+  </linearGradient>
+  <g id="art-bower">
+    <path d="M-49 7q3-6 9-6l-4-2 10-1-3-3q6-2 12 0l-3-5 10 2q4-6 12-4l2-5 8 4 1-3 9 5 8-1-3 3q11-3 15 4l-3 1 12 3-3 1q7 1 10 6l-11-1 5 4-12-1 1 4-10-4-6 3-6-4-9 1 4-4-13 3-5-2-7 6-1-4-9 6 1-6-12 5 4-5-12 3 2-3z"/>
+    <path d="M-31 9q-1 6-7 10l3-8zm6-3q3 6-3 11l1-8zm43 1q1 7 8 11l-4-10zm12 0q1 8 7 10L34 9zm-45-2-4 9 6-6z"/>
+  </g>
+  <g id="art-reeds">
+    <path d="M-23 0q-2-8-12-12 11 0 19 10-2-13-16-23 15 5 24 21-1-14-9-26 10 6 14 24-1-20 7-35Q1-19 3-7q6-23 19-30Q11-23 8-5q11-18 29-22Q21-18 14-3q13-11 27-9Q28-9 22 1z"/>
+  </g>
+  <g id="art-gull">
+    <path d="M-16-6Q-7-7 0-1 6-9 17-10 7-6 1 3L-2 2Q-8-4-16-6Z"/>
+  </g>
+  <g id="art-tuft">
+    <path d="M-21 3q5-9 13-6l-2-4q6 0 9 4 2-7 9-9L7-7q6-4 12-1l-4 4q10-1 14 6z"/>
+  </g>
+  <pattern id="art-siding" width="10" height="4.2" patternUnits="userSpaceOnUse">
+    <path d="M0 4h10" stroke="#be8651" stroke-width=".7"/>
+  </pattern>
+  <pattern id="art-iron" width="4.5" height="10" patternUnits="userSpaceOnUse" patternTransform="skewX(38)">
+    <path d="M1 0v10" stroke="#ffad62" stroke-width=".8"/>
+  </pattern>
+</defs>
+<path fill="url(#art-sky)" d="M0 0h900v187H0z"/>
+<path fill="#fbf2dc" opacity=".6" d="M0 0h221q50 30 98 32l53 3-115 6 35 5 44 3-38 6-135 23L0 80z"/>
+<circle cx="408" cy="99" r="52" fill="url(#art-sun)"/>
+<path fill="#fff4cf" d="M231 88l75-6 12-5 23 1 16-5 15 1 8 5 24 3-39 3zm201-20 41-6 12-5 16 1 17-5 17 2 10 6 24 3-68 2zm57-26 31-5 30-1 36-7 18 1 7 4 28 1 18 6zm-93 70 47-4 26-6 39 3 37 5z"/>
+<path fill="#f4b674" d="M210 145l51-20 29-2 18 4 24-8 30 7 14 7 14 1 37 12 17-7 17-3 14-7 23-4 35-21 40 1 75-22 49 90H209z"/>
+<path fill="#9db9a1" d="M190 145l85-32 24-1 17 5 29-2 18 10 17 11 21 4 10 8 12 3 17-5 30-4 25-11 12-9 26-11 28-3 30-16 17 2 23-9 66-20 104 8 86 90H190z"/>
+<path fill="#699d95" d="M191 112l59-11 17 8 31 1 27 15 19 2 20 9 20 14 21 6 28 2v7H191zM431 159l22-8 24-1 26-11 22-2 15-8 19-7 14-10 30-6 19-15 29-10 23-4 9-7 18 3 35-17 14 5 40-10 65 20v94z"/>
+<path fill="#eec488" d="M574 113l30-9 19-14 27-10 18-2-42 17-9 11-23 8-26 11zM362 139l13 9 23 7-12-7z"/>
+<path fill="#3d807d" d="M475 163l15-10 20-4 24-9 16 1 31-11 20-2 14-12 28-12 12-1 14-8 30-5 48-19 43 9 23 99z"/>
+<path fill="url(#art-sea)" d="M0 159h900v101H0z"/>
+<path fill="#f9e6aa" d="M298 159h211l-38 2h-78l-38 1zm59 6 76-2 34 2-18 1-65 1zm33 3 71 1-48 2h-39zm-40 7 44-3 39 2-25 2zm40 5 64-2-12 2-31 1zm-17 5 12-3 46 2-14 2zm18 5 32-2 21 1-3 2zm-28 7 39-2 16 2-36 1zm40 7 14-3 24 1-8 2zm-11 6 35-1 7 1-26 2z"/>
+<path fill="#fff7d8" d="M377 162h49l-34 2zm12 4h46l-16 1zm11 5h58l-21 2zm-37 8 32-2 34 1-33 2zm41 8 42-2-12 2zm-18 6 11-2 32 1-6 2zm-12 11 19-3 21 1-17 2zm38 11 54-2-27 3zm-29 5 36-1-19 3zm10 12 35-3 12 2-28 1z"/>
+<path fill="#a4daca" d="M553 162l-84 1 15 2 46-1zm-113 11 90 3-39 1zm-139-2 56-2 19 2zm65 12-82 1 39 3zm-120 12 39-4 38 2zm63 0 55-4-16 3zm29 15 55-2-17 3zm139-14 60-2 24 2zm-28 4 46 3-22 1zm-27 24 60-3-18 3zm-113 9 58-4 17 2zm-40-16 65-3 25 2zm109 27 63-2-26 3zm-20 13 43-7 23 2z"/>
+<path fill="#2e9392" d="M197 176l122 3 48 2-45 1-100 8 39 1-26 6 75 2 29 3-86 4 40 6-101 3zm292 6 104-9 48-9 81 22-153 3-29-4zm-30 11 68-4-46 5zm-186 29 121-5-64 8zm45 22 59-7-26 6zm49-35-58 1 16-3z"/>
+<path fill="#e6efce" d="M337 187l31-1-9 2zm-25 17 19-3 30 1-25 2zm42 11 37-1-22 2zm115-44 26-2-8 2zm-4 14 11-2 33 2zm9 15 43-2-9 2zm-20 10 37 1-26 1zm-48 29 37-3-8 3zm-95-4 24-1-2 2z"/>
+<path fill="#40796a" d="M117 99l99-10 30 13 14 12 14-1 8 9 13 10 27 4 15 9 25 8 12 7-86 3-134 14z"/>
+<path fill="#2b635e" d="M127 146l104-23 9 4 17-1 11 9 14 3 7 10 25 1 11 6 9-1 3 6 12 1 7 5-15 4-135 3z"/>
+<g fill="#2b635e">
+  <use xlink:href="#art-tuft" transform="translate(279 144) scale(.72)"/>
+  <use xlink:href="#art-tuft" transform="translate(306 153) scale(.56)"/>
+  <use xlink:href="#art-tuft" transform="translate(329 159) scale(.39)"/>
+</g>
+<path fill="#efcc88" d="M211 173l40-9 24 3 48-4 17 3 21-1 10 3-25 3-44 6-41 1z"/>
+<path fill="#175554" d="M155 141l56-4 16 5 20-1 4 7 9-3 12 9 9-2 12 6 14-1 11 6-24 3 26 4-7 3-52 2 25 3-21 4-97 2z"/>
+<path fill="#f4f1cf" d="M295 177l35-5 21-1 28-3-7 3-39 4-23 3zm27 4 29-4 10 1-31 4zm-55 5 43-5-15 4zm47-17 32-2-19 2z"/>
+<path fill="#306861" d="M489 166l11-4 16-1 3-3 13-1 6-4 12 4 13-5 7-5 12-2 4-7 13-4 37 7 51 17-20 21-98-1-20-6-43-3z"/>
+<g fill="#306861">
+  <use xlink:href="#art-tuft" transform="translate(515 164) scale(.36)"/>
+  <use xlink:href="#art-tuft" transform="translate(542 158) scale(.45)"/>
+  <use xlink:href="#art-tuft" transform="translate(565 152) scale(.63)"/>
+</g>
+<path fill="#ffd58d" d="M480 167l31-1 23 2 11 3 48 3 8 5-39-3-33-6z"/>
+<path fill="#f6efd0" d="M506 174l21-1 11 2 40 2-6 2-25-1z"/>
+<g fill="#144a49">
+  <use xlink:href="#art-gull" transform="translate(462 33) rotate(-9) scale(.84)"/>
+  <use xlink:href="#art-gull" transform="translate(487 42) rotate(11) scale(.53)"/>
+  <use xlink:href="#art-gull" transform="translate(496 21) rotate(7) scale(.37)"/>
+  <use xlink:href="#art-gull" transform="translate(346 96) rotate(11) scale(.5)"/>
+  <use xlink:href="#art-gull" transform="translate(327 89) rotate(-8) scale(.34)"/>
+</g>
+<g transform="translate(363 197)">
+  <path fill="#285e60" d="M-10-1H9L5 2H-6zm8-22h1v21h-1z"/>
+  <path fill="#fff8da" d="M-3-21-9-4h6zM0-17v13h7z"/>
+  <path fill="#317a7d" d="M-9 4H5L2 6h-8zm3 4h8l-1 1h-5z"/>
+</g>
+<g transform="translate(443 177) scale(.49)">
+  <path fill="#285e60" d="M-10-1H9L5 2H-6zm8-22h1v21h-1z"/>
+  <path fill="#fff8da" d="M-3-21-9-4h6zM0-17v13h7z"/>
+</g>
+<!-- Banksias and woodland -->
+<path fill="#457b67" d="M513 186l9-6 17-3 11-7 2-8 12-2 23-20 36-15 78-26 77-19 86-10 36 12v129z"/>
+<g fill="#47785e">
+  <use xlink:href="#art-bower" transform="translate(647 117) scale(.94)"/>
+  <use xlink:href="#art-bower" transform="translate(742 88) scale(.73)"/>
+  <use xlink:href="#art-bower" transform="translate(701 97) scale(.74)"/>
+  <use xlink:href="#art-bower" transform="translate(618 132) scale(.48)"/>
+</g>
+<path fill="#24574d" d="M573 187l10-20 11-11 7 1 14-28 21-7 109 1 23-10 19 1 9-12 19-1 25-21 30 2 30 6v143z"/>
+<g fill="#275d51">
+  <use xlink:href="#art-bower" transform="translate(761 123) scale(.63)"/>
+  <use xlink:href="#art-bower" transform="translate(796 106) scale(.7)"/>
+  <use xlink:href="#art-bower" transform="translate(858 91) scale(.73)"/>
+  <use xlink:href="#art-bower" transform="translate(749 143) scale(.6)"/>
+</g>
+<!-- A slender gum along the bluff -->
+<path fill="#354f40" d="M574 194q9-16 3-39l-6-28-15-18 3-2 12 12-5-22 2-4 9 34q8-3 15-18l8-21 3 1-4 17q9-5 17-17l3 2-10 14-13 10-16 24 4 21q5 19-1 35z"/>
+<path fill="#c6844e" d="M577 187q6-16 2-37l-6-28-4-14 3 15-11-11 12 14 2 14q10 26 2 47zm2-55 11-15-9 10z"/>
+<g fill="#38604b">
+  <use xlink:href="#art-bower" transform="translate(558 109) rotate(8) scale(.52 .68)"/>
+  <use xlink:href="#art-bower" transform="translate(569 91) rotate(-13) scale(.64 .72)"/>
+  <use xlink:href="#art-bower" transform="translate(604 87) rotate(6) scale(.57 .81)"/>
+  <use xlink:href="#art-bower" transform="translate(619 99) rotate(12) scale(.35 .56)"/>
+</g>
+<g fill="#84944c">
+  <use xlink:href="#art-bower" transform="translate(552 104) scale(.32 .43)"/>
+  <use xlink:href="#art-bower" transform="translate(558 85) rotate(-12) scale(.45 .58)"/>
+  <use xlink:href="#art-bower" transform="translate(592 80) rotate(-8) scale(.45 .5)"/>
+</g>
+<path fill="#093f3d" d="M539 198l16-7 2-14 11 2 10-14 7 6 8-7 9 3 10-22 89 7 21-6 47-3 22-7 30-13 27-6 31-13 21 6v151H497z"/>
+<g fill="#8c9e4f">
+  <use xlink:href="#art-tuft" transform="translate(554 182) scale(.84)"/>
+  <use xlink:href="#art-tuft" transform="translate(595 166) scale(.5)"/>
+  <use xlink:href="#art-tuft" transform="translate(772 154) scale(.7)"/>
+</g>
+<path fill="#cd9b49" d="M504 217l24-15 13 2 12-9 36-11 50 3 142-17 75 23 44 66H462l19-34z"/>
+<path fill="#eec765" d="M510 219l47-21 79-8 46-1-21 11-48 4-9 6-31-3-10 5z"/>
+<path fill="#708747" d="M579 185l94-11 89-12 54 9 28 20-72-5-57 4-61 5-49-4-38 5z"/>
+<!-- Coastal cottage, shaded weatherboards and water tank -->
+<path fill="#3a5034" d="M584 193l38-22 130-8 47 16-35 6-71 6-25 7-24-1z"/>
+<path fill="#153f38" d="M600 182h62l80-8v11l-83 10-59-2z"/>
+<path fill="#f9de9d" d="M600 191v-46l29-36 31 35v48z"/>
+<path fill="url(#art-siding)" d="M600 191v-46l29-36 31 35v48z"/>
+<path fill="#ac6640" d="M600 151v-6l29-36 31 35v9l-31-36z"/>
+<path fill="#c99859" d="M660 143l82-6v44l-82 11z"/>
+<path fill="#f6d58b" d="M665 152l74-8v36l-74 10z"/>
+<path fill="url(#art-siding)" d="M665 152l74-8v36l-74 10z"/>
+<path fill="#a16843" d="M655 145l89-7-4 12-81 10z"/>
+<path fill="#fdf2c7" d="M599 145h4v46h-4zm57 0h5v47h-5zm83-4h4v40h-4z"/>
+<path fill="#1d4845" d="M611 161h13v29h-13zm22 0h15v17h-15zm-8-33h9v10h-9zm48 33 21-2v17l-21 3zm35-4 20-2v16l-20 3z"/>
+<path fill="#749e8e" d="M612 162h11v13h-11zm22 0h6v8h-6zm8 0h5v8h-5zm32 0 8-1v7l-8 1zm35-4 8-1v7l-8 1z"/>
+<path fill="none" stroke="#fff3c9" stroke-width="1.7" d="M630 128v10m3 32h15m-7-10v18m-12 1h22m19-19 25-2v19l-25 3zm13 0v18m-13-8 25-3m11-11 23-2v18l-23 3zm12-1v18m-12-7 23-3"/>
+<path fill="#16524d" d="M604 145l28-35 81-7 36 34-4 6-89 9-27-35z"/>
+<path fill="#c84d2a" d="M592 146l35-41 87-4 36 36-91 10-30-35-29 34z"/>
+<path fill="url(#art-iron)" d="M630 105l84-4 36 36-91 10z"/>
+<path fill="#f3773e" d="M593 144l34-41 88-4 7 7-89 4-32 34z"/>
+<path fill="#f7ba70" d="M590 147l36-43 5-1-33 44z"/>
+<path fill="#fbe9ba" d="M598 146h-5l35-40 34 39 88-8v3l-90 9-32-37z"/>
+<path fill="#753b2a" d="M702 110V91h9v18z"/>
+<path fill="#b7633b" d="M702 110V91h4v19z"/>
+<path fill="#2d4641" d="M700 88h13v4h-13z"/>
+<g transform="matrix(1 -.066 .89 1 644 113)">
+  <path fill="#253d54" stroke="#ffda90" stroke-width="1.4" d="M0 0h59v23H0z"/>
+  <path fill="#355971" d="M1 1h17L1 22zm19 0h17L20 22zm20 0h17L40 22z"/>
+  <path fill="none" stroke="#8ab1b8" stroke-width=".62" d="M9 0v23M29 0v23M49 0v23M0 6h59M0 12h59M0 17h59"/>
+  <path stroke="#ffe3ad" stroke-width="1.5" d="M19 0v23M39 0v23"/>
+</g>
+<path fill="#803d2e" d="M594 158l5-8h55l9 8v3h-69z"/>
+<path fill="#e9743c" d="M590 157l10-8h55l5 8z"/>
+<path fill="#fff1bc" d="M590 157h71v3h-71zm6 2h3v33h-3zm56 0h3v34h-3z"/>
+<path fill="#b27742" d="M591 190l67 2v3l-67-2zm16 4h21v3h-21zm-4 4h26v3h-26z"/>
+<path stroke="#ffedb0" stroke-width="2" d="M591 190l67 2m-51 2h21m-25 4h26"/>
+<path fill="none" stroke="#bcd2ae" stroke-width="2" d="M746 141v9l9 4v4"/>
+<path fill="#73918a" d="M748 158l15-6 15 6v22q-15 4-30 1z"/>
+<path fill="#b5bd90" d="M748 158h12v24l-12-1z"/>
+<path fill="#cbd3a9" d="M746 158l16-7 16 6-19 2z"/>
+<path fill="none" stroke="#3b6560" stroke-width="1" d="M748 162q16 2 30-1m-30 5q16 2 30-1m-30 5q16 2 30-1m-30 5q16 2 30-1m-30 5q16 2 30-1"/>
+<!-- The split gum -->
+<path fill="#143d38" d="M852 222q-16-24-17-48l-3-23q-3-12 5-31l17-41 22-17 24-11V38l-35 22 10-27-7 4-17 32-27 20-2-26 9-26-6-3-13 34 3 31-15 29q-9-22-5-36l2-35-5-17-6 1 3 31-7 10-22-19-15-31-6 2 12 34 19 20-31-9-22-14-4 4 19 17 33 11 13 11 10 31 10 20 4 27-9 30z"/>
+<path fill="#905336" d="M822 204l-3-46q-2-12 13-41l14-36-23 19-23 45q-13-23-12-52l-19-14-13-14-7-14 9 23 19 23-28-12 25 13 10 13 9 30q13 21 14 41l-2 22z"/>
+<path fill="#f3b966" d="M812 190l-2-23-11-20-13-44-22-25 19 15 7-11-2 21 9 29 5 11 9-18 8-4-13 24 8 25zm-29-86-18-8-20-11 18 6 13 6z"/>
+<path fill="#133c37" d="M884 179q-4-35-38-54l-5-17 14 14 12 5-2-38 5-16 5-2v26l4 12 21-18v20l-19 14 19 39z"/>
+<g fill="#194d43">
+  <use xlink:href="#art-bower" transform="translate(826 33) scale(1.09 1.23)"/>
+  <use xlink:href="#art-bower" transform="translate(727 60) rotate(4) scale(.75 1.05)"/>
+  <use xlink:href="#art-bower" transform="translate(783 49) rotate(-8) scale(.79 1.38)"/>
+  <use xlink:href="#art-bower" transform="translate(757 26) rotate(-10) scale(1.19 1.24)"/>
+  <use xlink:href="#art-bower" transform="translate(893 26) scale(1.4 1.8)"/>
+  <use xlink:href="#art-bower" transform="translate(898 67) scale(.99 1.14)"/>
+  <use xlink:href="#art-bower" transform="translate(762 1) scale(1.45 1.26)"/>
+</g>
+<g fill="#406847">
+  <use xlink:href="#art-bower" transform="translate(733 24) rotate(-9) scale(1.08 1.3)"/>
+  <use xlink:href="#art-bower" transform="translate(701 55) rotate(5) scale(.69 .78)"/>
+  <use xlink:href="#art-bower" transform="translate(773 39) scale(.64 .75)"/>
+  <use xlink:href="#art-bower" transform="translate(841 51) scale(.34 .74)"/>
+</g>
+<g fill="#8b994c">
+  <use xlink:href="#art-bower" transform="translate(722 16) rotate(-11) scale(.77 .78)"/>
+  <use xlink:href="#art-bower" transform="translate(691 50) rotate(-7) scale(.45 .45)"/>
+</g>
+<g fill="#0a3836">
+  <use xlink:href="#art-bower" transform="translate(831 6) rotate(-8) scale(1.41 1.99)"/>
+  <use xlink:href="#art-bower" transform="translate(898 13) scale(1.07 2)"/>
+  <use xlink:href="#art-bower" transform="translate(856 28) rotate(9) scale(.94 1.04)"/>
+  <use xlink:href="#art-bower" transform="translate(899 55) rotate(6) scale(.78 1.06)"/>
+  <use xlink:href="#art-bower" transform="translate(781 9) scale(.84 1.19)"/>
+</g>
+<!-- Sandstone and scrub -->
+<path fill="#c17545" d="M449 260l6-11 24-5 3-13 12-3 4-10 34-5 20-5 20 2 37 12 18 38z"/>
+<path fill="#ffda82" d="M454 249l21-5 32 4-48 5zm25-17 17-5 26 5-23 3zm15-12 8-5 36-5 17-5 42 7-58 4-10 5z"/>
+<path fill="#784d39" d="M485 235l8 4 37-5-21-1 6-5-17-1 4-6 17-1 7 8 12-14 22-1 23 7 33 40h-97l-15-9 18-5-20-4-18 1z"/>
+<path fill="#4b6e42" d="M520 218l9-7 22-4 10-5 21 3 18-2 13 4 22-2 17-6 23-1 28-10 28 1 32-12 22 4 16-13L900 146v114H502l19-8 10-11z"/>
+<path fill="#0d4941" d="M422 260l20-6 22 2 15-2 16 3 17-6 15-2 8-16 10-9 20 1 16-10 21 3 17 11 27-20 11-4 6 4 27-8 26 3 9-9 22-8 20 2 20-6 37 4 39-22 37-13v108z"/>
+<g fill="#376036">
+  <use xlink:href="#art-tuft" transform="translate(533 209) rotate(-11) scale(.89 1.4)"/>
+  <use xlink:href="#art-tuft" transform="translate(579 193) scale(.7 1.29)"/>
+  <use xlink:href="#art-tuft" transform="translate(703 199) scale(1.2 1.1)"/>
+  <use xlink:href="#art-tuft" transform="translate(770 188) scale(.76 1.21)"/>
+</g>
+<g fill="#164c40">
+  <use xlink:href="#art-reeds" transform="translate(549 209) scale(.56 .73)"/>
+  <use xlink:href="#art-reeds" transform="translate(729 201) scale(.55 .62)"/>
+  <use xlink:href="#art-reeds" transform="translate(779 191) scale(.68 .66)"/>
+  <use xlink:href="#art-tuft" transform="translate(587 224) scale(1 1.7)"/>
+  <use xlink:href="#art-tuft" transform="translate(675 217) scale(.76 1.51)"/>
+  <use xlink:href="#art-tuft" transform="translate(828 183) scale(2 1.9)"/>
+</g>
+<path fill="#e4ae57" d="M579 219l33-8 41-9 18-1-27 8-21 4 8 3-30 4-16 6-13 1z"/>
+<g fill="#76954f">
+  <use xlink:href="#art-reeds" transform="translate(619 243) scale(.66 .68)"/>
+  <use xlink:href="#art-reeds" transform="translate(733 232) rotate(5) scale(.7 .72)"/>
+  <use xlink:href="#art-reeds" transform="translate(847 205) scale(1.2 1.38)"/>
+  <use xlink:href="#art-tuft" transform="translate(575 231) scale(.76 1.2)"/>
+  <use xlink:href="#art-tuft" transform="translate(685 218) scale(.55 .84)"/>
+</g>
+<path fill="#073735" d="M491 260l47-14 14-10 8-1 16 6 14-4 14 7 15-3 20-13 17 1 21-9 34 8 28-7 21-15 33 4 19-17 20 2 13 1 20-29 21-7 14-30v130z"/>
+<g fill="#073735">
+  <use xlink:href="#art-reeds" transform="translate(558 257) scale(.88 .9)"/>
+  <use xlink:href="#art-reeds" transform="translate(647 247) scale(.94 1.07)"/>
+  <use xlink:href="#art-reeds" transform="translate(687 242) scale(1.1 .61)"/>
+  <use xlink:href="#art-reeds" transform="translate(781 227) scale(1.37 1.48)"/>
+  <use xlink:href="#art-reeds" transform="translate(884 196) scale(1.5 2.02)"/>
+  <use xlink:href="#art-tuft" transform="translate(821 200) scale(1.55 2.2)"/>
+</g>
+<g fill="#357365">
+  <use xlink:href="#art-reeds" transform="translate(821 266) scale(1.3 1.7)"/>
+  <use xlink:href="#art-reeds" transform="translate(871 267) scale(.99 1.05)"/>
+  <use xlink:href="#art-reeds" transform="translate(707 265) scale(.81 .75)"/>
+  <use xlink:href="#art-reeds" transform="translate(594 265) scale(.81 .7)"/>
+</g>
+<path fill="#093533" d="M745 260q52-5 71-26l-3 13q35-29 55-27-15 4-24 18 31-18 56-15v37z"/>
+<path fill="url(#art-light)" d="M0 0h900v260H0z"/>
+</svg>
+<div id="intro" class="intro"></div></div>
+<nav aria-label="Plan sections" id="nav"></nav>
+<main id="main"><noscript>Open this file in a browser with JavaScript enabled to use the planner.</noscript></main>
+<footer id="footer"></footer>
+</div>
+<dialog id="dlg"></dialog><input type="file" id="reader" accept=".json,application/json" hidden>
+<div id="toast" role="status"></div>
+<div id="paper"></div>
+<script type="application/json" id="initial">null</script>
+<script>
+'use strict';
+const base=[{"group":"Power","item":"Explorer 1000 Plus + 200 W panel","a":1,"b":1,"unit":"kit","price":1369,"kind":"Listed","shop":"Jackery AU","url":"https://au.jackery.com/products/solar-generator-1000-plus","note":"Plan for one AU 1,264 Wh station with a 200 W panel. Check the bundle, matched lead, panel clearance and dispatch date.","id":"s0"},{"group":"Power","item":"Goldair GSDF15 USB mini fan","a":4,"b":3,"unit":"each","price":8,"kind":"Listed","shop":"Officeworks","url":"https://www.officeworks.com.au/shop/officeworks/p/goldair-usb-mini-fan-10cm-white-gsdf15","note":"One per person. Budget assumes 3 W each. Measure first. Test low-load shutoff, plug fit and run time on the power banks.","id":"s1"},{"group":"Power","item":"Click sensor light, 1052026","a":2,"b":4,"unit":"each","price":19.92,"kind":"Listed","shop":"Bunnings","url":"https://www.bunnings.com.au/click-battery-operated-motion-sensor-led-light_p1052026","note":"Test the path in both directions. Verify cell type and keep a separate light handy.","id":"s2"},{"group":"Power","item":"Eveready hybrid lantern, 110 lm","a":2,"b":2,"unit":"each","price":18.49,"kind":"Listed","shop":"Bunnings","url":"https://www.bunnings.com.au/eveready-hybrid-lantern-110-lumen_p0723992","note":"Place one by the bed and one in the living area. Check battery type before buying.","id":"s3"},{"group":"Power","item":"Cygnett Go 20K power bank","a":2,"b":2,"unit":"each","price":59.95,"kind":"Listed","shop":"Cygnett","url":"https://www.cygnett.com/products/go-20k-black","note":"Verify USB-A output, low-draw operation and cable fit. Use for extra desk fans and rotate with phone charging. Check product recalls.","id":"s4"},{"group":"Power","item":"Digitech AR1458 AM/FM radio","a":1,"b":1,"unit":"each","price":16.95,"kind":"Listed","shop":"Jaycar","url":"https://www.jaycar.com.au/digitech-portable-am-fm-transistor-radio/p/AR1458","note":"Tune to ABC Central Coast 92.5 FM. Takes two AAA batteries.","id":"s5"},{"group":"Power","item":"Eclipse AAA batteries, 12 pack","a":1,"b":1,"unit":"pack","price":10.5,"kind":"Listed","shop":"Jaycar","url":"https://www.jaycar.com.au/eclipse-alkaline-batteries-aaa-pk-12/p/SB2334","note":"Radio supply only. Store away from metal objects and confirm radio model before ordering.","id":"s6"},{"group":"Power","item":"Energizer AA alkaline, 20 pack","a":1,"b":1,"unit":"pack","price":18,"kind":"Listed","shop":"Kmart","url":"https://www.kmart.com.au/product/20-pack-energizer-aa-alkaline-power-batteries-43756889/","note":"For sensor lights and lanterns. Keep the AAA radio batteries separate.","id":"s7"},{"group":"Power","item":"J.Burrows USB-C to USB-C, 1 m","a":3,"b":1,"unit":"each","price":12,"kind":"Listed","shop":"Officeworks","url":"https://www.officeworks.com.au/shop/officeworks/p/j-burrows-usb-c-to-usb-c-cable-1m-jbcc601m","note":"For charging the spare banks. Match existing sockets.","id":"s9"},{"group":"Power","item":"Phone leads matched to device","a":4,"b":3,"unit":"each","price":16,"kind":"Estimate","shop":"Officeworks","url":"https://www.officeworks.com.au/","note":"Check both ends. Include Lightning where needed. Reuse existing cables that fit.","id":"s10"},{"group":"Water","item":"Spring water, 12 × 600 mL","a":24,"b":18,"unit":"case","price":7.5,"kind":"Listed","shop":"Water To Go","url":"https://watertogo.com.au/product/bottled-spring-water-600ml-350ml/","note":"Each sealed case holds 7.2 L. Confirm case size, quote and delivery. Count only full cases.","id":"s11"},{"group":"Water","item":"Food-grade water can, 10 L","a":4,"b":3,"unit":"each","price":22,"kind":"Estimate","shop":"Hardware","url":"https://www.bunnings.com.au/","note":"Fill separately with safe water for handwashing and extra demand. Refill regularly. No chemical containers.","id":"s12"},{"group":"Food","item":"Ready-to-eat cereal, 1 kg","a":4,"b":3,"unit":"bag","price":12,"kind":"Estimate","shop":"Honest to Goodness","url":"https://goodness.com.au/","note":"Choose a ready-to-eat muesli or cereal that suits each person. No cooking required.","id":"s13"},{"group":"Food","item":"UHT milk, 250 mL single","a":56,"b":42,"unit":"carton","price":1.45,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"Use suitable dairy or alternative. Confirm pack sizes. One carton per person per day.","id":"s14"},{"group":"Food","item":"Crispbread or crackers, 200 g","a":28,"b":21,"unit":"pack","price":4,"kind":"Estimate","shop":"Organics Only","url":"https://organicsonly.com.au/","note":"Mix crispbread, softer alternatives and crackers. Approx. 100 g per person per day.","id":"s15"},{"group":"Food","item":"Nut or seed spread, 350 g","a":8,"b":6,"unit":"jar","price":8,"kind":"Estimate","shop":"Honest to Goodness","url":"https://goodness.com.au/","note":"Use only suitable spreads safe to store at room temperature after opening. Replace allergens.","id":"s16"},{"group":"Food","item":"Fruit in juice, 4 × 125 g","a":14,"b":11,"unit":"pack","price":5,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"One portion per person daily. Check for easy-open lids.","id":"s17"},{"group":"Food","item":"Ready-to-eat vegetables, 200 g","a":56,"b":42,"unit":"tin","price":2.5,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"Small pull-tab packs of mixed vegetables, corn, carrot or peas. Mix textures and colours.","id":"s18"},{"group":"Food","item":"Fish in oil or springwater, 95–125 g","a":20,"b":15,"unit":"tin","price":6.5,"kind":"Estimate","shop":"Part & Parcel","url":"https://partandparcel.com.au/collections/tinned-fish","note":"Alternate with the other two lunch options in the menu.","id":"s19"},{"group":"Food","item":"Shelf-stable chicken, 85–125 g","a":20,"b":15,"unit":"tin","price":4.5,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"Confirm ready-to-eat tins. If unavailable, replace each portion with a tolerated shelf-stable protein. Avoid chilled products.","id":"s20"},{"group":"Food","item":"Cooked chickpeas, 400 g","a":16,"b":12,"unit":"tin","price":2.45,"kind":"Listed","shop":"Honest to Goodness","url":"https://goodness.com.au/organic-chickpeas-400g-bpa-free-cooked/","note":"Use immediately once opened. Check for bulk prices.","id":"s21"},{"group":"Food","item":"Complete meal pouch, 250 g","a":12,"b":9,"unit":"pouch","price":15.95,"kind":"Listed","shop":"On Track Meals","url":"https://ontrackmeals.com/products/butter-chicken-with-rice","note":"Choose a shelf-stable meal labelled suitable to eat cold. Check the serving size.","id":"s22"},{"group":"Food","item":"Ready-to-eat wraps, 8 pack (500 g+)","a":11,"b":11,"unit":"pack","price":6,"kind":"Estimate","shop":"Organics Only","url":"https://organicsonly.com.au/","note":"One pack per home on wrap nights. If dates fall short, substitute the same weight of long-life crispbread.","id":"s23"},{"group":"Food","item":"Ceres mixed beans, 400 g","a":22,"b":22,"unit":"tin","price":2.89,"kind":"Listed","shop":"Fruit For All","url":"https://fruitforall.com.au/product/ceres-organic-mixed-beans-400g/","note":"Two tins per home on wrap nights. Choose cooked beans suitable for serving cold.","id":"s24"},{"group":"Food","item":"Dried fruit or suitable snacks, 350 g","a":8,"b":6,"unit":"bag","price":7,"kind":"Estimate","shop":"Honest to Goodness","url":"https://goodness.com.au/","note":"Approx. 50 g per person per day. Use soft snacks as required and check allergies.","id":"s25"},{"group":"Food","item":"Olive oil, 500 mL","a":2,"b":2,"unit":"bottle","price":13,"kind":"Estimate","shop":"Organics Only","url":"https://organicsonly.com.au/","note":"Add to chickpeas, vegetables or wraps. Use your normal portions.","id":"s26"},{"group":"Home","item":"Manual can opener","a":2,"b":2,"unit":"each","price":13,"kind":"Estimate","shop":"Hardware","url":"https://www.bunnings.com.au/","note":"Try it on the actual tins. One spare per home.","id":"s27"},{"group":"Home","item":"Soap, 4 bars","a":1,"b":1,"unit":"pack","price":7,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"Planning allowance. Confirm stock, size and price or use an equivalent.","id":"s28"},{"group":"Home","item":"Hand sanitiser, 500 mL","a":2,"b":2,"unit":"bottle","price":8,"kind":"Estimate","shop":"Pharmacy","url":"","note":"Planning allowance. Confirm stock, size and price or use an equivalent.","id":"s29"},{"group":"Home","item":"Toilet paper, 12 rolls","a":2,"b":2,"unit":"pack","price":12,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"Planning allowance. Confirm stock, size and price or use an equivalent.","id":"s30"},{"group":"Home","item":"Wipes, 80 pack","a":4,"b":3,"unit":"pack","price":5,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"Bag used wipes. Do not flush.","id":"s31"},{"group":"Home","item":"Strong bin bags, 30 pack","a":2,"b":2,"unit":"pack","price":7,"kind":"Estimate","shop":"Hardware","url":"https://www.bunnings.com.au/","note":"Planning allowance. Confirm stock, size and price or use an equivalent.","id":"s32"},{"group":"Home","item":"Dish liquid, 500 mL + sponge","a":1,"b":1,"unit":"set","price":7,"kind":"Estimate","shop":"Fruit For All","url":"https://fruitforall.com.au/product-category/grocery/","note":"Planning allowance. Confirm stock, size and price or use an equivalent.","id":"s33"},{"group":"Home","item":"First aid kit for a household","a":1,"b":1,"unit":"kit","price":60,"kind":"Estimate","shop":"Pharmacy","url":"","note":"Check existing kit and individual requirements first.","id":"s34"},{"group":"Home","item":"LED torch with spare batteries","a":4,"b":3,"unit":"set","price":15,"kind":"Estimate","shop":"Hardware","url":"https://www.bunnings.com.au/","note":"One per person. Match the batteries to the torch.","id":"s35"},{"group":"Home","item":"Lidded storage tub, about 40 L","a":4,"b":3,"unit":"each","price":22,"kind":"Estimate","shop":"Hardware","url":"https://www.bunnings.com.au/","note":"Hold small, light supplies. Use sturdy shelves for tins. Label by home and week. Large tubs packed with tins can be too heavy to lift.","id":"s36"},{"group":"Home","item":"Waterproof document wallet","a":1,"b":1,"unit":"each","price":9,"kind":"Estimate","shop":"Officeworks","url":"https://www.officeworks.com.au/","note":"Keep paper contacts, copies of instructions and essentials together.","id":"s37"},{"group":"Home","item":"Min/max fridge thermometer","a":1,"b":1,"unit":"each","price":32,"kind":"Estimate","shop":"Pharmacy","url":"","note":"Battery-powered, external display and probe. Check against a known reading.","id":"s38"},{"group":"Home","item":"Personal emergency supplies","a":1,"b":0,"unit":"kit","price":200,"kind":"Estimate","shop":"Pharmacy","url":"","note":"Set aside an allowance for individual essentials. Check the private list kept at home. Keep personal details off the web.","id":"s39"},{"group":"Fishing","item":"Swirl 6 ft 6 in combo, 2–6 kg","a":2,"b":0,"unit":"combo","price":79.99,"kind":"Listed","shop":"Empire Fishing","url":"https://empirefishingandboating.com/products/combo-swirl-sw66spl-sw30","note":"Check the combo includes line. Confirm stock and rod freight.","id":"s42"},{"group":"Fishing","item":"Estuary tackle, leader and bait","a":2,"b":0,"unit":"kit","price":45,"kind":"Estimate","shop":"Empire Fishing","url":"https://empirefishingandboating.com/","note":"Per fisher, allow size 4–6 hooks, 8 lb leader, swivels, small sinkers and tackle-shop bait. Get bait on the day if it needs chilling.","id":"s43"},{"group":"Fishing","item":"NSW prawn dip net","a":2,"b":0,"unit":"each","price":40,"kind":"Estimate","shop":"Empire Fishing","url":"https://empirefishingandboating.com/","note":"Choose a hand-held scoop. Check current NSW rules and mesh before buying.","id":"s44"},{"group":"Fishing","item":"LED headlamp + spare batteries","a":2,"b":0,"unit":"set","price":25,"kind":"Estimate","shop":"BCF","url":"https://www.bcf.com.au/","note":"Hands-free light for shore work. Check battery condition.","id":"s45"},{"group":"Fishing","item":"Graduated lidded bucket, 10 L","a":2,"b":0,"unit":"each","price":12,"kind":"Estimate","shop":"Hardware","url":"https://www.bunnings.com.au/","note":"One per fisher. Mark volumes. Keep separate from drinking containers.","id":"s46"},{"group":"Fishing","item":"Fish ruler and fishing pliers","a":1,"b":0,"unit":"kit","price":30,"kind":"Estimate","shop":"Empire Fishing","url":"https://empirefishingandboating.com/","note":"Use a flat measure long enough to check a 70 cm fish.","id":"s47"},{"group":"Fishing","item":"Insulated fish box + frozen bricks","a":1,"b":0,"unit":"kit","price":85,"kind":"Estimate","shop":"BCF","url":"https://www.bcf.com.au/","note":"Keep bait and food separate. Pack fresh ice before leaving.","id":"s48"},{"group":"Fishing","item":"Ice for first trip","a":1,"b":0,"unit":"bag","price":6,"kind":"Estimate","shop":"Empire Fishing","url":"https://empirefishingandboating.com/","note":"Buy on the day. No catch planned into the food reserve.","id":"s49"},{"group":"Home","item":"Printed field manual, A4","a":3,"b":3,"unit":"copy","price":8,"kind":"Estimate","shop":"Gosford Printing","url":"https://www.gosprint.com.au/printing-services.html","note":"Allow for three copies here. Keep two and give one to a backup helper. Check the final page count and price before printing.","id":"s50"}];
+const places=[{"kind":"Food","title":"Fanelli Organics","area":"Woy Woy pickup","fact":"The farm accepts fruit and vegetable preorders for Sunday pickup at Skeleton! Café, 63 Trafalgar Ave. Fanelli lists 9.30 am–noon. Farm pickup is also available at 10 Pembertons Hill Rd, Mangrove Mountain.","plan":"Select the Woy Woy market on the farm order form and wait for confirmation. Aim for 10–11 am. Ask for whole pumpkin, potatoes and onions when in season.","kit":[],"sources":[["Farm order form and times","https://www.fanelliorganics.com.au/shop"],["Café address","https://www.skeleton.cafe/"]]},{"kind":"Food","title":"Pure Bulk Foods","area":"Ettalong Beach","fact":"Shop 7, 46–48 Picnic Parade · 0493 828 127. This independent store offers local pickup for online orders and can arrange larger quantities by request.","plan":"Ask about oats, nuts, dried fruit and seeds. Weigh each household’s share separately and label both containers with the date.","kit":[],"sources":[["Shop and contact","https://purebulkfoods.com.au/home/"],["Pickup and bulk orders","https://purebulkfoods.com.au/faqs/"]]},{"kind":"Food","title":"Fruit For All","area":"Berkeley Vale","fact":"1/11 Tumbi Creek Rd · 02 4388 4450. Point Clare and Woy Woy are in Zone 3 for Wednesday and Saturday delivery. Retail orders close at 6 pm the day before, with a $50 minimum and $5 delivery fee.","plan":"Check the next open slot before ordering. Ask which produce is available in smaller bags if sharing a box between households.","kit":[],"sources":[["Retail zones and contact","https://fruitforall.com.au/delivery-information/"],["Shop produce","https://fruitforall.com.au/"]]},{"kind":"Food","title":"Organics Only","area":"Point Clare delivery","fact":"Call or text 0485 691 133. Point Clare is on the organic produce and grocery route, usually Tuesdays. Orders placed from 22 Dec 2026 to 8 pm on 3 Jan 2027 are scheduled for the week of 4 Jan.","plan":"Check the delivery date and cost at checkout. Keep a local shop on the list for the holiday gap.","kit":[],"sources":[["Delivery suburbs","https://organicsonly.com.au/delivery-areas"],["Contact and days","https://organicsonly.com.au/contact"],["Holiday orders","https://organicsonly.com.au/"]]},{"kind":"Water","title":"Somersby Springs","area":"Somersby","fact":"0433 120 033. The supplier bottles spring water at Somersby and lists a fortnightly delivery service with 11 L and 15 L bottles or cases of 24 × 600 mL. No public collection point is listed.","plan":"Confirm delivery to each place and ask about a manual dispenser. A small-bottle case holds 14.4 L. Count only the water already on hand.","kit":[],"sources":[["Source and contact","https://www.somersbysprings.com.au/"],["Bottles and delivery","https://www.somersbysprings.com.au/products.html"]]},{"kind":"Food","title":"Central Coast Farmers Market","area":"Gosford","fact":"Gosford Showground, Showground Rd. Local growers and other producers sell fruit, vegetables, cheese and meat on Sundays, 7 am–noon. The market closes after 20 Dec 2026 and returns 10 Jan 2027.","plan":"Ask growers which crops came from their own farms and where to collect between markets. Take cash and separate bags for each place.","kit":[],"sources":[["Market dates and location","https://www.thecentralcoastfarmersmarket.com/"]]},{"kind":"Food","title":"Farm Fresh 2U","area":"Point Clare delivery","fact":"Thursday deliveries include Point Clare, Gosford and Woy Woy. Order online by Wednesday at 8 am for fresh meat or 6 pm for other goods, including fruit and vegetable boxes.","plan":"Check holiday slots first. Use this for a scheduled top-up. Keep a walk-in option in case online orders or deliveries stop.","kit":[],"sources":[["Delivery suburbs","https://farmfresh2u.com.au/pages/delivery-areas"],["Order cut-offs","https://farmfresh2u.com.au/"]]},{"kind":"Food","title":"PEG Food Network","area":"Woy Woy","fact":"Members pool orders for grains, legumes, nuts, seeds and fresh produce. Apply using the online enquiry form. Members order fortnightly and sort or collect on Mondays.","plan":"Confirm the next collection before planning a bulk buy. Start with ready-to-eat staples. Budget water and fuel for anything that needs cooking.","kit":[],"sources":[["Membership and orders","https://www.pegfoodnetwork.org/"]]},{"kind":"Food","title":"Grace Springs Farm","area":"Kulnura","fact":"George Downes Dr · 0425 258 699. The farm sells eggs, chicken, pork and beef. Select farm pickup online for collection between 2 and 4 pm. The site also has a delivery postcode checker.","plan":"Call for the exact pickup point and availability before driving up. Bring an esky with ice and buy chilled food only if you can keep it cold.","kit":[],"sources":[["Farm pickup and delivery","https://gracespringsfarm.com.au/find-us/"],["Farm products","https://gracespringsfarm.com.au/"]]},{"kind":"Food","title":"Go Vita Woy Woy","area":"Woy Woy","fact":"Shop 3, Peninsula Plaza, Blackwall Rd · 02 4344 4822. This health food store carries pantry ingredients, gluten-free foods and specialty groceries.","plan":"Ring first for dried fruit, nuts or suitable crackers. Check pack sizes and dates against the shopping list before buying extras.","kit":[],"sources":[["Store and phone","https://govita.com.au/pages/go-vita-woy-woy"]]},{"kind":"Food","title":"The Butcher’s Chop","area":"Woy Woy","fact":"Peninsula Plaza, 48 Blackwall Rd · 02 4342 2372. This family-run butcher lists trading hours seven days a week.","plan":"Ask for meal-sized packs for the selected household. With no reliable refrigeration, stick to shelf-stable proteins instead.","kit":[],"sources":[["Peninsula Plaza directory","https://www.peninsulaplaza.com.au/stores/store-directory/the-butchers-chop"]]},{"kind":"Water","title":"Mains supply and alerts","area":"Central Coast","fact":"Council lists interruptions on its outage map. Report supply or water quality faults on 02 4306 7900. A boil alert and a ‘do not drink’ notice require different responses.","plan":"Check the notice for each address. For a boil alert, use bottled water or bring tap water to a rolling boil, cool it, cover and refrigerate. For ‘do not drink’ or ‘do not use’, follow the notice and switch to safe stored water. Boiling cannot override it.","kit":["Sealed drinking water","Clean lidded jug"],"sources":[["Council outages","https://legacy.centralcoast.nsw.gov.au/residents/water-and-sewer/water-service-interruptions"],["NSW Health • boil alerts","https://www.health.nsw.gov.au/environment/water/Pages/bwa-what-to-do.aspx"],["NSW Health • restrictions","https://www.health.nsw.gov.au/environment/water/Pages/Non-potable-supplies.aspx"]]},{"kind":"Water","title":"Public bottle refills","area":"Woy Woy and Kariong","fact":"Council lists bubblers at Woy Woy Oval, 1 Oval Ave. NSW National Parks lists drinking water at Girrakool picnic area via Quarry Road. Park fees apply and gates close at night.","plan":"Check access, supply notices and signs before filling. Use the designated drinking tap at Girrakool. Leave the creek alone. These are bottle stops and may be unavailable during an outage.","kit":["Clean capped bottles","Backup drinking water"],"sources":[["Woy Woy Oval","https://legacy.centralcoast.nsw.gov.au/recreation/recreational-area/woy-woy-oval"],["Girrakool facilities","https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/girrakool-picnic-area/visitor-info"]]},{"kind":"Water","title":"Bottled spring water","area":"Gosford and Woy Woy","fact":"Water To Go lists both suburbs for delivery and sells Central Coast spring water in 11 L and 15 L bottles. Call 02 4351 0344.","plan":"Confirm each address, including Point Clare, the minimum order and bottle returns. Test a manual pump before an outage. Count only litres already delivered to that household.","kit":["Compatible hand pump","Small pouring jug"],"sources":[["Delivery areas","https://watertogo.com.au/locations/central-coast/"],["Bottle sizes and contact","https://watertogo.com.au/product/bottled-spring-water-11l-15l/"]]},{"kind":"Water","title":"Roof rainwater","area":"At home, if a tank is fitted","fact":"NSW Health recommends mains water for urban drinking and cooking. Roof runoff can carry germs and metals. Check gutters every 3–4 months and tank sediment every 6–12 months.","plan":"Keep an unverified tank for toilet flushing. Check screens, seals and the first-flush diverter. Keep creek water out. For a drinking-water top-up, ask Council for an authorised water carter.","kit":["Utility-only bucket","Waterproof labels","Tank maintenance log"],"sources":[["NSW Health • rainwater tanks","https://www.health.nsw.gov.au/environment/water/Pages/rainwater.aspx"]]},{"kind":"Water","title":"Creeks, springs and the estuary","area":"Point Clare and Mooney Mooney","fact":"Brisbane Water is tidal. NSW National Parks says drinking water on the Mooney Mooney nature walk is limited or unavailable. NSW Health advises testing and appropriate treatment, including disinfection, for surface water and groundwater.","plan":"No public spring verified for drinking near Point Clare. Count zero litres from creeks, roadside springs and the estuary. Carry safe water from home. A rolling boil alone cannot make unknown water safe.","kit":["Full drink bottle","Sealed spare"],"sources":[["Brisbane Water estuary","https://www.environment.nsw.gov.au/topics/water/estuaries/estuaries-of-nsw/brisbane-water"],["Mooney Mooney facilities","https://www.nationalparks.nsw.gov.au/things-to-do/walking-tracks/mooney-mooney-nature-walk/visitor-info"],["NSW Health • raw water","https://www.health.nsw.gov.au/environment/water/Pages/Non-potable-supplies.aspx"]]},{"kind":"Fishing","title":"Before you cast","area":"NSW · All sites","fact":"Pay the NSW recreational fishing fee and carry the receipt unless exempt. Check closures, allowed gear, seasons, species, size and bag limits before each trip. NSW Food Authority advises keeping only fish from good water, icing them immediately under cover and cooking them thoroughly.","plan":"Check tide, weather and algal alerts. If unsure, call Fisheries on 1300 550 474 or skip the trip. Use rod and line for finfish and check the scoop rules for prawns. Leave wild oysters and mussels alone. Keep bait separate from food. Count no catch towards stored meals.","kit":["Fee receipt or exemption details","Current limits and ruler","Lifejacket and grippy shoes","Pliers and line bin","Esky with ice"],"sources":[["NSW fee and exemptions","https://www.dpird.nsw.gov.au/fishing/recreational/recreational-fishing-fee"],["FishSmart","https://www.dpird.nsw.gov.au/fishing/recreational/resources/fishsmart-app"],["Local closures","https://www.dpird.nsw.gov.au/fishing/closures/location-closures/hawkesbury-river"],["NSW Food Authority","https://www.foodauthority.nsw.gov.au/consumer/food-extra-care/recreational-harvest-of-seafood"],["Fishing safety","https://www.nationalparks.nsw.gov.au/safety/water-activities/fishing"]]},{"kind":"Fishing","title":"Woy Woy Town Centre Wharf","area":"The Boulevarde at Brisbane Water Drive, Woy Woy","fact":"Council identifies a dedicated fishing area on the corner boardwalk. The adjacent floating pontoon serves ferries.","plan":"Start here for a short session. Find the marked section, check signs and drop a small lure along the edge. Keep clear of passengers and vessels. Reel in if the footpath gets busy.","kit":["Light spinning rod and reel","Small soft plastics and jig heads","Long-handled landing net","Ruler and pliers","Esky with ice"],"sources":[["Council wharf guide","https://www.centralcoast.nsw.gov.au/council/media-release/coasts-flagship-wharf-opens"],["Brisbane Water rules","https://www.dpird.nsw.gov.au/fishing/closures/location-closures/hawkesbury-river"]]},{"kind":"Fishing","title":"Ettalong Beach","area":"The Esplanade, Ettalong Beach","fact":"Visit NSW lists fishing on this shallow estuary beach. Council lists it as unpatrolled. NSW prohibits spade or fork digging in the mapped stretch from the southern ramp to The Rip bridge all year.","plan":"Take lures and leave the bait spade at home. Pick a clear patch of sand away from swimmers, paddlers and boats. Cast from dry ground and work a lure slowly across the shallows.","kit":["Light spinning outfit","Spare leader and lures","Ruler and pliers","Sun protection","Esky with ice"],"sources":[["Visit NSW","https://www.visitnsw.com/destinations/central-coast/gosford-area/ettalong-beach"],["Council beach details","https://www.centralcoast.nsw.gov.au/recreation/recreational-area/ettalong-beach"],["Ettalong closure map","https://www.dpird.nsw.gov.au/fishing/closures/location-closures/hawkesbury-river"]]},{"kind":"Fishing","title":"Lobster Beach","area":"High View Road track, Pretty Beach","fact":"NSW National Parks lists line fishing at Lobster Beach. The signed track starts about 40 m along High View Road. There is no drinking water or lifeguard service here.","plan":"Check park alerts and the Bouddi marine closure map before leaving. Walk in with a light pack and fish from sand well clear of swimmers. Avoid rocks. Bring enough water for the walk out.","kit":["Two-piece rod and reel","Small lure box","Ruler and pliers","Drinking water","Insulated bag with ice"],"sources":[["NSW National Parks","https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/lobster-beach"],["Access and facilities","https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/lobster-beach/visitor-info"],["Park alerts","https://www.nationalparks.nsw.gov.au/things-to-do/picnic-areas/lobster-beach/local-alerts"],["Bouddi closure map","https://www.dpird.nsw.gov.au/fishing/closures/location-closures/hawkesbury-river"]]},{"kind":"Fishing","title":"Prawning at Watkin’s Jetty","area":"Tuggerah Parade, Long Jetty","fact":"Watkin’s is 650 m south of The Long Jetty. NSW allows one hand scoop per person, with a hoop up to 60 cm across, mesh at least 20 mm diagonally and a drop up to 1.25 m. Never set, stake or pair nets. All prawn species combined count towards each person’s 10 L daily limit. The 10 L possession limit includes prawns stored at home.","plan":"Check the Tuggerah closure map and water alerts first. Scout the bank by daylight. Go in pairs after dark, scan with a torch and scoop within easy reach of stable ground. Skip wading. Measure, ice immediately and cook thoroughly.","kit":["Fee receipt unless exempt","Compliant hand scoop","Waterproof torch and spare batteries","Grippy shoes and lifejacket","Marked bucket","Esky and ice"],"sources":[["Foreshore map","https://www.lovecentralcoast.com/sites/default/files/2024-12/long_jetty_foreshore_reserve_access_card.pdf#page=5"],["Local prawning guide","https://www.lovecentralcoast.com/news/the-central-coast-below-the-surface-fishing-prawning-and-oysters"],["NSW net rules","https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/perm-prohib-saltwater"],["Prawn limit","https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/saltwater-bag-and-size-limits"],["Possession rules","https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/rule-definitions"],["Tuggerah closures","https://www.dpird.nsw.gov.au/fishing/closures/location-closures/tuggerah-lakes"]]},{"kind":"Fishing","title":"The Entrance foreshore","area":"Terilbah Reserve, Wilfred Barrett Drive, The Entrance North","fact":"Council identifies a fishing platform north of the bridge. The mapped entrance zone bans hoop or lift nets, hand-hauled prawn nets, push or scissors nets, crab traps and lobster traps year-round. A hand scoop is a separate gear type.","plan":"For line fishing, check access and signs at the platform. Cast a small lure clear of boats and pedestrians. Stay out of the channel. If the platform is closed or crowded, move on. Check current limits before keeping a catch.","kit":["Fee receipt unless exempt","Light spinning rod and reel","Small lures and leader","Ruler and pliers","Esky with ice"],"sources":[["Council platform","https://www.centralcoast.nsw.gov.au/council/media-release/makeover-popular-fishing-platform"],["Council jetty list","https://www.centralcoast.nsw.gov.au/recreation/leisure/boating"],["Tuggerah closures","https://www.dpird.nsw.gov.au/fishing/closures/location-closures/tuggerah-lakes"],["NSW fishing gear","https://www.dpird.nsw.gov.au/fishing/recreational/fishing-rules-and-regs/perm-prohib-saltwater"]]},{"kind":"Prep","title":"Fagan Park","area":"1 Jirrah Avenue, Point Clare","fact":"Council lists free parking, paths, shade, picnic facilities and toilets.","plan":"Practise a single carry from the car. Follow a short section of path, then serve a no-cook meal from the bag. Record anything missing or too heavy, replace used supplies and try again with the other household’s kit.","kit":["Daypack","Filled bottles","Shelf-stable lunch","Manual can opener","Spoons and rubbish bag","Printed checklist and pencil"],"sources":[["Council park listing","https://www.centralcoast.nsw.gov.au/recreation/recreational-area/fagan-park"]]},{"kind":"Prep","title":"Lions Park","area":"North Burge Road, Woy Woy","fact":"Council lists a free barbecue here. The boat ramp on the right side of the car park has a fish-cleaning table and toilets.","plan":"Try a meal with the built-in barbecue if open and permitted. Pack a no-cook backup. Keep food prep separate from the fish-cleaning table. Clean up, note how much water you used and replenish the kit.","kit":["Drinking and washing water","Cooler with ice","Tongs and clean tray","Soap and cloth","Ready-to-eat backup meal","Rubbish bag"],"sources":[["Council barbecue listing","https://www.centralcoast.nsw.gov.au/recreation/recreational-area/woy-woy-lions-park"],["Council boat ramp facilities","https://www.centralcoast.nsw.gov.au/recreation/leisure/boating"]]}];
+const paths={
+house:'M3 10 12 3l9 7v10H15v-6H9v6H3Z',
+homes:'M4 21V3h11v18M15 9h5v12M2 21h20M8 7h3M8 11h3M8 15h3M9 21v-2',
+print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.6h.5',
+more:'M4 12h.1M12 12h.1M20 12h.1',
+backup:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+pin:'M19.5 10C19.5 15 12 22 12 22S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+people:'M3 20v-2a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v2M13 7a3.6 3.6 0 1 1-7.2 0A3.6 3.6 0 1 1 13 7M16 4a3.5 3.5 0 0 1 0 7M18 14q4 1 3 6',
+cal:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4',
+edit:'m14 5 5 5M4 20l5-1L21 7a1.8 1.8 0 0 0 0-2l-2-2a1.8 1.8 0 0 0-2 0L5 15Z',
+Overview:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+Shopping:'M2 3h3l3 12h11l3-9H6M11 19.4a1.35 1.35 0 1 1-2.7 0 1.35 1.35 0 1 1 2.7 0M20 19.4a1.35 1.35 0 1 1-2.7 0 1.35 1.35 0 1 1 2.7 0',
+Storage:'m3 7 9-5 9 5v10l-9 5-9-5Zm0 0 9 5 9-5M12 12v10M7.5 4.5l9 5',
+Manual:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+Guide:'m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15M15 6v15',
+Notes:'M5 3h14q1 0 1 2v10l-6 6H5q-1 0-1-2V5q0-2 1-2ZM14 21v-6h6M8 8h8M8 12h5',
+Water:'M20 14a8 8 0 1 1-16 0C4 9 10 5 12 2c2 3 8 7 8 12ZM8 14q0 3 3 4',
+Food:'M3 10h18l-2 10H5ZM2 10h20M6 10l4-7M18 10l-4-7M9 14v2m6-2v2',
+Power:'M14 2 4 14h7l-1 8 10-12h-7Z',
+Home:'M3 7h18v13H3ZM8 7V4h8v3M12 11v5m-2.5-2.5h5',
+Fishing:'M3 12C8 4 18 4 22 12c-4 8-14 8-19 0ZM5 10 2 6v12l3-4m10-7q-4 5 0 10m2-6h.3',
+Prep:'M5 21V10a7 7 0 1 1 14 0v11ZM9 20v-6h6v6M10 9h4',
+right:'m9 6 6 6-6 6',down:'m6 9 6 6 6-6',plus:'M5 12h14M12 5v14', close:'m6 6 12 12M6 18 18 6',
+ok:'m5 12 5 5 9-10',save:'m9 12 2 2 5-5M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+alert:'M12 3 2 20h20ZM12 9v4m0 3h.1',settings:'M3 6h4m5 0h9M3 12h10m5 0h3M3 18h3m5 0h10M12 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m6 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0m-7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+list:'M9 6h12M9 12h12M9 18h12M3 5l1 1 2-2M3 11l1 1 2-2M3 17l1 1 2-2'
+};
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[n]}" ${n==='more'?'style="stroke-width:4"':''}/></svg>`;
+const badge=n=>`<span class="boxicon ${n}">${ic(n)}</span>`;
+const link=([label,url])=>`<a rel="noopener noreferrer" target="_blank" href="${esc(url)}">${esc(label)}</a>`;
+const src=a=>`<div class="source">${a.map(link).join('')}</div>`;
+const currency=new Intl.NumberFormat('en-AU',{currency:'AUD',style:'currency'}),money=n=>currency.format(n),num=n=>Number(n.toFixed(2)).toLocaleString('en-AU');
+const groups=['Water','Food','Power','Home','Fishing'],titles={Water:'Drinking water',Food:'Food & pantry',Power:'Power & lighting',Home:'Home & hygiene',Fishing:'Fishing & prawning'};
+const tabs=['Overview','Shopping','Storage','Manual','Guide','Notes'], names={a:'My place',b:'Ma’s place'}, count={a:4,b:3};
+const checklist=['Count supplies already on hand','Pack three days of food and water','Test the battery and solar panel','Print copies for home and backup'];
+const now=()=>new Date().toISOString(), dateISO=d=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Australia/Sydney'}).format(d),today=()=>dateISO(new Date());
+const pretty=d=>new Date(d.slice(0,10)+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});
+function menu(d){
+ return Array.from({length:d},(_,i)=>[i+1,['Fish','Chicken','Chickpeas'][i%14%3],[0,6,13].includes(i%14)]);
+}
+function calc(id,k,d){
+ const p=count[k],n=p*d,t=menu(d),lunch=j=>t.filter(r=>r[1]===j).length*p,wrap=t.filter(r=>!r[2]).length;
+ const map={s11:Math.ceil(n*30/72),s13:Math.ceil(n*70/1000),s14:n,s15:Math.ceil(n/2),s16:Math.ceil(n/7),s17:Math.ceil(n/4),s18:n,s19:lunch('Fish'),s20:lunch('Chicken'),s21:lunch('Chickpeas'),s22:(d-wrap)*p,s23:wrap,s24:wrap*2,s25:Math.ceil(n/7),s26:Math.ceil(2*d/14)};
+
+ return map[id]??base.find(x=>x.id===id)?.[k]??1;
+}
+const init=k=>({days:14,checks:[],meals:[],notes:[],history:[],rows:base.filter(x=>x[k]).sort((x,y)=>groups.indexOf(x.group)-groups.indexOf(y.group)).map(x=>({id:x.id,item:x.item,group:x.group,unit:x.unit,price:x.price,shop:x.shop,goal:x[k],auto:true,qty:0,order:0,where:'',date:'',check:'',memo:'',updated:''}))});
+const fresh=()=>({schema:'offgrid-v1',stamp:'',a:init('a'),b:init('b')});
+function valid(v){
+ const small=n=>Number.isInteger(n)&&n>=0&&n<=99999,str=(s,m=4000)=>typeof s==='string'&&s.length<=m;
+ const day=s=>str(s,10)&&(!s||(/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s));
+ return v&&v.schema==='offgrid-v1'&&str(v.stamp,36)&&['a','b'].every(k=>{
+ const b=v[k];return b&&[3,7,14,28].includes(b.days)&&['rows','notes','history','checks','meals'].every(s=>Array.isArray(b[s])&&b[s].length<=2000)&&new Set(b.rows.map(r=>r.id)).size===b.rows.length&&b.rows.every(r=>r&&str(r.id,48)&&/^[a-z0-9-]+$/.test(r.id)&&str(r.item,120)&&r.item.trim()&&groups.includes(r.group)&&str(r.unit,36)&&str(r.shop,120)&&typeof r.auto==='boolean'&&[r.goal,r.qty,r.order].every(small)&&Number.isFinite(r.price)&&r.price>=0&&r.price<=1000000&&str(r.where,160)&&str(r.memo)&&day(r.date)&&day(r.check)&&day(r.updated))&&b.notes.every(x=>['Note','Decision','Outage log'].includes(x.type)&&str(x.body)&&day(x.date)&&x.date)&&b.history.every(x=>str(x,500))&&b.meals.concat(b.checks).every(small);
+ });
+}
+const embedded=JSON.parse($('initial').textContent),key='cc-offgrid-1:'+(embedded?.key||'main');
+let cached=false;
+let k=embedded?.active==='b'?'b':'a',section='Overview',filter='All',status='All',query='',kind='Food',data=embedded?.data||fresh(),available=true,corrupt=false,dirty=false,conflict=false,last=null,toastId;
+try{ last=localStorage.getItem(key);if(last){const v=JSON.parse(last);if(valid(v))data=v;else corrupt=true}}catch{if(last)corrupt=true;else available=false}
+const home=()=>data[k],people=()=>count[k],rows=()=>home().rows, byId=id=>rows().find(x=>x.id===id);
+const getBase=r=>base.find(x=>x.id===r.id);
+const gap=r=>Math.max(0,r.goal-r.qty),need=r=>Math.max(0,gap(r)-r.order),ready=r=>r.qty>=r.goal;
+const sum=(a,f)=>a.reduce((s,r)=>s+f(r),0),cost=a=>sum(a,r=>need(r)*Math.round(r.price*100))/100;
+const daysAway=s=>Math.round((Date.parse(s)-Date.parse(today()))/86400000);
+function due(r){return [r.qty&&r.date&&daysAway(r.date)<=30?(r.date<today()?'Date passed':'Rotate by')+' '+pretty(r.date):'',r.check&&r.check<=today()?'Check due '+pretty(r.check):''].filter(Boolean).join(' · ')}
+function toast(s){clearTimeout(toastId);$('toast').textContent=s;toastId=setTimeout(()=>$('toast').textContent='',2800)}
+function storageInfo(){
+ const warn=conflict?'Another tab changed this plan. Back up this tab before reloading. Changes here are in memory only.':corrupt?'Stored data could not be read. Save a backup before restoring. Changes here are temporary.':!available||dirty?'Browser storage is unavailable. Use Backup before closing this page.':'';
+ $('warning').hidden=!warn;$('warning').textContent=warn;
+ $('footer').innerHTML=`<span>${ic(warn?'alert':'save')}${warn?'Temporary session':data.stamp?'Saved in this browser':'Changes save in this browser'}${cached?' · Offline copy cached':''}</span><button data-act="data">${ic('backup')} Backup & restore</button>`;
+}
+function persist(){
+ data.stamp=now();dirty=true;
+ try{if(!corrupt&&!conflict){
+ if(localStorage.getItem(key)!==last)conflict=true;
+ else{const s=JSON.stringify(data);localStorage.setItem(key,s);last=s;dirty=false;available=true}
+ }}catch{available=false}storageInfo()
+}
+window.addEventListener('storage',e=>{if((!e.key||e.key===key)&&e.newValue!==last){conflict=true;storageInfo()}});
+function draw(){
+ $('homes').innerHTML=Object.keys(names).map(i=>`<button data-home="${i}" aria-pressed="${i===k}">${ic(i==='a'?'house':'homes')}${names[i]}</button>`).join('');
+ $('topactions').innerHTML=`<button class="btn" data-act="print">${ic('print')} Print</button><button class="icon" data-act="data" title="Plan settings and backups" aria-label="Plan settings and backups">${ic('settings')}</button>`;
+ $('intro').innerHTML=`<div class="eyebrow">${ic('pin')} Central Coast, NSW</div><h1>${names[k]}</h1><div class="meta"><span>${ic('people')}${people()} people</span><i></i><button data-act="duration" aria-label="Change plan duration, ${home().days} days">${ic('cal')}${home().days} days ${ic('edit')}</button></div>`;
+ $('nav').innerHTML=tabs.map(n=>`<button data-nav="${n}" ${n===section?'aria-current="page"':''}>${ic(n)}<span>${n==='Guide'?'<span class="long">Local </span>Guide':n}</span></button>`).join('');
+ $('main').innerHTML=section==='Overview'?overview():section==='Manual'?manual():section==='Guide'?guide():section==='Notes'?notes():list();
+ if($('lines'))drawLines();storageInfo();
+}
+function go(s,g='All',st='All'){section=s;filter=g;status=st;query='';draw();if(window.scrollY> $('hero').offsetTop+$('hero').offsetHeight) window.scrollTo(0,$('hero').offsetTop+$('hero').offsetHeight)}
+function overview(){
+ const h=home(),n=people()*h.days,a=rows().filter(r=>r.goal>0),needed=a.filter(need),watch=rows().filter(due),water=byId('s11');
+ const subtitle={Water:water?`${water.goal} cases · ${num(water.goal*7.2)} L planned`:`${n*3} L baseline`,Food:`${n*3} meals · ${h.days} days`,Power:'Battery, solar & lights',Home:'First aid, hygiene & storage',Fishing:'Two-person shore kit'};
+ return `<div class="grid"><div class="card"><div class="cardtitle"><h2>Supply overview</h2><button class="link" data-nav="Storage">View storage</button></div>
+ ${groups.map(g=>{const items=a.filter(r=>r.group===g);if(!items.length)return '';const done=items.filter(ready).length;
+ return `<button class="summaryrow" data-group="${g}">${badge(g)}<span><b>${titles[g]}</b><span class="sub">${subtitle[g]}</span></span><span><span class="count">${done} / ${items.length}<span class="words"> stocked</span></span><span class="bar"><i style="width:${100*done/items.length}%"></i></span></span>${ic('right')}</button>`}).join('')}
+ <div class="sub">A line counts as stocked once you record its full target on hand. Orders stay separate.</div></div>
+ <div class="stack side">
+ ${watch.length?`<button class="emergency" data-act="due">${ic('cal')}<span>${watch.length} stock checks due<span class="sub">Review dates and rotate supplies</span></span>${ic('right')}</button>`:''}
+ <div class="card"><div class="cardtitle"><h2>Setup checklist</h2><span class="tag">${h.checks.length} of 4</span></div>
+ ${checklist.map((s,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${h.checks.includes(i)?'checked':''}><span>${s}</span></label>`).join('')}
+ <button class="btn primary full" data-nav="Shopping">${ic('Shopping')} Open shopping list</button></div>
+ <button class="emergency" data-act="emergency">${ic('Power')}<span>Power out now?<span class="sub">First 15 minutes & emergency contacts</span></span>${ic('right')}</button>
+ </div></div>`
+}
+const opts=(options,chosen)=>options.map(x=>`<option ${x===chosen?'selected':''} value="${esc(x)}">${esc(x)}</option>`).join('');
+function list(){
+ const shop=section==='Shopping',a=rows(),ord=sum(a,r=>r.order),pending=a.filter(need).length;
+ return `<div class="between pagehead"><div><h2>${shop?'Shopping list':'Storage & rotation'}</h2><p>${shop?`${pending} lines to buy · ${money(cost(a))} estimated · ${ord} units on order`:`${a.filter(r=>r.qty).length} lines on hand · ${a.filter(due).length} checks due`}</p></div><button class="btn primary" data-act="new">${ic('plus')} Add item</button></div>
+ <div class="tools"><input id="query" aria-label="Search supplies" type="search" placeholder="Find an item, shop or location" value="${esc(query)}"><select aria-label="Category" id="group">${opts(['All',...groups],filter).replace('>All<','>All categories<')}</select><select aria-label="Status" id="status">${opts(['All','To buy','Ordered','In stock','Stocked','Below target','Check due'],status).replace('>All<','>All statuses<')}</select></div>
+ <div class="notice">${shop?'Tap an item to edit targets, prices or orders. Use Receive when supplies arrive. Prices are AUD estimates from 16 Dec 2026, excluding freight.':'Log what is physically here. Set the earliest expiry or rotation date and the next check. Dates within 30 days and overdue checks are flagged. Review and remove unusable stock.'}</div>
+ <div id="lines" class="stack"></div>${!shop?historyView():''}`
+}
+function visible(){
+ return rows().filter(r=>(filter==='All'||r.group===filter)&&({'All':true,'To buy':need(r),'Ordered':r.order,'Stocked':ready(r),'In stock':r.qty,'Below target':gap(r),'Check due':due(r)})[status]&&[r.item,r.group,r.where,r.shop,r.memo].join(' ').toLowerCase().includes(query.trim().toLowerCase()))
+}
+function drawLines(){
+ const a=visible(),shop=section==='Shopping';
+ $('lines').innerHTML=groups.map(g=>{
+ const items=a.filter(r=>r.group===g);if(!items.length)return '';
+ return `<section class="card"><div class="row tablehead">${badge(g)}<h3>${titles[g]}</h3><span class="tag gray">${shop?money(cost(items))+' to buy':items.filter(ready).length+' / '+items.length+' stocked'}</span></div>${items.map(r=>`<div class="line"><button class="name" data-edit="${r.id}"><b>${esc(r.item)}</b>
+ <span class="sub">${shop?`${esc(r.shop||'No shop chosen')} · ${money(r.price)} / ${esc(r.unit)}`:esc(r.where||'Set storage location')}</span>
+ <span class="sub">${r.qty} on hand · ${r.goal} target${r.order?' · '+r.order+' ordered':''}</span>
+ ${due(r)?`<span class="tag gold" style="white-space:normal">${due(r)}</span>`:''}
+ ${!shop?`<span class="sub">${[r.date?'Rotate '+pretty(r.date):'',r.check?'Check '+pretty(r.check):'',r.updated?'Updated '+pretty(r.updated):''].filter(Boolean).join(' · ')}</span>`:''}</button>
+ <div class="num"><b>${shop?(need(r)?'Buy '+need(r):ready(r)?'Stocked':'Ordered'):(gap(r)?gap(r)+' short':'Stocked')}</b><span class="sub">${shop?money(need(r)*r.price):esc(r.unit)}</span></div>
+ ${shop&&(r.order||need(r))?`<button class="btn light" data-receive="${r.id}">Receive</button>`:`<button class="icon" data-edit="${r.id}" aria-label="Edit ${esc(r.item)}">${ic('edit')}</button>`}</div>`).join('')}</section>`}).join('')||`<div class="card empty">No matching items.<p><button class="link" data-nav="${section}">Clear filters</button></p></div>`
+}
+function historyView(){return home().history.length?`<details class="card details" style="margin-top:16px"><summary>Recent stock changes ${ic('down')}</summary><div class="body"><ul>${home().history.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div></details>`:''}
+
+const refs={
+ pantry:['NSW Health pantry','https://www.health.nsw.gov.au/emergency_preparedness/planning/Pages/emergency-pantry-list.aspx'],
+ kit:['Council emergency kits','https://www.centralcoast.nsw.gov.au/sites/default/files/2024-09/Emergency%20Kits%20PDF.pdf'],
+ ses:['Emergency contacts','https://emergency.centralcoast.nsw.gov.au/dashboard/links'],
+ radio:['Local radio','https://www.centralcoast.nsw.gov.au/council/council-news/bushfire-emergency-information'],
+ grid:['Ausgrid faults','https://www.ausgrid.com.au/outages-and-issues/customer-support/contact-us'],
+ battery:['Fire and Rescue NSW','https://www.fire.nsw.gov.au/fire-safety/home-fire-safety/battery-and-charging-safety'],
+ carbon:['NSW Health','https://www.health.nsw.gov.au/environment/Pages/copoisoning-prevention.aspx'],
+ food:['NSW Food Authority','https://www.foodauthority.nsw.gov.au/news/departmental-media-releases/storm-victims-urged-to-be-food-safe'],
+ jack:['Station specifications','https://au.jackery.com/products/explorer-1000-plus-portable-power-station']
+};
+function chapters(){
+ const n=people(),d=home().days,w=byId('s11'),wh=n*51+25;
+ return [
+ ['Power','The first 15 minutes',[
+ 'Check everyone and call 000 for immediate danger. Put a torch by the exit. Keep clear of fallen lines. Follow emergency warnings and leave if directed.',
+ 'Note the outage time. Keep the fridge and freezer closed. Switch on battery lights and tune the radio to ABC Central Coast 92.5 FM.',
+ 'Contact the other house. Agree on a next check and who will visit if calls fail and travel is safe. Move to a cooler powered place early if needed.',
+ 'Check Ausgrid and Council notices. Start with small loads and sealed water. Log the time, battery percentage, supplies and who is doing the next check.'
+ ],['ses','radio','grid'],`<p><b>Immediate danger</b> 000 &nbsp; · &nbsp; <b>Storm or flood</b> 132 500<br><b>Ausgrid</b> 13 13 88 &nbsp; · &nbsp; <b>Council water</b> 02 4306 7900</p>`],
+ ['Storage','Pack this household first',[
+ `Mark every box “${names[k]} · ${n} people”. Count what is physically here. Log it under Storage. Check delivery quantities before using Receive.${k==='b'?' Arrange help for moving the cases and setting up power.':''}`,
+ `Keep ${n*9} L of drinking water and ${n*9} ready-to-eat meal portions easy to reach for the first 72 hours. Set aside an opener, radio, batteries, soap, torch and first aid kit.`,
+ 'Split longer reserves into weekly boxes. Put near-dated food at the front. Store cans on sturdy low shelves, keep exits clear and keep cleaning products apart.',
+ 'Keep a waterproof wallet for paper contacts, essential records and a little cash. Fill in names and addresses by hand. Print two home copies and one for your backup person.'
+ ],['kit','pantry']],
+ ['Water','Store and refill water',[
+ `Start at 3 L per person daily for drinking. For ${n} people over ${d} days, that is ${3*n*d} L. Allow extra for heat, cooking and hygiene.`,
+ `Each case of 12 × 600 mL holds 7.2 L. ${w?'Your current target is '+w.goal+' cases ('+num(w.goal*7.2)+' L). '+(w.goal*7.2<n*3*d?'This falls below the drinking baseline. Increase the target or arrange an equivalent supply.':''):'Plan at least '+Math.ceil(n*3*d/7.2)+' cases or an equivalent safe supply.'}Store low, shaded and spread out. Fill clean food-grade cans separately from a safe supply. Empty cans add no drinking water.`,
+ `Log sealed cases each day. At ${Math.ceil(n*9/7.2)} cases, arrange resupply or leave for a reliable supply point. Start sooner if deliveries take longer. Account for any open bottles separately.`,
+ 'Read the exact Council notice. During a boil alert use sealed drinking water or follow the official boiling instructions. For a do-not-drink or do-not-use alert, follow the restriction. Boiling cannot fix chemical contamination. Check the Water guide for refill options.'
+ ],['pantry','kit'],src(places.find(p=>p.title==='Mains supply and alerts').sources)],
+ ['Food','Prepare meals without power',[
+ 'Choose fully cooked, shelf-stable food labelled ready to eat cold. Test one complete day before buying in bulk. Adjust portions for appetite, allergies and dietary needs. Count zero fish caught.',
+ 'Breakfast per person uses about 70 g cereal, one 250 mL UHT carton and a fruit cup. For lunch use one tin per person as shown in the menu. Serve with crackers and vegetables.',
+ `On wrap nights share one 8-pack of wraps and two 400 g tins of cooked beans. On pouch nights serve ${n} shelf-stable meals. Open only what can be eaten immediately.`,
+ 'Across each day allow roughly 100 g crackers, 50 g spread, 50 g snacks and 200 g vegetables per person. Use oil for dressing. Match the pack labels and shelf life to the trip length.',
+ 'Use clean hands, safe water and a clean opener. Discard spoiled, flood-affected or damaged goods. Discard perishables after four hours without refrigeration or sooner if safe storage is uncertain. Never taste-test them.'
+ ],['food','pantry']],
+ ['cal','Daily menu & handover',[
+ 'Tick each day after dinner. Swap whole days if needed. These ticks record meals served. Update remaining packs in Storage after counting them.',
+ 'Use Notes to log each handover. Record the date, live checks at 10 am and 4.30 pm, remaining cases, battery percentage and next task. Leave a paper copy with the kit.'
+ ],[],menuTable(false)],
+ ['Power','Set up solar and battery power',[
+ `The starting plan for this home includes a 1,264 Wh battery station and 200 W panel from day one. ${k==='b'?'Set it up with a helper and label the leads. ':''}Check the actual Australian model, panel dimensions, matched lead, sunlight and permission before buying.`,
+ 'Follow the manufacturer’s instructions. Charge while awake and present on a hard, non-combustible surface in a dry, ventilated spot clear of exits. Plug loads directly into the station. Never backfeed a wall socket.',
+ 'Stand the panel securely on the ground in direct sun. Keep leads off walking paths and the station shaded. Connect as specified, check for positive input watts and recheck when shade moves. Pack up before unsafe weather.',
+ 'Use the fans and task lights first. Test the power banks for low-load shutoff. Keep outdoor stoves, generators and barbecues outdoors, away from openings. Use the no-cook menu.',
+ 'Practise for 24 hours on non-critical loads with the charging lead disconnected. Record charge at the start, four hours and 24 hours. If daily use exceeds 30 percentage points, plan an earlier recharge. Test solar separately.'
+ ],['jack','battery','carbon'],`<p><b>Planning estimate</b> · ${n} fans × 3 W × 12 h, ${n} charging allowances × 15 Wh and 25 Wh of lighting give ${wh} Wh/day. At 80% usable capacity that is about ${(1264*.8/wh).toFixed(1)} days before recharging. A 200 W panel × 3 equivalent sun hours × 70% yield gives 420 Wh. Shade can mean zero. Measure actual loads. Refrigeration and air conditioning are excluded.</p>`],
+ ['Shopping','When your supplier is down',[
+ 'Filter Shopping by To buy. Choose a walk-in option and a second route direct from a grower or co-op. Check that they do not depend on the same warehouse.',
+ 'Ask “Is the full quantity on site now? What is the total with freight, when can I collect or receive it, and can you check before substituting?”',
+ 'Record the supplier and units ordered against the correct home. Only count stock after arrival. If an order is cancelled, reduce Ordered to put those units back on the shopping list.',
+ 'If cold storage is unreliable, choose shelf-stable items. Carry bags, small notes and a printed list in case checkout systems are down.'
+ ],[]],
+ ['Fishing','Shore kit and practice run',[
+ 'Use the Local Guide to choose a shore spot or a park. Check signs, opening times, water quality, closures, weather and tides on the day. Agree on a return time.',
+ 'For a kit test, carry one day bag from the car, unpack a cold meal, test the opener and record what was missing. Take your rubbish out and replenish the bag.',
+ 'For fishing or prawning, read Before you cast and the local restrictions. Take proof of the NSW fee or exemption, a ruler, ice and appropriate protective gear. Keep bait separate. Release uncertain catches.',
+ 'Clean, dry and repack gear. Log anything used or broken. The shared two-person shore kit is listed once at My place.'
+ ],[],src(places.find(p=>p.title==='Before you cast').sources.slice(0,3))],
+ ['list','Monthly stock and equipment check',[
+ 'Open Storage and filter Check due. Inspect the oldest packs first. Discard unusable supplies, update quantities and record the next earliest date. A date flag does not remove a whole batch.',
+ 'Bring forward what you will use next. Enter the number left after use. Below-target lines return to Shopping automatically, allowing for units on order.',
+ 'Test the lights, radio, fans, leads and battery. Check printed contacts and the refill route. Set the next check date, record changes and export a fresh backup.'
+ ],[]]
+ ]
+}
+function menuTable(print){return `<table><thead><tr><th>Day</th><th>Lunch</th><th>Dinner</th><th>Done</th></tr></thead><tbody>${menu(home().days).map(([i,x,p])=>`<tr><td>${i}</td><td>${x}</td><td>${p?people()+' pouches':'Bean wraps'}</td><td>${print?(home().meals.includes(i)?'✓':'□'):`<label class="check" style="min-height:34px"><input type="checkbox" data-meal="${i}" aria-label="Day ${i} complete" ${home().meals.includes(i)?'checked':''}></label>`}</td></tr>`).join('')}</tbody></table>`}
+function body(c,print=false){return `<ol>${c[2].map(t=>`<li>${t}</li>`).join('')}</ol>${print&&c[0]==='cal'?menuTable(true):c[4]||''}${c[3].length?src(c[3].map(x=>refs[x])):''}`}
+function manual(){return `<div class="between pagehead"><div><h2>Field manual</h2><p>Steps for ${names[k]} · ${home().days} days · ${people()} people</p></div><button class="btn" data-act="log">${ic('plus')}Log</button></div><div class="stack">${chapters().map((c,i)=>`<details class="card details" ${i===0?'open':''}><summary>${badge(c[0])} ${c[1]}${ic('down')}</summary><div class="body">${body(c)}<div class="actions"><button data-chapter="${i}" class="link">${ic('print')}Print section</button><button data-note="${esc(c[1])}" class="link">Add note</button></div></div></details>`).join('')}</div>`}
+const kinds={Food:'Local food',Water:'Water',Fishing:'Fishing & prawning',Prep:'Prep spots'};
+function place(p,print=false){
+ return `<article class="${print?'printblock':'card'}"><span class="tag blue">Published details</span><h3>${esc(p.title)}</h3><div class="sub">${esc(p.area)}</div>
+ <p>${esc(p.fact)}</p>${src(p.sources)}<p><b>Suggested plan</b> · ${esc(p.plan)}</p>
+ ${p.kit.length?`<h4>Take along</h4><ul>${p.kit.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+ ${print?'':`<div class="actions"><button class="link" data-note="${esc(p.title)}">${ic('Notes')} Add note</button>${p.kit.length?`<button class="link" data-kit="${places.indexOf(p)}">Check equipment</button>`:''}</div>`}</article>`
+}
+function guide(){return `<div class="pagehead"><h2>Local guide</h2><p>Central Coast, NSW · Sources reviewed 19 Dec 2026. Check access, prices, closures and stock on the day.</p></div>
+ <div class="tools">${Object.entries(kinds).map(([x,y])=>`<button class="pill" data-kind="${x}" aria-pressed="${kind===x}">${y}</button>`).join('')}</div>
+ <div class="notice">${({Food:'If a chain and its wholesaler go down together, ask a grower what is physically available. Confirm pickup before travelling.',Water:'No public drinking spring near Point Clare has been verified. Keep natural water separate from confirmed drinking supplies.',Fishing:'Start with the rules. Plan for zero catch. Use the current FishSmart maps and follow posted signs.',Prep:'Try a short pack-and-carry drill and a no-cook lunch. Keep the day bag separate from the home reserve.'})[kind]}</div>
+ <div class="guide">${places.filter(p=>p.kind===kind).map(p=>place(p)).join('')}</div>`}
+function notes(){return `<div class="between pagehead"><div><h2>Notes & decisions</h2><p>Personal entries for ${names[k]}. Published guidance stays separate.</p></div><button class="btn primary" data-act="note">${ic('plus')}Add entry</button></div>
+ <div class="stack">${home().notes.map((x,i)=>`<article class="card"><div class="between"><div class="row"><span class="tag ${x.type==='Decision'?'gold':''}">${x.type}</span><small>${pretty(x.date)}</small></div><button data-change="${i}" class="icon" aria-label="Edit entry">${ic('edit')}</button></div><p class="para">${esc(x.body)}</p></article>`).join('')||`<div class="card empty"><h3>No entries for this household yet</h3><p>Record a supplier call, a decision or an outage check.</p><p><button class="link" data-act="log">Start an outage log</button></p></div>`}</div>`}
+
+const dlg=$('dlg');
+let onForm,removeFn,pendingRestore;
+function pop(title,content,fn,ok='Save',del=null){
+ onForm=fn;removeFn=del;
+ dlg.innerHTML=`<form id="dialogform"><div class="dhead"><div><h2 id="dtitle">${esc(title)}</h2><span class="mini">${names[k]} · ${people()} people</span></div><button class="icon flat" type="button" data-act="close" aria-label="Close">${ic('close')}</button></div>
+ <div class="dbody">${content}</div>
+ ${fn?`<div class="dfoot">${del?'<button class="btn danger" type="button" data-act="remove">Delete</button>':''}<button class="btn" type="button" data-act="close">Cancel</button><button class="btn primary" type="submit">${ok}</button></div>`:''}</form>`;
+ dlg.setAttribute('aria-labelledby','dtitle');if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ $('dialogform').onsubmit=e=>{e.preventDefault();if(onForm)onForm(Object.fromEntries(new FormData(e.target)))}
+}
+function finish(msg){dlg.close();persist();draw();toast(msg)}
+function field(name,label,val='',type='text',max=120,extra=''){
+ const t=type==='number'?`min="0" max="${max||99999}" step="${name==='price'?'.01':'1'}" required inputmode="${name==='price'?'decimal':'numeric'}"`:type==='date'?'max="9999-12-31" min="1900-01-01"':`maxlength="${max}"`;
+ return `<label>${label}<input type="${type}" name="${name}" value="${esc(val)}" ${t} ${extra}></label>`
+}
+const numberField=(n,label,v)=>field(n,label,v,'number',99999);
+function stockFields(r){return `<div class="wide">${field('where','Storage location',r.where,'text',160)}</div>${field('date','Expiry or rotate by',r.date,'date')}${field('check','Next check',r.check,'date')}`}
+function record(r,s){home().history.unshift(pretty(today())+' · '+r.item+' · '+s);home().history=home().history.slice(0,100)}
+function edit(id,template=''){
+ const old=byId(id),x=old||{id:'u'+Date.now().toString(36),group:groups.includes(filter)?filter:'Home',unit:'each',item:template,goal:1,qty:0,order:0,price:0,shop:'',memo:'',check:'',where:'',date:''},b=getBase(x),isCase=id==='s11';
+ pop(old?'Edit supply':'Add supply',`<div class="fields">
+ <div class="wide">${field('item','Item and pack size',x.item,'text',120,'required '+(isCase?'readonly':''))}</div>
+ <label>Category<select name="group" ${isCase?'disabled':''}>${opts(groups,x.group)}</select></label>${field('unit','Unit',x.unit,'text',36,'required '+(isCase?'readonly':''))}
+ ${numberField('goal','Target units',x.goal)}${field('price','AUD per unit',x.price,'number',1000000)}
+ ${numberField('qty','On hand',x.qty)}${numberField('order','Ordered, not here',x.order)}
+ <div class="wide">${field('shop','Supplier',x.shop)}</div>
+ ${stockFields(x)}
+ <label class="wide">My item notes<textarea name="memo" maxlength="4000">${esc(x.memo)}</textarea></label>
+ ${b?`<div class="wide mini"><b>Starting plan</b> · ${esc(b.note)}${b.url?src([[b.shop,b.url]]):''}${isCase?'This line always counts 7.2 L cases. Use a separate item for other sizes.':''}</div>`:''}</div>`,f=>{
+  if(!f.item.trim()||!f.unit.trim()){alert('Enter an item name and unit.');return}
+  const r={...x,...f,item:f.item.trim(),unit:f.unit.trim(),goal:+f.goal,price:+f.price,qty:+f.qty,order:+f.order,auto:!!old&&old.auto&&+f.goal===old.goal,updated:today()};
+  if(old){if(old.qty!==r.qty||old.order!==r.order||old.goal!==r.goal)record(r,`On hand ${old.qty} to ${r.qty} · Ordered ${old.order} to ${r.order} · Target ${old.goal} to ${r.goal}`);Object.assign(old,r)}
+  else{rows().push(r);record(r,'Added · '+r.qty+' on hand');query='';filter=status='All'}
+  finish('Saved to '+names[k])
+ },'Save',old?()=>{if(confirm('Delete '+x.item+' from '+names[k]+'? This removes its stock and target.')){record(x,'Removed');rows().splice(rows().indexOf(x),1);finish('Item removed')}}:null)
+}
+function receive(id){
+ const r=byId(id);
+ pop('Receive stock',`<h3>${esc(r.item)}</h3><p class="sub">${r.qty} on hand · ${r.order} on order · ${r.goal} target</p>
+ <div class="fields" style="margin-top:16px"><div class="wide">${field('inc','Quantity arriving now',r.order||need(r),'number',99999-r.qty,'')}</div>
+ <div class="wide"><label class="check" style="display:flex"><input name="against" type="checkbox" ${r.order?'checked':'disabled'}>Apply to outstanding order first</label></div>
+ ${stockFields(r)}<div class="wide mini">Use the earliest date across all remaining packs. Update it after rotating the oldest stock.</div></div>`,f=>{
+ const n=+f.inc;if(n<=0||n+r.qty>99999){alert('Enter a positive quantity within the stock limit.');return}
+ r.qty+=n;if(f.against)r.order=Math.max(0,r.order-n);Object.assign(r,{where:f.where,check:f.check,date:f.date,updated:today()});record(r,`Received ${n} · ${r.qty} on hand · ${r.order} still ordered`);finish('Received '+n+' at '+names[k]);
+ },'Receive')
+}
+function note(i=-1,text='',type='Note'){
+ const x=home().notes[i]||{type,body:text,date:today()};
+ pop(i<0?'Add entry':'Edit entry',`<div class="fields"><label>Type<select name="type">${opts(['Note','Decision','Outage log'],x.type)}</select></label>${field('date','Date',x.date,'date',0,'required')}<label class="wide">My entry<textarea rows="6" name="body" maxlength="4000" required>${esc(x.body)}</textarea></label><small class="wide">Saved in this browser. Keep private addresses, health details and account numbers on paper.</small></div>`,f=>{
+ if(!f.body.trim())return alert('Write an entry first.');
+ if(i<0)home().notes.unshift(f);else home().notes[i]=f;finish('Saved in Notes')
+ },'Save',i<0?null:()=>{if(confirm('Delete this entry?')){home().notes.splice(i,1);finish('Entry deleted')}})
+}
+function duration(){
+ pop('Plan duration',`<div class="fields"><label class="wide">Days for ${names[k]}<select name="days">${opts(['3','7','14','28'],String(home().days))}</select></label>
+ <p class="wide">Recalculate the menu, food packs and drinking-water cases for ${people()} people. Keep stock, orders, custom targets, supplies and equipment unchanged.</p>
+ <small class="wide">The starting plan is 14 days. Recheck hygiene items and battery runtime for longer durations. Shortening removes meal ticks beyond the new end date.</small></div>`,f=>{
+ const d=+f.days;home().days=d;home().meals=home().meals.filter(i=>i<=d);rows().forEach(r=>{if(r.auto&&['Food','Water'].includes(getBase(r)?.group))r.goal=calc(r.id,k,d)});finish('Updated '+names[k])
+ },'Apply')
+}
+const printSections=['Overview','Shopping','Storage','Manual','Guide','Notes','Handover sheet','Full plan'];
+function printOptions(){
+ const set=section==='Guide'?'Guide':section;
+ pop('Print or save PDF',`<div class="fields"><label class="wide">Section<select name="part">${opts(printSections,set)}</select></label>
+ <label class="wide">Household<select name="who">${opts(['My place','Ma’s place','Both households'],names[k])}</select></label>
+ <label class="wide">Local guide pages<select name="which">${opts(['All topics',...Object.values(kinds)],section==='Guide'?kinds[kind]:'All topics')}</select></label>
+ <div class="wide"><label class="check" style="display:flex"><input type="checkbox" name="only">Shopping list only shows items to buy</label>
+ <label class="check" style="display:flex"><input type="checkbox" name="private">Include personal entries and item notes</label></div>
+ <p class="wide mini">A4 layout. Each home starts on a new page. A full plan includes a handover sheet. Printing Notes on its own always includes personal entries. Storage includes shelf locations.</p></div>`,f=>{
+ dlg.close();printPlan(f.part,f.who==='Both households'?['a','b']:[f.who===names.a?'a':'b'],f)
+ },'Print')
+}
+function printPlan(part,homes=[k],f={},launch=true){
+ const before=k;let html='';
+ try{for(const who of homes){k=who;const h=home(),n=people()*h.days;
+ let parts=part==='Full plan'?['Overview','Shopping','Storage','Manual','Guide','Handover sheet',...(f.private?['Notes']:[])]:[part];
+ for(const title of parts){
+ let s='';
+ if(title==='Overview'){
+ s=`<p>${3*n} L drinking minimum · ${3*n} meal portions · ${money(cost(rows()))} still to buy (estimate)</p><h3>Setup checklist</h3>${checklist.map((x,i)=>`<p>${h.checks.includes(i)?'☑':'□'} ${x}</p>`).join('')}<h3>Supply targets</h3>${groups.map(g=>{const a=rows().filter(r=>r.group===g&&r.goal);return a.length?`<p>${titles[g]} · ${a.filter(ready).length} / ${a.length} stocked · ${money(cost(a))} to buy</p>`:''}).join('')}<h3>Emergency steps</h3>${body(chapters()[0],true)}`
+ }else if(title==='Shopping'||title==='Storage'){
+ const shop=title==='Shopping',a=rows().filter(r=>!(shop&&f.only)||need(r));
+ s=`<p>${shop?`${money(cost(a))} AUD to buy · Estimates only, freight extra. Excludes units already ordered.`:'Record the earliest expiry or rotation date. Mark the next check after counting.'}</p>`;
+ for(const g of groups){let b=a.filter(r=>r.group===g);if(!b.length)continue;
+ s+=`<h3>${titles[g]}</h3><table><thead><tr><th>Item</th><th>Target</th><th>Here</th><th>Ordered</th>${shop?'<th>Buy</th><th>Cost</th><th>Supplier</th>':'<th>Location</th><th>Rotate by</th><th>Check</th>'}</tr></thead><tbody>${b.map(r=>`<tr><td style="width:34%">□ ${esc(r.item)} (${esc(r.unit)})${f.private&&r.memo?'<br>My note · '+esc(r.memo):''}</td><td>${r.goal}</td><td>${r.qty}</td><td>${r.order}</td>${shop?`<td>${need(r)}</td><td>${money(need(r)*r.price)}</td><td>${esc(r.shop)}</td>`:`<td>${esc(r.where)||'________'}</td><td>${r.date?pretty(r.date):'______'}</td><td>${r.check?pretty(r.check):'______'}</td>`}</tr>`).join('')}</tbody></table>`}
+ }else if(title==='Guide'){
+ s='<p>Central Coast · Published details checked 19 Dec 2026. Check warnings, access and supply on the day.</p>';
+ for(const g of Object.keys(kinds)){if(f.which&&f.which!=='All topics'&&f.which!==kinds[g])continue;s+='<h2>'+kinds[g]+'</h2>'+places.filter(p=>p.kind===g).map(p=>place(p,true)).join('')}
+ }else if(title==='Notes'){s=h.notes.map(x=>`<div class="printblock"><b>${x.type} · ${pretty(x.date)}</b><p class="para">${esc(x.body)}</p></div>`).join('')||'<p>No personal entries.</p>'}
+ else if(title==='Handover sheet'){
+ s=`<p>Address ____________________________________ &nbsp; Backup contact _______________________</p><p>Cool destination ______________________________ &nbsp; Outage started _______________________</p><p>Emergency 000 · SES 132 500 · Ausgrid 13 13 88 · Council 02 4306 7900 · ABC 92.5 FM</p><table class="log"><thead><tr><th>Day</th><th>Date</th><th>10 am</th><th>4.30 pm</th><th>Battery %</th><th>Cases left</th><th style="width:32%">Next task / person</th></tr></thead><tbody>${menu(h.days).map(([i])=>`<tr><td>${i}</td>${'<td></td>'.repeat(6)}</tr>`).join('')}</tbody></table>`
+ }else{const c=chapters();s=(typeof title==='number'?[c[title]]:c).map(ch=>`<div class="${ch[0]==='cal'?'':'printblock'}"><h3>${ch[1]}</h3>${body(ch,true)}</div>`).join('')}
+ html+=`<section class="printpart"><b>OFFGRID &nbsp; / &nbsp; POINT CLARE, NSW &nbsp; / &nbsp; ${pretty(today())}</b><h1>${names[k]} · ${typeof title==='number'?'Manual':title}</h1><p>${people()} people · ${h.days} days</p>${s}</section>`;
+ }
+ }}finally{k=before}
+ $('paper').innerHTML=html;if(launch)window.print();
+}
+window.addEventListener('beforeprint',()=>{if(!$('paper').innerHTML)printPlan(section,[k],{},false)});
+window.addEventListener('afterprint',()=>{$('paper').textContent=''});
+
+function download(filename,text,mime){
+ const url=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'})),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+function offline(){
+ const doc=document.documentElement.cloneNode(true);
+ for(const id of ['main','homes','topactions','intro','nav','footer','warning','paper','dlg','toast'])doc.querySelector('#'+id).textContent='';
+ doc.querySelector('#dlg').removeAttribute('open');doc.querySelector('#warning').hidden=true;
+ doc.querySelector('#main').innerHTML='<noscript>Open in a browser with JavaScript enabled.</noscript>';
+ doc.querySelector('#initial').textContent=JSON.stringify({key:'copy-'+Date.now(),active:k,data}).replace(/</g,'\\u003c');
+ download('Offgrid-'+today()+'.html','<!DOCTYPE html>\n'+doc.outerHTML,'text/html');
+}
+function settings(){
+ pop('Plan settings & backups',`<div class="stack"><button class="btn" type="button" data-act="duration">${ic('cal')} Change ${home().days}-day plan</button>
+ <p>Edits stay in this browser. The two homes have separate counts, orders, notes and dates. Other devices, websites and downloaded copies do not sync.</p>
+ <button class="btn primary" type="button" data-act="export">${ic('backup')} Back up both homes (.json)</button>
+ <button class="btn" type="button" data-act="import">Restore a backup</button>
+ <button class="btn" type="button" data-act="offline">${ic('backup')} Save offline HTML with my data</button>
+ <small>Open the HTML in a JavaScript-enabled browser. File previews may be read-only. Save a fresh copy or backup after changes. Backups and offline copies include your notes and are unencrypted.</small>
+ <small>Use one main browser. For a device change, export there and restore on the new device. Clearing website data removes browser saves. Pages under the same web origin can access this storage.</small>
+ <small>Based on the 16 Dec 2026 household plan, edition 2. Shopping targets and prices are editable estimates. The local guide links to published information reviewed 19 Dec 2026. Actual stock, opening times and conditions can change.</small></div>`)
+}
+$('reader').addEventListener('change',async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{if(file.size>12000000)throw Error();const obj=JSON.parse(await file.text());if(!valid(obj))throw Error();pendingRestore=obj;
+ pop('Restore both homes?',`<p>${obj.a.rows.length} items at My place and ${obj.b.rows.length} at Ma’s place. ${esc(obj.stamp)}</p><p>This replaces both current lists, notes, counts and dates. Save the existing data first if needed.</p><button class="link" type="button" data-act="export">Back up current data</button>`,()=>{
+ data=pendingRestore;pendingRestore=null;corrupt=false;conflict=false;try{last=localStorage.getItem(key)}catch{}filter=status='All';query='';finish('Restored both homes')
+ },'Replace both')
+ }catch{alert('Could not read this backup. Choose an Offgrid JSON file. Your current data has not changed.')}
+});
+function kit(idx){
+ const p=places[idx];pop(p.title,`<p>Tick what is packed for this trip. Use Add to create a shopping item for anything missing.</p><div>${p.kit.map((x,i)=>`<div class="between"><label class="check"><input type="checkbox"><span>${esc(x)}</span></label><button class="link" type="button" data-take="${idx},${i}">Add</button></div>`).join('')}</div><small>Trip ticks clear when this window closes. Check existing supplies before adding.</small>`)
+}
+const actions={new:()=>edit(),note:()=>note(),log:()=>note(-1,'10 am check — \n4.30 pm check — \nBattery — \nSealed cases — \nNext task and person — ','Outage log'),
+ due:()=>go('Storage','All','Check due'), emergency:()=>{go('Manual');$('nav').scrollIntoView()},print:printOptions,data:settings,duration,close:()=>dlg.close(),remove:()=>removeFn?.(),offline,export:()=>download('Offgrid-backup-'+today()+'.json',JSON.stringify(data,null,2),'application/json'),import:()=>$('reader').click()};
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button');if(!el||el.disabled)return;
+ const d=el.dataset;if(!el.hasAttribute('type')&&el.closest('form'))return;
+ if(d.act)actions[d.act]?.();
+ else if(d.home){k=d.home;go(section)}
+ else if(d.nav)go(d.nav);
+ else if(d.group)go('Shopping',d.group);
+ else if(d.edit)edit(d.edit);
+ else if(d.receive)receive(d.receive);
+ else if(d.kind){kind=d.kind;draw()}
+ else if(d.change!==undefined)note(+d.change);
+ else if(d.note)note(-1,d.note+' — ');
+ else if(d.chapter!==undefined)printPlan(+d.chapter);
+ else if(d.kit)kit(+d.kit);
+ else if(d.take){const [i,j]=d.take.split(',');edit(null,places[i].kit[j])}
+});
+document.addEventListener('change',e=>{
+ const el=e.target,d=el.dataset;
+ if(el.id==='group'){filter=el.value;drawLines()}
+ else if(el.id==='status'){status=el.value;drawLines()}
+ else if('check' in d||'meal' in d){
+ const key='meal' in d?'meals':'checks',i=Number(d.meal??d.check),v=new Set(home()[key]);if(el.checked)v.add(i);else v.delete(i);home()[key]=[...v];persist();
+ if(key==='checks'){$('main').querySelector('.side .tag').textContent=v.size+' of 4'}
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='query'){query=e.target.value;drawLines()}});
+draw();
+
+if (typeof location !== 'undefined' && location.hostname==='jujubeans85.github.io' && location.pathname.startsWith('/off-grid/') && 'serviceWorker' in navigator) {
+ navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(()=>navigator.serviceWorker.ready).then(async reg=>{
+  if (reg.scope!==new URL('./',location.href).href) return;
+  const page=await (await caches.open('central-coast-offgrid-shell-v1')).match(new URL('index.html',reg.scope).href);
+  cached=Boolean(page); storageInfo();
+ }).catch(()=>{});
+}
+
+</script></body></html>
