@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Little Buddy • V8</title><meta property="og:title" content="Little Buddy • V8"><meta property="og:description" content="Northern Beaches, 1981. A missing racehorse and the dog who heard nothing."><meta property="og:image" content="https://jujubeans85.github.io/little-buddy-v8/v8poster.jpg">
+<style>*{box-sizing:border-box}body{margin:0;background:#0c0908;color:#f5e5ce;font:15px system-ui;display:grid;align-content:center;height:100vh;height:100dvh}main{width:min(100%,1250px);margin:auto}video{display:block;background:black;width:100%;aspect-ratio:1012/512;max-height:calc(100dvh - 85px - env(safe-area-inset-bottom));object-fit:contain}nav{display:flex;justify-content:space-between;padding:12px 4%;align-items:center;gap:10px}b{font:italic bold clamp(18px,4vw,28px) Georgia}button{font:bold 14px system-ui;border:1px solid #796451;border-radius:28px;padding:11px 13px;background:#211b18;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#f4d19d;color:#291b0e}small{display:block;font:12px system-ui;color:#ccb59b}@media(max-width:360px){button{padding:11px 9px}small{font-size:10px}}</style></head><body>
+<main><video playsinline controls preload="metadata" poster="v8poster.jpg" src="Little-Buddy-V8.mp4" aria-label="Little Buddy V8"></video>
+<nav><b>Little Buddy<small>Switch cuts in sync</small></b><div><button aria-pressed="false">V6</button> <button aria-pressed="false">V7</button> <button aria-pressed="true">V8</button></div></nav></main>
+<script>const film=document.querySelector('video'),buttons=[...document.querySelectorAll('button')];let pending=null,playing=false;
+buttons.forEach((button,i)=>button.onclick=()=>{
+if(button.getAttribute('aria-pressed')==='true')return;
+if(pending===null){pending=film.currentTime;playing=!film.paused}
+buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+film.setAttribute('aria-label','Little Buddy '+button.textContent);
+film.onloadedmetadata=()=>{film.currentTime=Math.min(pending,film.duration);pending=null};
+film.src=['../little-buddy/Little-Buddy.mp4','../little-buddy-v7/Little-Buddy-V7.mp4?mix=93dead80','Little-Buddy-V8.mp4'][i];film.load();if(playing)film.play().catch(()=>{});
+});</script></body></html>
