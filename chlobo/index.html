@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9c2ff">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Thank you, CHLOBO! ♥ Dad Maths</title>
+<meta name="description" content="You made me a pie chart. So I did the maths. Love, Dad.">
+<meta property="og:title" content="CHLOBO, this one's for you ♥">
+<meta property="og:description" content="You made me a pie chart. So I did the maths.">
+<meta property="og:image" content="https://jujubeans85.github.io/chlobo/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="caveat.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="nunito.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="love.css">
+<script defer src="pie.js"></script>
+<script defer src="chime.js"></script>
+<script defer src="love.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="muted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 1 5 5m-5 0 5-5"/></symbol>
+<symbol id="unmuted" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 0q3 3 0 6m2.5-9q6 6 0 12"/></symbol>
+<symbol id="pieIcon" viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z"/></symbol>
+<symbol id="barsIcon" viewBox="0 0 24 24"><rect x="2.5" y="11" width="4" height="10" rx="1.4"/><rect x="10" y="6" width="4" height="15" rx="1.4"/><rect x="17.5" y="3" width="4" height="18" rx="1.4"/></symbol>
+<symbol id="lineIcon" viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l5-6 4 3 6-8m-5 0h5v5"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M7 3h10v6c0 8-10 8-10 0ZM12 15v6m-4 0h8M7 5H3c0 4 1 6 4 6m10-6h4q0 6-4 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="shine" viewBox="0 0 40 48"><path d="M20 0c3 19 5 21 20 24-15 3-17 5-20 24C17 29 15 27 0 24 15 21 17 19 20 0Z"/></symbol>
+<symbol id="heartmark" viewBox="0 0 64 60"><path d="M32 53C18 42-1 24 8 12S30 15 31 23C39-6 61 3 56 20S38 48 32 53Z"/></symbol>
+</defs>
+</svg>
+<div class="sky" aria-hidden="true"></div><div id="skyStars" aria-hidden="true"></div>
+<div id="app">
+<header>
+  <div class="brand"><span class="toy heart" aria-hidden="true"></span>Dad Maths</div>
+  <div class="tools">
+    <button id="sound" aria-pressed="false" aria-label="Sound" title="Turn sound on"><svg class="ico"><use href="#muted"/></svg></button>
+    <button class="read"><span class="toy letter"></span>Dad’s note</button>
+  </div>
+</header>
+<main>
+<section class="page intro" id="pie" aria-label="Why Chlobo is the greatest">
+  <div class="copy">
+    <h1 class="heading"><span class="thanks">Thank you,<svg aria-hidden="true" class="ico drawn"><use href="#heartmark"/></svg></span><span class="name"><img src="chlobo.webp" alt="CHLOBO" fetchpriority="high"><span class="toy crown" aria-hidden="true"></span><svg class="glint g1" aria-hidden="true"><use href="#shine"/></svg><svg class="glint g2" aria-hidden="true"><use href="#shine"/></svg></span></h1>
+    <div class="blurb" id="explain" aria-live="polite">
+      <p>You made me a pie chart. So I did the maths.<br>Turns out you’re the <strong class="underline">greatest of all time.</strong></p>
+    </div>
+    <button class="go" data-step="1">Show me the proof <svg class="ico"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="figure" id="wheel">
+    <div class="orbit" aria-hidden="true"><i></i></div>
+    <div class="floaters" aria-hidden="true">
+      <span class="toy star sa"></span>
+      <span class="toy star sb"></span>
+      <span class="toy heart ha"></span>
+      <svg class="glint g3"><use href="#shine"/></svg>
+      <svg class="glint g4"><use href="#shine"/></svg>
+      <svg class="glint g5"><use href="#shine"/></svg>
+      <svg class="glint g6"><use href="#shine"/></svg>
+    </div>
+    <div class="plot" id="plot" role="group" aria-label="Five reasons totalling 100%. Tap a slice to read it, or drag to spin.">
+      <canvas id="slices" aria-hidden="true"></canvas>
+      <div id="labels"></div>
+      <button class="core" id="spin" aria-label="Spin the pie" title="Spin the pie"><span class="toy heart"></span><svg class="glint"><use href="#shine"/></svg></button>
+    </div>
+    <div class="hint" aria-hidden="true"><svg viewBox="0 0 114 82"><path d="M109 69C78 81 45 71 53 52c8-20 34-11 25 2C66 71 27 54 11 9m-2 23L10 7l23 10"/></svg><span>Tap a slice!</span></div>
+  </div>
+</section>
+<section class="page test" id="hugs" aria-label="The hug test" hidden>
+  <div class="copy">
+    <h2 class="heading">The hug<br><em>test.</em></h2>
+    <div class="blurb"><p>You gave me “best hugs”. Funny, I was going to give that one to you.</p><p>One of yours scores <strong class="underline">11 out of 10.</strong></p></div>
+    <button class="go" data-step="2">Plot my grin <svg class="ico"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="figure graph">
+    <div class="glass">
+      <div class="caption">Things that make my day</div>
+      <svg id="bars" class="graphsvg" viewBox="0 0 520 300" role="img" aria-label="Happiness points for a cuppa, hot chips, a sleep-in and Chlobo hugs"></svg>
+      <div class="controls stepper">
+        <button aria-label="One fewer hug" id="less">−</button><output id="hugvalue" aria-live="polite"></output><button id="more" aria-label="One more hug">+</button>
+      </div>
+    </div>
+    <span class="toy heart charm" aria-hidden="true"></span>
+  </div>
+</section>
+<section class="page test" id="grin" aria-label="The grin curve" hidden>
+  <div class="copy">
+    <h2 class="heading">The grin<br><em>curve.</em></h2>
+    <div class="blurb"><p>Every arrow you drew doubled the size of my grin.</p><p>Five arrows in, I’m grinning <strong class="underline">32 times wider.</strong></p></div>
+    <button class="go" data-step="3">See the verdict <svg class="ico"><use href="#arrow"/></svg></button>
+  </div>
+  <div class="figure graph">
+    <div class="glass">
+      <div class="caption">Dad’s grin, arrow by arrow</div>
+      <svg id="curve" class="graphsvg" viewBox="0 0 520 285" role="img" aria-label="Grin size doubles with each of five arrows, from one to thirty-two times the starting grin."></svg>
+      <div class="controls slider">
+        <label for="arrows">Arrows</label><input type="range" min="0" max="5" step="1" value="5" id="arrows"><output id="grinvalue" for="arrows"></output>
+      </div>
+    </div>
+    <span class="toy star charm" aria-hidden="true"></span>
+  </div>
+</section>
+<section class="page finale" id="verdict" aria-label="The verdict" hidden>
+  <div class="copy">
+    <h2 class="heading">Greatest of<br><em>all time.</em></h2>
+    <div class="blurb"><p>100% heart × 11/10 hugs × a 32× grin.</p><p>That’s <strong class="underline">35.2 times perfect.</strong></p></div>
+    <button class="go read">Read my note <span class="toy letter"></span></button>
+  </div>
+  <div class="figure medal">
+    <div class="orbit" aria-hidden="true"></div>
+    <button id="again" aria-label="Celebrate again">
+      <span class="toy heart"></span><span class="toy crown"></span>
+      <span class="medalText">No. 1</span>
+      <img src="chlobo.webp" alt="CHLOBO">
+      <span class="toy star left"></span><span class="toy star right"></span>
+    </button>
+    <span class="replay">Tap to celebrate again!</span>
+  </div>
+</section>
+</main>
+<footer>
+  <nav aria-label="Dad’s proof">
+    <button data-step="0" aria-current="step"><svg class="ico"><use href="#pieIcon"/></svg>The pie</button>
+    <button data-step="1"><svg class="ico"><use href="#barsIcon"/></svg>Hug test</button>
+    <button data-step="2"><svg class="ico"><use href="#lineIcon"/></svg>Grin curve</button>
+    <button data-step="3"><svg class="ico"><use href="#trophy"/></svg>Verdict</button>
+  </nav>
+</footer>
+</div>
+<dialog id="note" aria-labelledby="dear">
+  <div class="paper">
+    <button id="closeNote" aria-label="Close Dad’s note"><svg class="ico"><use href="#close"/></svg></button>
+    <span class="toy letter" aria-hidden="true"></span>
+    <h2 id="dear">Chlobo,</h2>
+    <p>You know what got me about your chart? You put the little messages in there, right alongside the big stuff.</p>
+    <p>I send them because I’m thinking of you. I didn’t know they’d get their own slice.</p>
+    <p>And every time I look at “best hugs”, I think how lucky I am to be the bloke on the other end of yours.</p>
+    <p>Thank you for making that for me. I love being your dad.</p>
+    <div class="signature">Love, Dad <svg class="ico drawn"><use href="#heartmark"/></svg></div>
+  </div>
+</dialog>
+<canvas id="confetti" aria-hidden="true"></canvas>
+</body>
+</html>
