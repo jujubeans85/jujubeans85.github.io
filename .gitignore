@@ -1,0 +1,12 @@
+# Local inputs and generated exports stay outside this public tree.
+/message-desk/feeds/
+/message-desk/receipts/
+/message-desk/input*.json
+/message-desk/output*.json
+/message-desk/*.local.*
+/clobo/*-sms-*.json
+/clobo/*.ics
+/clobo/*-messages.md
+**/private-export-*/
+**/.env
+**/.env.local

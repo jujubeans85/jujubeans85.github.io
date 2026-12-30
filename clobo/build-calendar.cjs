@@ -2,6 +2,23 @@
 // Regenerate calendar, message sheet and date-keyed SMS feed after editing daily-messages.js.
 const fs = require('node:fs');
 const path = require('node:path');
+
+// Never rebuild personal exports into a served checkout. Use a new folder in
+// an existing local directory outside Git, and leave any previous copy intact.
+const requested = process.argv[2];
+if (!requested || !path.isAbsolute(requested) || process.env.CI) {
+  throw new Error('Run locally and supply an absolute, private parent directory outside Git.');
+}
+const parent = fs.realpathSync(requested);
+const root = fs.realpathSync(path.resolve(__dirname, '..'));
+if (parent === root || parent.startsWith(root + path.sep)) throw new Error('Choose a location outside this checkout.');
+for (let current = parent; ; current = path.dirname(current)) {
+  if (fs.existsSync(path.join(current, '.git'))) throw new Error('Choose a location outside Git.');
+  if (current === path.dirname(current)) break;
+}
+process.umask(0o077);
+const out = fs.mkdtempSync(path.join(parent, 'private-export-'));
+
 const data = require('./daily-messages.js');
 const daily = require('./daily.js');
 if (data.messages.length !== 28 || new Set(data.messages.map(m => m.text)).size !== 28) throw new Error('Exactly 28 unique messages required');
@@ -34,19 +51,20 @@ for (let i=0; i<data.messages.length; i++) {
   const hour = String(data.alertHour).padStart(2,'0');
   lines.push('BEGIN:VEVENT',`UID:chlo-countdown-2026-${date}@jujubeans85.github.io`,`DTSTAMP:${stamp}`,`SEQUENCE:${revision}`,
     `DTSTART;TZID=${data.timezone}:${date}T${hour}0000`,`DTEND;TZID=${data.timezone}:${date}T${hour}0100`,
-    'SUMMARY:' + escape(summary),'DESCRIPTION:' + escape(note),'URL:' + data.siteUrl,'TRANSP:TRANSPARENT','STATUS:CONFIRMED','CLASS:PUBLIC',
+    'SUMMARY:' + escape(summary),'DESCRIPTION:' + escape(note),'URL:' + data.siteUrl,'TRANSP:TRANSPARENT','STATUS:CONFIRMED','CLASS:PRIVATE',
     'BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT0S','DESCRIPTION:' + escape(note),'END:VALARM','END:VEVENT');
   sheet += `## ${days} ${days === 1 ? 'day' : 'days'} to go · ${key}\n\n${message.text}\n\n${data.signoff}\n\n`;
   if (message.source) sheet += `Fact source: [${message.source.label}](${message.source.url})\n\n`;
 }
 lines.push('END:VCALENDAR');
-fs.writeFileSync(path.join(__dirname,'chlo-28-days.ics'), lines.map(fold).join('\r\n') + '\r\n');
-fs.writeFileSync(path.join(__dirname,'chlo-28-messages.md'), sheet);
-const feedPath = path.join(__dirname, 'chlo-sms-by-date.json');
+fs.writeFileSync(path.join(out,'chlo-28-days.ics'), lines.map(fold).join('\r\n') + '\r\n');
+fs.writeFileSync(path.join(out,'chlo-28-messages.md'), sheet);
+const feedPath = path.join(out, 'chlo-sms-by-date.json');
 const finishKey = daily.keyForDay(daily.finishDay);
-const published = fs.existsSync(feedPath) ? JSON.parse(fs.readFileSync(feedPath, 'utf8')) : {};
+const previous = path.join(__dirname, path.basename(feedPath));
+const published = fs.existsSync(previous) ? JSON.parse(fs.readFileSync(previous, 'utf8')) : {};
 smsByDate[finishKey] = data.lastShiftMessage + '\n\n' + data.signoff;
-// Message Desk owns the dates after graduation and uses the same phone URL.
+// Preserve existing entries in the private export only.
 for (const [key, text] of Object.entries(published)) {
   if (key > finishKey) smsByDate[key] = text;
 }
@@ -59,5 +77,5 @@ for (const [when, message] of [[data.eveningAt, data.eveningMessage], [data.grad
   const key = daily.localKey(time) + ' ' + localHour.format(time);
   extraSms[key] = message + '\n\n' + data.signoff;
 }
-fs.writeFileSync(path.join(__dirname, 'chlo-sms-by-hour.json'), JSON.stringify(extraSms, null, 2) + '\n');
-console.log('Built date-keyed SMS feed, 28 calendar events with alarms and the complete message sheet.');
+fs.writeFileSync(path.join(out, 'chlo-sms-by-hour.json'), JSON.stringify(extraSms, null, 2) + '\n');
+console.log('Private export saved in', out);
