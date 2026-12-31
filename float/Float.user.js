@@ -1,22 +1,22 @@
 // ==UserScript==
-// @name         Float for Safari 1.1
+// @name         Float for Safari 1.2
 // @namespace    https://jujubeans85.github.io/float/
-// @version      1.1.0
+// @version      1.2.0
 // @description  Local PiP controls and an optional ad filter, scoped to Float's player.
 // @match        https://jujubeans85.github.io/float/*
 // @match        https://www.youtube.com/embed/*
 // @run-at       document-start
-// @inject-into  auto
+// @inject-into  content
 // @grant        none
 // ==/UserScript==
 
 (() => {
   'use strict';
   const app = 'https://jujubeans85.github.io';
-  const channel = 'juice-float-v1';
+  const channel = 'juice-float-v2';
   if (location.origin === app) {
     if (!['/float/', '/float/index.html'].includes(location.pathname)) return;
-    const mark = () => { document.documentElement.dataset.floatHelper = channel; };
+    const mark = () => { document.documentElement.dataset.floatPlayback = channel; };
     if (document.documentElement) mark();
     else document.addEventListener('DOMContentLoaded',mark,{once:true});
     return;
@@ -27,22 +27,25 @@
   // Only operate for a confirmed Float parent. No wildcards or remote code.
   const post = (event, info = {}) => window.parent.postMessage({channel,event,...info},app);
   let started = false, enabled = false, oldVideo = null, prompt = null;
-  let observer, scheduled = false, dismissTimer, pendingPiP, covered = false;
-  const mutedForAd = new Map();
+  let observer, scheduled = false, dismissTimer, pendingPiP, reported = '';
+  let clockVideo = null, lastTime = -1, lastMove = 0, lastSource = '', tried = false;
   const hiddenAds = new Map();
   const lastSkip = new WeakMap();
   const adSelectors = [
-    '.ytp-ad-overlay-container', '.ytp-ad-overlay-slot', '.ytp-ad-image-overlay',
-    '.ytp-ad-text-overlay', '.ytp-ad-player-overlay-flyout-cta',
-    '.ytp-ad-action-interstitial', '.ytp-ad-survey', '.ytp-ad-companion-slot',
+    '.ytp-ad-image-overlay', '.ytp-ad-text-overlay', '.ytp-ad-companion-slot',
     'ytd-companion-slot-renderer', 'ytd-display-ad-renderer'
   ].join(',');
-  const skipSelectors = '.ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-skip-ad-button, button.ytp-ad-skip-button-slot';
+  const skipSelectors = 'button.ytp-ad-skip-button, button.ytp-ad-skip-button-modern, button.ytp-skip-ad-button, button.ytp-ad-skip-button-slot';
   const player = () => document.querySelector('#movie_player, .html5-video-player');
-  const inAd = p => !!p && (p.classList.contains('ad-showing') || p.classList.contains('ad-interrupting'));
+  function inAd(p) { return moving(p) && p.classList.contains('ad-showing'); }
+  function moving(p) {
+    return !!p && lastMove > 0 &&
+      Date.now() - lastMove < 1500 && !!clockVideo && !clockVideo.paused && !clockVideo.ended &&
+      clockVideo.readyState >= 2 && p.contains(clockVideo);
+  }
   function video() {
     const list = [...(player() || document).querySelectorAll('video')];
-    return list.find(v => !v.paused && v.readyState >= 2) || list.find(v => v.classList.contains('html5-main-video')) || list[0];
+    return list.find(isPiP) || list.find(v => !v.paused && v.readyState >= 2) || list.find(v => v.classList.contains('html5-main-video')) || list[0];
   }
   function isPiP(v) {
     return !!v && (v.webkitPresentationMode === 'picture-in-picture' || document.pictureInPictureElement === v);
@@ -118,44 +121,61 @@
   function saveStyle(element,key) {
     return [element.style.getPropertyValue(key),element.style.getPropertyPriority(key)];
   }
+  // A poster, an ad-related class or an iframe load never proves media is playing.
+  function report(phase) {
+    if (reported === phase) return;
+    reported = phase;
+    post('playback',{phase});
+  }
+  function observeClock(v) {
+    const now = Date.now();
+    if (!v || clockVideo !== v || (v.currentSrc || '') !== lastSource || v.seeking || v.currentTime < lastTime) {
+      clockVideo = v;
+      lastSource = v?.currentSrc || '';
+      lastTime = v?.currentTime ?? -1;
+      lastMove = 0;
+      tried = !!v && !v.paused;
+    }
+    if (!v) return;
+    if (v.error) report('error');
+    else if (v.ended) report('ended');
+    else if (v.paused || v.seeking) {
+      lastMove = 0;
+      if (tried) report(v.paused ? 'paused' : 'waiting');
+    } else if (v.readyState >= 2 && v.currentTime > lastTime) {
+      tried = true;
+      lastMove = now;
+      report('playing');
+    } else if (tried && (!lastMove || now - lastMove > 2500)) report('waiting');
+    lastTime = v.currentTime;
+  }
   function check() {
     scheduled = false;
-    const p = player();
-    const active = enabled && inAd(p);
-    if (active !== covered) { covered = active; post('break',{active}); }
-    watchVideo(video());
-    // Restore the exact user mute state even when the player reuses one video.
-    for (const [v, state] of mutedForAd) {
-      if (active && p.contains(v)) continue;
-      restoreStyle(v,'filter',state.filter);
-      v.muted = state.muted;
-      mutedForAd.delete(v);
-    }
+    const p = player(), v = video();
+    watchVideo(v);
+    observeClock(v);
+    // Display ads only. Never cover a video, its parent or an interactive prompt.
     for (const [node, style] of hiddenAds) {
-      if (enabled && node.isConnected && node.matches(adSelectors)) continue;
+      if (enabled && moving(p) && node.isConnected && node.matches(adSelectors) && !node.querySelector('video,button')) continue;
       restoreStyle(node,'display',style);
       hiddenAds.delete(node);
     }
-    if (!enabled) return;
+    if (!enabled || !moving(p)) return;
     for (const ad of document.querySelectorAll(adSelectors)) {
+      if (ad.querySelector('video,button') || ad.contains(p)) continue;
       if (!hiddenAds.has(ad)) hiddenAds.set(ad,saveStyle(ad,'display'));
       ad.style.setProperty('display','none','important');
     }
-    if (!active) return;
-    for (const v of p.querySelectorAll('video')) {
-      if (!mutedForAd.has(v)) mutedForAd.set(v,{muted:v.muted,filter:saveStyle(v,'filter')});
-      if (!v.muted) v.muted = true;
-      v.style.setProperty('filter','brightness(0)','important');
-    }
-    // Never seek, speed up the stream or fake a playback response.
+    if (!inAd(p)) return;
     for (const button of p.querySelectorAll(skipSelectors)) {
       if (button.disabled || button.getAttribute('aria-disabled') === 'true' || !button.getClientRects().length) continue;
       const css = getComputedStyle(button);
-      if (css.visibility !== 'visible' || css.display === 'none' || Number(css.opacity) === 0) continue;
+      if (css.visibility !== 'visible' || css.display === 'none' || Number(css.opacity) === 0 || css.pointerEvents === 'none') continue;
       const now = Date.now();
-      if (now - (lastSkip.get(button) || 0) > 1200) {
+      if (now - (lastSkip.get(button) || 0) > 1800) {
         lastSkip.set(button,now);
         button.click();
+        post('skipped');
       }
       break;
     }
@@ -165,39 +185,28 @@
     scheduled = true;
     setTimeout(check,40);
   }
-  // In Safari's isolated extension world this hook may not see page requests.
-  // Match dedicated ad endpoints only. Leave all shared video/CDN traffic alone.
-  function filterAdFetches() {
-    const fetchOriginal = window.fetch;
-    if (typeof fetchOriginal !== 'function') return;
-    try {
-      window.fetch = function(input,...options) {
-        if (enabled) {
-          let u;
-          try { u = new URL(typeof input === 'string' ? input : input.url || input.href,location.href); } catch {}
-          if (u && (/(^|\.)(doubleclick\.net|googlesyndication\.com|googleadservices\.com)$/.test(u.hostname) ||
-             (u.hostname === 'www.youtube.com' && /^\/pagead\/ads(?:\/|$)/.test(u.pathname)))) {
-            return Promise.reject(new TypeError('Ad request filtered in Safari'));
-          }
-        }
-        return Reflect.apply(fetchOriginal,this,[input,...options]);
-      };
-    } catch {}
-  }
   function enable(value) {
     enabled = value;
     if (!started) {
       started = true;
-      filterAdFetches();
       observer = new MutationObserver(schedule);
       observer.observe(document,{subtree:true,childList:true,attributes:true,attributeFilter:['class','disabled','aria-disabled']});
-      for (const name of ['playing','loadedmetadata','volumechange']) document.addEventListener(name,schedule,true);
+      for (const type of ['play','pause','playing','waiting','error','ended','seeked','loadedmetadata','timeupdate']) {
+        document.addEventListener(type, e=>{
+          if (e.target?.tagName !== 'VIDEO') return;
+          if (type === 'play' || type === 'playing') tried = true;
+          if (type === 'waiting' && video() === e.target && !e.target.paused) {
+            lastMove = 0;
+            report('waiting');
+          }
+          schedule();
+        },true);
+      }
       document.addEventListener('visibilitychange',schedule);
-      // Maintain coverage when the skip button becomes visible through CSS alone.
-      setInterval(()=> { if (enabled && (inAd(player()) || mutedForAd.size)) schedule(); },600);
+      setInterval(()=>{ if (tried || hiddenAds.size) schedule(); },900);
     }
-    check();
     sendState();
+    check();
   }
   window.addEventListener('message',e => {
     if (e.origin !== app || e.source !== window.parent || e.data?.channel !== channel) return;
@@ -205,12 +214,5 @@
     if ((action === 'sync' || action === 'filter') && typeof enabled === 'boolean') enable(enabled);
     if (action === 'pip' && started) requestPiP(false);
   });
-  if (document.referrer) {
-    try {
-      if (new URL(document.referrer).origin === app && /^float-filter-(on|off)$/.test(window.name)) {
-        enable(window.name === 'float-filter-on');
-      }
-    } catch {}
-  }
   post('ready');
 })();

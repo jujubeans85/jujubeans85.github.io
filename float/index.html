@@ -10,8 +10,8 @@
   <title>Float · Inline YouTube viewer</title>
   <link rel="canonical" href="https://jujubeans85.github.io/float/">
   <link rel="icon" type="image/svg+xml" href="mark.svg">
-  <link rel="stylesheet" href="styles.css?v=11">
-  <script type="module" src="app.mjs?v=11"></script>
+  <link rel="stylesheet" href="styles.css?v=12">
+  <script type="module" src="app.mjs?v=12"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
@@ -27,7 +27,7 @@
   </svg>
   <main>
     <header>
-      <div class="brand"><img src="mark.svg" width="46" height="46" alt=""><h1>Float</h1><span class="brandSub">YouTube viewer</span></div>
+      <div class="brand"><img src="mark.svg" width="46" height="46" alt=""><h1>Float</h1><span class="brandSub">YouTube viewer · 1.2</span></div>
       <button class="setupBtn" id="setup"><svg><use href="#compass"/></svg>Safari setup</button>
     </header>
     <form id="load" novalidate autocomplete="off">
@@ -58,6 +58,10 @@
         <button id="picture"><svg><use href="#pip"/></svg><span id="pipText">Picture in Picture</span></button>
       </div>
     </section>
+    <div class="playback" id="playback" hidden>
+      <span id="routeLabel">Standard player</span>
+      <button type="button" id="alternate">Try alternate player</button>
+    </div>
     <div role="status" id="status" hidden></div>
     <div class="tools" id="tools" hidden>
       <a target="_blank" id="external" rel="noopener noreferrer" hidden><svg><use href="#youtube"/></svg>Open YouTube</a>
@@ -71,17 +75,22 @@
     <div class="sheet">
       <div class="sheetTop"><svg><use href="#compass"/></svg><h2 id="guideTitle">Safari setup</h2><button id="dismiss" aria-label="Close setup" autofocus><svg><use href="#close"/></svg></button></div>
       <div id="connection" role="status"></div>
+      <section id="retryGuide">
+        <h3>Stuck loading?</h3>
+        <p>Tap Play inside YouTube. If it spins without sound, tap <b>Try alternate player</b>. That opens the same link in YouTube’s privacy-enhanced player, with no Float helper or filter. Use the player’s own full-screen controls for PiP if available.</p>
+        <p>If both players stall, tap <b>Open YouTube</b> to test the video directly. Some videos cannot play in an embedded viewer.</p>
+      </section>
       <section id="install">
-        <h3>Float for Safari 1.1</h3>
-        <p>Use a regular Safari tab. If you installed the old helper, switch it off in Userscripts.</p>
+        <h3>Float for Safari 1.2</h3>
+        <p>Use a regular Safari tab. If you have version 1.1, disable it in Userscripts before installing 1.2. The old filter stays off to protect playback.</p>
         <ol>
           <li>Install <a href="https://apps.apple.com/au/app/userscripts/id1463298887" target="_blank" rel="noopener noreferrer">Userscripts</a> and open it once. Take note of its scripts folder.</li>
           <li>On this page, tap <b>Extensions → Userscripts</b>. Choose <b>Always Allow on This Website</b>. Do the same at <b>www.youtube.com</b> if needed. Keep Other Websites on Ask.</li>
           <li>Tap <b>Open helper script</b> below. On the page of code, tap <b>Extensions → Userscripts → Install</b>.</li>
         </ol>
-        <a class="installBtn" href="./Float.user.js" target="_blank" rel="noopener">Open helper script</a>
-        <p style="margin-top:16px"><b>Fetching failed?</b> <a href="./Float-Helper.zip" download>Save the helper ZIP</a>. In Files, unzip it. Put <b>Float.user.js</b> directly in the scripts folder shown in the Userscripts app. Open the extension menu and wait for it to finish loading.</p>
-        <p>Reload Float. Look for <b>Installed</b>, then play a YouTube link and check for <b>Ad filter On</b>. If you see <b>Check</b>, confirm YouTube access and tap Reload below the video.</p>
+        <a class="installBtn" href="./Float.user.js?v=12" target="_blank" rel="noopener">Open helper script</a>
+        <p style="margin-top:16px"><b>Fetching failed?</b> <a href="./Float-Helper.zip?v=12" download>Save the helper ZIP</a>. In Files, unzip it. Put <b>Float.user.js</b> directly in the scripts folder shown in the Userscripts app. Open the extension menu and wait for it to finish loading.</p>
+        <p>Reload Float. Look for <b>Installed</b>, then use the standard player. Tap <b>Play</b> inside the video. Tap <b>Ad filter Off</b> to enable the filter if needed. If you see <b>Check</b>, confirm YouTube access and tap Reload below the video.</p>
       </section>
       <div id="howPip">
         <h3>Picture in Picture</h3>
@@ -90,7 +99,7 @@
       </div>
       <section>
         <h3>What gets filtered?</h3>
-        <p>The helper filters some requests to dedicated ad servers when Safari allows it. It hides recognised display ads, mutes and covers detected ad breaks inline, and presses Skip when available. Some ads still run. Covers cannot follow video into system PiP.</p>
+        <p>The standard player’s 1.2 helper hides recognised display ads and taps YouTube’s Skip button when available. Video ads can still play. It leaves the video, audio and network requests untouched.</p>
         <p><a href="https://support.google.com/youtube/answer/14129599?hl=en" target="_blank" rel="noopener noreferrer">YouTube says</a> ad blocking violates its terms and may interrupt playback. Tap the active filter below a video to turn it off, then reload the video.</p>
       </section>
       <section>

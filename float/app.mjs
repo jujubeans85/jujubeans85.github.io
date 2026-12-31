@@ -1,7 +1,11 @@
-import {parseVideo, videoURLs} from './links.mjs';
+import {parseVideo, videoURLs} from './links.mjs?v=12';
 const el = id => document.getElementById(id);
 const url = el('url'), clip = el('clip'), guide = el('guide');
-const yt = 'https://www.youtube.com', channel = 'juice-float-v1';
+const yt = 'https://www.youtube.com', channel = 'juice-float-v2', legacy = 'juice-float-v1';
+let useAlternate = new URLSearchParams(location.search).get('player') === 'alternate';
+let legacyHere = false, recovery = 0, lastPhase = '';
+const tapPlay = 'Tap Play inside the YouTube video.';
+const retry = 'Still spinning? Try the alternate player or open YouTube directly.';
 let current = null, frame = null, connected = false, filterOn = false, wanted = true;
 let waiting = 0, pipWait = 0, ticket = 0, installed = false;
 try { wanted = localStorage.getItem('float-filter') !== 'off'; } catch {}
@@ -9,8 +13,20 @@ function show(id, value) {
   el(id).textContent = value;
   el(id).hidden = !value;
 }
-let adBreak = false;
-function status(message = '') { show('status',message || (adBreak ? 'Ad break muted. Float will tap Skip when it appears.' : '')); }
+function status(message = '') { show('status', message); }
+function phase(value) {
+  if (value === lastPhase) return;
+  lastPhase = value;
+  clearTimeout(recovery);
+  if (value === 'waiting') {
+    status('Waiting for YouTube…');
+    const owner = frame;
+    recovery = setTimeout(() => {
+      if (frame === owner && lastPhase === 'waiting') status(retry);
+    },8000);
+  } else if (value === 'stalled' || value === 'error') status(retry);
+  else if (value === 'playing' || value === 'ended' || value === 'paused') status();
+}
 function error(message = '') {
   show('validation',message);
   url.setAttribute('aria-invalid', String(!!message));
@@ -21,24 +37,32 @@ function updateField() {
   error();
 }
 function updateHelper() {
-  installed = document.documentElement.dataset.floatHelper === channel;
+  const mark = document.documentElement.dataset;
+  installed = mark.floatPlayback === channel;
+  const old = !connected && !installed && (legacyHere || mark.floatHelper === legacy);
+  const clean = useAlternate && (current || document.body.dataset.mode === 'idle');
   const ready = installed && !current;
-  const label = connected ? (filterOn ? 'On' : 'Off') : ready ? 'Installed' : current && installed ? 'Check' : 'Set up';
-  el('filter').dataset.ready = String(ready);
-  if (connected) {
-    el('filter').dataset.on = String(filterOn);
-    el('filter').setAttribute('aria-pressed',String(filterOn));
+  const label = clean ? 'Off' : connected ? (filterOn ? 'On' : 'Off') :
+    old ? 'Update' : ready ? 'Installed' : installed ? 'Check' : 'Set up';
+  const btn = el('filter');
+  btn.disabled = !!clean;
+  btn.dataset.ready = String(ready);
+  if (connected && !clean) {
+    btn.dataset.on = String(filterOn);
+    btn.setAttribute('aria-pressed',String(filterOn));
   } else {
-    delete el('filter').dataset.on;
-    el('filter').removeAttribute('aria-pressed');
+    delete btn.dataset.on;
+    btn.removeAttribute('aria-pressed');
   }
   el('filterState').textContent = label;
-  el('filter').setAttribute('aria-label', connected ? 'Ad filter' : 'Ad filter · '+label);
+  btn.setAttribute('aria-label', connected ? 'Ad filter' : 'Ad filter · '+label);
   el('shieldState').setAttribute('d', connected && filterOn ? 'm8.2 12 2.6 2.6 5-5.4' : 'M9 12h6');
-  el('connection').classList.toggle('good',connected || ready);
-  el('connection').textContent = connected ? 'Helper connected to this video. Ad filter '+(filterOn?'on.':'off.') :
-    ready ? 'Helper installed. Load a YouTube video to check the connection.' :
-    installed ? 'Helper installed here. Check that Userscripts can also run on www.youtube.com, then reload the video.' :
+  el('connection').classList.toggle('good', !!(connected || ready));
+  el('connection').textContent = clean ? 'Alternate player. The helper stays off here.' :
+    connected ? 'Helper 1.2 connected. Ad filter '+(filterOn?'on.':'off.') :
+    old ? 'Version 1.1 detected. Float has disabled the old filter. Install 1.2 to use ad filtering.' :
+    ready ? 'Helper 1.2 installed. Load a video in the standard player to check the connection.' :
+    installed ? 'Check that Userscripts can run on www.youtube.com, then reload the video.' :
     'No helper detected. Inline viewing and the test clip are available.';
 }
 function openGuide(section) {
@@ -49,11 +73,11 @@ function openGuide(section) {
 el('setup').onclick = () => openGuide();
 el('dismiss').onclick = el('done').onclick = () => guide.close();
 guide.addEventListener('click', e => { if (e.target === guide) guide.close(); });
-new MutationObserver(updateHelper).observe(document.documentElement,{attributes:true,attributeFilter:['data-float-helper']});
+new MutationObserver(updateHelper).observe(document.documentElement,{attributes:true,attributeFilter:['data-float-helper','data-float-playback']});
 window.addEventListener('pageshow',updateHelper);
 function setPip(active) {
   el('picture').classList.toggle('active',active);
-  el('pipText').textContent = active ? 'Return inline' : 'Picture in Picture';
+  el('pipText').textContent = active ? 'Return inline' : current && useAlternate ? 'PiP help' : 'Picture in Picture';
   el('picture').setAttribute('aria-pressed',String(active));
 }
 function localPip() {
@@ -63,8 +87,9 @@ function syncPip() {
   if (!clip.hidden) { setPip(localPip()); status(); }
 }
 for (const event of ['enterpictureinpicture','leavepictureinpicture','webkitpresentationmodechanged']) clip.addEventListener(event,syncPip);
-function tell(action) {
-  frame?.contentWindow?.postMessage({channel, action, enabled:wanted},yt);
+function tell(action, protocol = channel) {
+  if (!frame || useAlternate) return;
+  frame.contentWindow?.postMessage({channel:protocol, action, enabled:protocol === channel && wanted},yt);
 }
 function mode(name) {
   document.body.dataset.mode = name;
@@ -72,12 +97,17 @@ function mode(name) {
   clip.hidden = name !== 'test';
   el('mount').hidden = name !== 'youtube';
   el('tools').hidden = name === 'idle';
+  el('playback').hidden = name !== 'youtube' && !(name === 'idle' && useAlternate);
+  el('routeLabel').textContent = useAlternate ? 'Alternate · No helper' : 'Standard player';
+  el('alternate').textContent = useAlternate ? 'Use standard player' : 'Try alternate player';
   el('external').hidden = el('reload').hidden = name !== 'youtube';
   updateHelper();
 }
 function reset() {
   ++ticket;
-  adBreak = false;
+  legacyHere = false;
+  lastPhase = '';
+  clearTimeout(recovery);
   clearTimeout(waiting);
   clearTimeout(pipWait);
   if (document.pictureInPictureElement === clip) document.exitPictureInPicture?.().catch(()=>{});
@@ -111,25 +141,28 @@ function sample() {
 function loadVideo(video) {
   reset();
   current = video;
-  const urls = videoURLs(video);
+  const urls = videoURLs(video, useAlternate);
   el('external').href = urls.watch;
   url.value = urls.watch;
   updateField();
   url.blur();
   mode('youtube');
+  setPip(false);
   const fresh = document.createElement('iframe');
   frame = fresh;
   fresh.title = 'YouTube video player';
-  fresh.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; web-share';
+  fresh.allow = 'encrypted-media; fullscreen; picture-in-picture; web-share';
   fresh.allowFullscreen = true;
   fresh.referrerPolicy = 'strict-origin-when-cross-origin';
-  fresh.name = wanted ? 'float-filter-on' : 'float-filter-off';
+  // A neutral name prevents 1.1 from touching the frame before its first message.
+  fresh.name = 'float-inline-12';
   fresh.onload = () => { if (frame === fresh) tell('sync'); };
   fresh.src = urls.embed;
   el('mount').replaceChildren(fresh);
+  status(useAlternate ? tapPlay+' If it still spins, tap Open YouTube.' : tapPlay);
   waiting = setTimeout(() => {
-    if (frame !== fresh || connected) return;
-    if (installed) status('No helper response from YouTube. Allow Userscripts on www.youtube.com and reload the video.');
+    if (frame !== fresh || connected || useAlternate || legacyHere) return;
+    if (installed) status('Tap Play inside YouTube. If you need the helper, check Userscripts access on www.youtube.com.');
   },5500);
   showScreen();
 }
@@ -168,8 +201,14 @@ el('stop').onclick = () => {
   updateField();
   el('poster').focus({preventScroll:true});
 };
+el('alternate').onclick = () => {
+  useAlternate = !useAlternate;
+  if (current) loadVideo(current);
+  else mode('idle');
+};
 el('reload').onclick = () => { if (current) loadVideo(current); };
 el('filter').onclick = () => {
+  if (current && useAlternate) return;
   if (!connected) { openGuide('install'); return; }
   wanted = !filterOn;
   try { localStorage.setItem('float-filter', wanted ? 'on' : 'off'); } catch {}
@@ -185,18 +224,33 @@ const messages = {
 };
 window.addEventListener('message', e => {
   const data = e.data;
-  if (!frame || e.origin !== yt || e.source !== frame.contentWindow || data?.channel !== channel) return;
-  if (data.event === 'break' && typeof data.active === 'boolean') { adBreak = data.active; status(); return; }
+  if (!frame || useAlternate || e.origin !== yt || e.source !== frame.contentWindow) return;
+  // Never send a filter-on or initial sync to 1.1. Its fetch wrapper was installed
+  // even when passed false. Only wake that helper if the user explicitly requests PiP.
+  if (data?.channel === legacy) {
+    if (connected) return;
+    if (data.event === 'ready' || data.event === 'state') {
+      legacyHere = true;
+      updateHelper();
+      return;
+    }
+    if (!legacyHere || (data.event !== 'pip' && !Object.prototype.hasOwnProperty.call(messages,data.event))) return;
+  } else if (data?.channel !== channel) return;
   if (data.event === 'ready') { tell('sync'); return; }
   if (data.event === 'state' && typeof data.enabled === 'boolean') {
-    if (!connected) status();
     connected = true;
     clearTimeout(waiting);
     filterOn = data.enabled;
     updateHelper();
     if (typeof data.pip === 'boolean') setPip(data.pip);
   }
-  if (!connected) return;
+  if (!connected && !legacyHere) return;
+  if (connected && data.event === 'playback') phase(data.phase);
+  if (connected && data.event === 'skipped') {
+    status('Tapped YouTube’s Skip button.');
+    const owner = frame;
+    setTimeout(()=>{ if (owner === frame && el('status').textContent==='Tapped YouTube’s Skip button.') status(); },2500);
+  }
   if (data.event === 'pip' && typeof data.pip === 'boolean') {
     clearTimeout(pipWait);
     setPip(data.pip);
@@ -209,11 +263,16 @@ window.addEventListener('message', e => {
 });
 el('picture').onclick = async () => {
   if (current) {
-    if (!connected) { openGuide('howPip'); return; }
+    if (useAlternate) {
+      status('Use full screen, then tap the PiP icon if Safari offers it. The helper works in the standard player.');
+      return;
+    }
+    if (!connected && !legacyHere) { openGuide('howPip'); return; }
     clearTimeout(pipWait);
     status();
     pipWait = setTimeout(()=>status(blocked),4500);
-    tell('pip');
+    if (connected) tell('pip');
+    else { tell('sync',legacy); tell('pip',legacy); }
     return;
   }
   if (clip.hidden) sample();

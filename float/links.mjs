@@ -38,10 +38,11 @@ export function parseVideo(value) {
   return null;
 }
 
-export function videoURLs({id, start}) {
+export function videoURLs({id, start}, alternate = false) {
   if (typeof id !== 'string' || !videoId.test(id) || !Number.isSafeInteger(start) || start < 0) throw new TypeError('Bad link');
-  const embed = new URL('https://www.youtube.com/embed/' + id);
-  embed.search = 'playsinline=1&controls=1&autoplay=1&rel=0&fs=1';
+  const host = alternate ? 'www.youtube-nocookie.com' : 'www.youtube.com';
+  const embed = new URL('https://' + host + '/embed/' + id);
+  embed.search = 'playsinline=1&controls=1&autoplay=0&rel=0&fs=1';
   const watch = new URL('https://www.youtube.com/watch');
   watch.searchParams.set('v', id);
   if (start) {

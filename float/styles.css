@@ -149,3 +149,15 @@ h3{font-weight:630;font-size:1.075rem;margin:0 0 10px}
  .controls{min-height:58px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Keep the embedded video on an unclipped surface in Safari. */
+body[data-mode=youtube] #player{overflow:visible;border-top-left-radius:0;border-top-right-radius:0}
+body[data-mode=youtube] #screen{isolation:auto}
+body[data-mode=youtube] #mount,body[data-mode=youtube] iframe{position:static;width:100%;height:100%;min-height:200px}
+.playback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 9px;margin:14px 0 0;padding-left:4px;color:#c8d0d8;font-size:.94rem}
+#alternate{min-height:44px;color:#ffb79f;border:1px solid #6c463c;border-radius:13px;background:#2a1e1b;font-size:.94rem;padding:0 14px}
+#filter:disabled{opacity:.75;cursor:default}
+#picture.active{color:var(--aqua)}
+#status{margin-top:10px}
+@media(max-width:480px){.playback{font-size:.85rem;padding-left:0}#alternate{font-size:.875rem;padding-inline:10px}}
+@media(max-width:385px){.playback{justify-content:center}.playback #routeLabel{width:100%;text-align:center}.playback #alternate{width:100%}}
