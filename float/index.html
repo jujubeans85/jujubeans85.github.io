@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0c1014">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Open a YouTube link inline and test Picture in Picture in Safari.">
+  <title>Float · Inline YouTube viewer</title>
+  <link rel="canonical" href="https://jujubeans85.github.io/float/">
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="styles.css?v=11">
+  <script type="module" src="app.mjs?v=11"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m16.6 7.4-2.8 6.4-6.4 2.8 2.8-6.4z"/><path d="m10.2 10.2 3.6 3.6"/></symbol>
+    <symbol id="chain" viewBox="0 0 24 24"><path d="m9 15 6-6M10.6 6.8l2.3-2.3a4.7 4.7 0 0 1 6.6 6.6l-2.3 2.3M13.4 17.2l-2.3 2.3a4.7 4.7 0 0 1-6.6-6.6l2.3-2.3"/></symbol>
+    <symbol id="clipboard" viewBox="0 0 24 24"><path d="M8.5 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2.5"/><rect x="8.5" y="2" width="7" height="5" rx="1.6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.6 4.51a1.75 1.75 0 0 1 2.64-1.52l12.17 7.49a1.78 1.78 0 0 1 0 3.04l-12.17 7.49a1.75 1.75 0 0 1-2.64-1.52Z"/></symbol>
+    <symbol id="pip" viewBox="0 0 24 24"><path d="M21.5 10V6A2 2 0 0 0 19.5 4h-15a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2H9"/><rect fill="currentColor" stroke="none" x="11.5" y="12" width="11" height="8.8" rx="1.5"/><path d="m6.7 8.3 2.9 2.9M9.6 8.5v2.7H7"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.3C9.1 4 6.6 4.9 3.8 5.4V11c0 5.5 3.2 8.3 8.2 10.7 5-2.4 8.2-5.2 8.2-10.7V5.4C17.4 4.9 14.9 4 12 2.3Z"/><path d="m9.1 12.1 5.8-.2" id="shieldState"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="youtube" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 4c-9.8 0-11 .3-11 8s1.2 8 11 8 11-.3 11-8S21.8 4 12 4Zm-2.2 4.5v7l6.1-3.5Z"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 2.7 7.3"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <div class="brand"><img src="mark.svg" width="46" height="46" alt=""><h1>Float</h1><span class="brandSub">YouTube viewer</span></div>
+      <button class="setupBtn" id="setup"><svg><use href="#compass"/></svg>Safari setup</button>
+    </header>
+    <form id="load" novalidate autocomplete="off">
+      <div class="field">
+        <svg class="chain"><use href="#chain"/></svg>
+        <input id="url" type="text" inputmode="url" enterkeyhint="go" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Paste a YouTube link" aria-label="YouTube video link or video ID" maxlength="12288">
+        <button type="button" id="paste" title="Paste a link from clipboard" aria-label="Paste"><svg><use href="#clipboard"/></svg><span>Paste</span></button>
+        <button type="button" id="clear" title="Clear link" aria-label="Clear link" hidden><svg><use href="#close"/></svg></button>
+      </div>
+      <button id="watch" class="accent"><svg><use href="#play"/></svg>Watch</button>
+    </form>
+    <p id="validation" role="alert" hidden></p>
+    <section id="player" aria-label="Video viewer">
+      <div id="screen">
+        <button id="poster" aria-label="Play a 15-second silent test clip for Picture in Picture">
+          <img src="float.webp" width="1672" height="941" fetchpriority="high" alt="">
+          <span class="posterContent">
+            <span class="disc"><svg><use href="#play"/></svg></span>
+            <span class="sampleText"><strong>Play test clip</strong><small>Try Picture in Picture</small></span>
+            <span class="duration">0:15</span>
+          </span>
+        </button>
+        <video src="test.mp4" id="clip" playsinline muted loop controls preload="metadata" aria-label="Local silent test clip" hidden></video>
+        <div id="mount" hidden></div>
+      </div>
+      <div class="controls">
+        <button id="filter" aria-label="Ad filter setup"><svg><use href="#shield"/></svg><span>Ad filter</span><span id="filterState">Set up</span></button>
+        <button id="picture"><svg><use href="#pip"/></svg><span id="pipText">Picture in Picture</span></button>
+      </div>
+    </section>
+    <div role="status" id="status" hidden></div>
+    <div class="tools" id="tools" hidden>
+      <a target="_blank" id="external" rel="noopener noreferrer" hidden><svg><use href="#youtube"/></svg>Open YouTube</a>
+      <button id="reload" hidden><svg><use href="#again"/></svg>Reload</button>
+      <button id="stop"><svg><use href="#close"/></svg>Close<span class="long"> video</span></button>
+    </div>
+    <noscript>Enable JavaScript in Safari to open a YouTube link.</noscript>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="sheet">
+      <div class="sheetTop"><svg><use href="#compass"/></svg><h2 id="guideTitle">Safari setup</h2><button id="dismiss" aria-label="Close setup" autofocus><svg><use href="#close"/></svg></button></div>
+      <div id="connection" role="status"></div>
+      <section id="install">
+        <h3>Float for Safari 1.1</h3>
+        <p>Use a regular Safari tab. If you installed the old helper, switch it off in Userscripts.</p>
+        <ol>
+          <li>Install <a href="https://apps.apple.com/au/app/userscripts/id1463298887" target="_blank" rel="noopener noreferrer">Userscripts</a> and open it once. Take note of its scripts folder.</li>
+          <li>On this page, tap <b>Extensions → Userscripts</b>. Choose <b>Always Allow on This Website</b>. Do the same at <b>www.youtube.com</b> if needed. Keep Other Websites on Ask.</li>
+          <li>Tap <b>Open helper script</b> below. On the page of code, tap <b>Extensions → Userscripts → Install</b>.</li>
+        </ol>
+        <a class="installBtn" href="./Float.user.js" target="_blank" rel="noopener">Open helper script</a>
+        <p style="margin-top:16px"><b>Fetching failed?</b> <a href="./Float-Helper.zip" download>Save the helper ZIP</a>. In Files, unzip it. Put <b>Float.user.js</b> directly in the scripts folder shown in the Userscripts app. Open the extension menu and wait for it to finish loading.</p>
+        <p>Reload Float. Look for <b>Installed</b>, then play a YouTube link and check for <b>Ad filter On</b>. If you see <b>Check</b>, confirm YouTube access and tap Reload below the video.</p>
+      </section>
+      <div id="howPip">
+        <h3>Picture in Picture</h3>
+        <p>Start the video. Use the player’s full-screen control, then tap the two rectangles if Safari shows them. The helper adds a direct PiP request. If prompted, tap <b>Start PiP</b> inside the video.</p>
+        <p>Try the silent test clip first. It checks PiP on this device independently of YouTube. YouTube can still restrict individual videos.</p>
+      </div>
+      <section>
+        <h3>What gets filtered?</h3>
+        <p>The helper filters some requests to dedicated ad servers when Safari allows it. It hides recognised display ads, mutes and covers detected ad breaks inline, and presses Skip when available. Some ads still run. Covers cannot follow video into system PiP.</p>
+        <p><a href="https://support.google.com/youtube/answer/14129599?hl=en" target="_blank" rel="noopener noreferrer">YouTube says</a> ad blocking violates its terms and may interrupt playback. Tap the active filter below a video to turn it off, then reload the video.</p>
+      </section>
+      <section>
+        <h3>Privacy</h3>
+        <p>Float keeps no viewing history. It reads the clipboard only when you tap Paste. YouTube receives the video request when you load a link and applies its own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a>. The helper changes playback only in Float’s YouTube embeds. Float remembers your filter preference on this device. Disable it in Userscripts to remove its controls.</p>
+      </section>
+      <button id="done">Done</button>
+    </div>
+  </dialog>
+</body>
+</html>
